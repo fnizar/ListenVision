@@ -1,5 +1,5 @@
 name: listenvision
-description: "A new Flutter project."
+description: "AI-based obstacle detection and audio guidance application."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -30,6 +30,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  camera: ^0.11.0
+  permission_handler: ^11.3.1
+  tflite_flutter: ^0.11.0
+  flutter_tts: ^4.0.2 
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -56,6 +60,10 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+      - assets/models/
+      - assets/images/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
