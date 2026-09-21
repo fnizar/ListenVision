@@ -29,7 +29,7 @@ subprojects {
     if (project.name == "tflite_flutter") {
         tasks.withType<KotlinJvmCompile>().configureEach {
             compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_1_8)
+                jvmTarget.set(JvmTarget.JVM_11)
             }
         }
     }
