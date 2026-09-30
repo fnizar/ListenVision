@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
 
 
@@ -7,44 +6,85 @@ import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:image/image.dart' as img;
 import 'package:tflite_flutter/tflite_flutter.dart';
 
 import '../models/coco_labels.dart';
 
-// Initial diagnostic baseline: repeatedly detect on camera snapshots while
-// keeping the live preview visible. This is intentionally slower than a
-// continuous image-stream implementation, but avoids Android YUV conversion
-// differences while verifying model input, decoding, and box alignment.
-Map<String, Object> detectSnapshot(Map<String, Object> request) {
-  final decoded = img.decodeImage(request['bytes'] as Uint8List);
-  if (decoded == null) throw StateError('Could not decode camera image.');
-  final source = img.bakeOrientation(decoded);
+// Portrait Android YUV420 frames are sampled directly into a letterboxed RGB
+// tensor. Only one frame is processed at a time; incoming frames are dropped
+// while busy so detections cannot build up in a stale queue.
+Map<String, Object> detectFrame(Map<String, Object> request) {
+  final prepareWatch = Stopwatch()..start();
+  final rawWidth = request['width'] as int;
+  final rawHeight = request['height'] as int;
+  final rotation = request['rotation'] as int;
+  final planes = (request['planes'] as List).cast<Map<String, Object>>();
+  if (planes.length != 3) {
+    throw StateError('Expected three YUV420 planes, got ${planes.length}.');
+  }
+  final yBytes = planes[0]['bytes'] as Uint8List;
+  final uBytes = planes[1]['bytes'] as Uint8List;
+  final vBytes = planes[2]['bytes'] as Uint8List;
+  final yStride = planes[0]['row'] as int;
+  final uStride = planes[1]['row'] as int;
+  final vStride = planes[2]['row'] as int;
+  final yStep = planes[0]['pixel'] as int;
+  final uStep = planes[1]['pixel'] as int;
+  final vStep = planes[2]['pixel'] as int;
+  final swapped = rotation == 90 || rotation == 270;
+  final sourceWidth = swapped ? rawHeight : rawWidth;
+  final sourceHeight = swapped ? rawWidth : rawHeight;
   const edge = 640;
-  final scale = math.min(edge / source.width, edge / source.height);
-  final resizedWidth = (source.width * scale).round();
-  final resizedHeight = (source.height * scale).round();
-  final resized = img.copyResize(source,
-      width: resizedWidth, height: resizedHeight,
-      interpolation: img.Interpolation.linear);
+  final scale = math.min(edge / sourceWidth, edge / sourceHeight);
+  final resizedWidth = (sourceWidth * scale).round();
+  final resizedHeight = (sourceHeight * scale).round();
   final left = (edge - resizedWidth) ~/ 2;
   final top = (edge - resizedHeight) ~/ 2;
   final input = Float32List(edge * edge * 3);
   input.fillRange(0, input.length, 114 / 255);
   for (var y = 0; y < resizedHeight; y++) {
+    final sy = ((y + 0.5) * sourceHeight / resizedHeight).floor()
+        .clamp(0, sourceHeight - 1).toInt();
     for (var x = 0; x < resizedWidth; x++) {
-      final pixel = resized.getPixel(x, y);
+      final sx = ((x + 0.5) * sourceWidth / resizedWidth).floor()
+          .clamp(0, sourceWidth - 1).toInt();
+      late final int rx;
+      late final int ry;
+      switch (rotation) {
+        case 90:
+          rx = sy;
+          ry = rawHeight - 1 - sx;
+          break;
+        case 180:
+          rx = rawWidth - 1 - sx;
+          ry = rawHeight - 1 - sy;
+          break;
+        case 270:
+          rx = rawWidth - 1 - sy;
+          ry = sx;
+          break;
+        default:
+          rx = sx;
+          ry = sy;
+      }
+      final luminance = yBytes[ry * yStride + rx * yStep].toDouble();
+      final u = uBytes[(ry ~/ 2) * uStride + (rx ~/ 2) * uStep] - 128.0;
+      final v = vBytes[(ry ~/ 2) * vStride + (rx ~/ 2) * vStep] - 128.0;
       final offset = ((y + top) * edge + x + left) * 3;
-      input[offset] = pixel.r / 255;
-      input[offset + 1] = pixel.g / 255;
-      input[offset + 2] = pixel.b / 255;
+      input[offset] = (luminance + 1.402 * v).clamp(0.0, 255.0) / 255;
+      input[offset + 1] = (luminance - 0.344136 * u - 0.714136 * v)
+          .clamp(0.0, 255.0) / 255;
+      input[offset + 2] = (luminance + 1.772 * u).clamp(0.0, 255.0) / 255;
     }
   }
+  final prepareMs = prepareWatch.elapsedMilliseconds;
   // Parent owns and closes the interpreter after this worker finishes.
   final interpreter = Interpreter.fromAddress(
       request['address'] as int, allocated: true);
   final output = [List.generate(84, (_) => List<double>.filled(8400, 0))];
+  final inferenceWatch = Stopwatch()..start();
   interpreter.run(input.reshape([1, edge, edge, 3]), output);
+  final inferenceMs = inferenceWatch.elapsedMilliseconds;
   final rows = output[0];
   final candidates = <Map<String, Object>>[];
   for (var i = 0; i < 8400; i++) {
@@ -92,7 +132,8 @@ if (!allowedLabels.contains(cocoLabels[classId])) continue;
     if (!duplicate) kept.add(candidate);
     if (kept.length >= 30) break;
   }
-  return {'boxes': kept, 'ratio': source.width / source.height};
+  return {'boxes': kept, 'ratio': sourceWidth / sourceHeight,
+    'prepareMs': prepareMs, 'inferenceMs': inferenceMs};
 }
 
 double boxOverlap(List<double> a, List<double> b) {
@@ -112,7 +153,6 @@ class CameraScreen extends StatefulWidget {
 class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
   CameraController? _camera;
   Interpreter? _model;
-  Timer? _timer;
   Future<void>? _pending;
   late final Future<void> _initialization;
   bool _busy = false;
@@ -133,7 +173,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   Future<void> _initialize() async {
     try {
       final model = await Interpreter.fromAsset('assets/models/yolo_model.tflite',
-          options: InterpreterOptions()..threads = 2);
+          options: InterpreterOptions()
+            ..threads = 2
+            ..useNnApiForAndroid = true);
       _model = model;
       if (_closed) return;
       final input = model.getInputTensor(0);
@@ -149,17 +191,17 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       final rear = cameras.firstWhere(
           (c) => c.lensDirection == CameraLensDirection.back,
           orElse: () => cameras.first);
-      final camera = CameraController(rear, ResolutionPreset.medium, enableAudio: false);
+      final camera = CameraController(rear, ResolutionPreset.medium, enableAudio: false,
+          imageFormatGroup: ImageFormatGroup.yuv420);
       _camera = camera;
       await camera.initialize();
       if (_closed) return;
       await camera.lockCaptureOrientation(DeviceOrientation.portraitUp);
       if (_closed) return;
-      setState(() => _status = 'Ready. Point at a person, chair, or bottle.');
-      _timer = Timer.periodic(const Duration(milliseconds: 700), (_) {
-        if (!_busy && !_closed && !_paused && _error == null) {
-          _pending = _detect();
-        }
+      setState(() => _status = 'Ready. Point at a person or chair.');
+      await camera.startImageStream((frame) {
+        if (_busy || _closed || _paused || _error != null) return;
+        _pending = _detect(frame);
       });
     } catch (e, stack) {
       debugPrint('ListenVision initialization: $e\n$stack');
@@ -167,27 +209,36 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     }
   }
 
-  Future<void> _detect() async {
+  Future<void> _detect(CameraImage frame) async {
     _busy = true;
     final stopwatch = Stopwatch()..start();
     try {
-      final picture = await _camera!.takePicture();
-      late final Uint8List bytes;
-      try {
-        bytes = await picture.readAsBytes();
-      } finally {
-        final temporary = File(picture.path);
-        if (await temporary.exists()) await temporary.delete();
+      if (frame.format.group != ImageFormatGroup.yuv420) {
+        throw StateError('Unexpected camera format: ${frame.format.group}');
       }
-      if (_closed) return;
-      final result = await compute(detectSnapshot,
-          <String, Object>{'bytes': bytes, 'address': _model!.address});
+      final description = _camera!.description;
+      if (description.lensDirection != CameraLensDirection.back) {
+        throw StateError('This diagnostic version requires the rear camera.');
+      }
+      final request = <String, Object>{
+        'width': frame.width,
+        'height': frame.height,
+        'rotation': description.sensorOrientation,
+        'planes': frame.planes.map((plane) => <String, Object>{
+          'bytes': Uint8List.fromList(plane.bytes),
+          'row': plane.bytesPerRow,
+          'pixel': plane.bytesPerPixel ?? 1,
+        }).toList(),
+        'address': _model!.address,
+      };
+      final result = await compute(detectFrame, request);
       if (!mounted || _closed || _paused) return;
       final boxes = (result['boxes'] as List).cast<Map<String, Object>>();
       setState(() {
         _boxes = boxes;
         _imageRatio = result['ratio'] as double;
-        _status = '${boxes.length} objects | ${stopwatch.elapsedMilliseconds} ms per update';
+        _status = '${boxes.length} objects | ${stopwatch.elapsedMilliseconds} ms processing\n'
+            'Prepare ${result['prepareMs']} ms | Model ${result['inferenceMs']} ms';
       });
     } catch (e, stack) {
       debugPrint('ListenVision detection: $e\n$stack');
@@ -206,7 +257,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     _closed = true;
-    _timer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_release());
     super.dispose();
@@ -214,6 +264,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   Future<void> _release() async {
     await _initialization;
+    if (_camera?.value.isStreamingImages ?? false) {
+      await _camera!.stopImageStream();
+    }
     await _pending;
     // Initialization might still be completing. Its closed checks stop setup;
     // any already-created resources are released here.
@@ -273,3 +326,4 @@ class _BoxPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _BoxPainter oldDelegate) => oldDelegate.boxes != boxes;
 }
+
