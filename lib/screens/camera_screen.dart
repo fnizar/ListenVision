@@ -12,6 +12,8 @@ import '../models/coco_labels.dart';
 import '../models/detection.dart';
 import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
+import '../utils/position_utils.dart';
+import '../utils/proximity_utils.dart';
 
 // Portrait Android YUV420 frames are sampled directly into a letterboxed RGB
 // tensor. Only one frame is processed at a time; incoming frames are dropped
@@ -167,6 +169,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   final _guidanceCoordinator = const GuidanceCoordinator();
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
+  String? _lastObservationSummary;
   double? _imageRatio;
 
   @override
@@ -266,6 +269,22 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         swapped ? frame.height : frame.width,
         swapped ? frame.width : frame.height,
       );
+      if (kDebugMode) {
+        // Stable ordering prevents confidence-order changes from repeating
+        // the same summary. Keep duplicate rows to reflect observation counts.
+        final rows = batch.observations.map((observation) =>
+            '- ${observation.detection.className} / '
+            '${PositionUtils.toReadableText(observation.position)} / '
+            '${ProximityUtils.toReadableText(observation.proximity)} / '
+            '${observation.distanceStatus.name}').toList()..sort();
+        final summary = rows.isEmpty
+            ? 'Observations: none'
+            : 'Observations:\n${rows.join('\n')}';
+        if (summary != _lastObservationSummary) {
+          _lastObservationSummary = summary;
+          debugPrint(summary);
+        }
+      }
       setState(() {
         _boxes = detections;
         observationBatch = batch;
