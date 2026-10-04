@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
 import '../models/coco_labels.dart';
+import '../models/detection.dart';
 
 // Portrait Android YUV420 frames are sampled directly into a letterboxed RGB
 // tensor. Only one frame is processed at a time; incoming frames are dropped
@@ -160,7 +161,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   bool _paused = false;
   String? _error;
   String _status = 'Loading camera and model...';
-  List<Map<String, Object>> _boxes = [];
+  List<Detection> _boxes = [];
   double? _imageRatio;
 
   @override
@@ -234,8 +235,23 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       final result = await compute(detectFrame, request);
       if (!mounted || _closed || _paused) return;
       final boxes = (result['boxes'] as List).cast<Map<String, Object>>();
+      // Create reusable objects only after NMS, so suppressed duplicate
+      // candidates cannot reach future guidance consumers.
+      final detections = boxes.map((box) {
+        final corners = box['box'] as List<double>;
+        // These corners already describe the upright image in [0, 1]. Keep
+        // that normalisation so geometry is independent of preview resolution.
+        return Detection(
+          className: cocoLabels[box['classId'] as int],
+          confidence: box['score'] as double,
+          x: (corners[0] + corners[2]) / 2,
+          y: (corners[1] + corners[3]) / 2,
+          width: corners[2] - corners[0],
+          height: corners[3] - corners[1],
+        );
+      }).toList();
       setState(() {
-        _boxes = boxes;
+        _boxes = detections;
         _imageRatio = result['ratio'] as double;
         _status = '${boxes.length} objects | ${stopwatch.elapsedMilliseconds} ms processing\n'
             'Prepare ${result['prepareMs']} ms | Model ${result['inferenceMs']} ms';
@@ -298,19 +314,21 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 }
 
 class _BoxPainter extends CustomPainter {
-  final List<Map<String, Object>> boxes;
+  final List<Detection> boxes;
   _BoxPainter(this.boxes);
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = Colors.greenAccent..style = PaintingStyle.stroke..strokeWidth = 3;
     for (final detection in boxes) {
-      final b = detection['box'] as List<double>;
-      final rect = Rect.fromLTRB(b[0] * size.width, b[1] * size.height,
-          b[2] * size.width, b[3] * size.height);
+      final rect = Rect.fromCenter(
+        center: Offset(detection.x * size.width, detection.y * size.height),
+        width: detection.width * size.width,
+        height: detection.height * size.height,
+      );
       canvas.drawRect(rect, paint);
-      final label = '${cocoLabels[detection['classId'] as int]} '
-          '${((detection['score'] as double) * 100).round()}%';
+      final label = '${detection.className} '
+          '${(detection.confidence * 100).round()}%';
       final text = TextPainter(text: TextSpan(text: label,
           style: const TextStyle(color: Colors.black, fontSize: 14,
               fontWeight: FontWeight.bold)), textDirection: TextDirection.ltr)
