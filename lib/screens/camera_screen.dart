@@ -10,6 +10,8 @@ import 'package:tflite_flutter/tflite_flutter.dart';
 
 import '../models/coco_labels.dart';
 import '../models/detection.dart';
+import '../models/obstacle_observation.dart';
+import '../services/guidance_coordinator.dart';
 
 // Portrait Android YUV420 frames are sampled directly into a letterboxed RGB
 // tensor. Only one frame is processed at a time; incoming frames are dropped
@@ -162,6 +164,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   String? _error;
   String _status = 'Loading camera and model...';
   List<Detection> _boxes = [];
+  final _guidanceCoordinator = const GuidanceCoordinator();
+  // Latest frame interpretation, ready for future guidance consumers.
+  ObstacleObservationBatch? observationBatch;
   double? _imageRatio;
 
   @override
@@ -211,6 +216,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   }
 
   Future<void> _detect(CameraImage frame) async {
+    final receivedAt = DateTime.now();
     _busy = true;
     final stopwatch = Stopwatch()..start();
     try {
@@ -250,8 +256,19 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           height: corners[3] - corners[1],
         );
       }).toList();
+      // Match the worker's upright-image dimensions without changing its
+      // preprocessing or using preview/model dimensions for frame context.
+      final swapped = description.sensorOrientation == 90 ||
+          description.sensorOrientation == 270;
+      final batch = _guidanceCoordinator.createObservations(
+        detections,
+        receivedAt,
+        swapped ? frame.height : frame.width,
+        swapped ? frame.width : frame.height,
+      );
       setState(() {
         _boxes = detections;
+        observationBatch = batch;
         _imageRatio = result['ratio'] as double;
         _status = '${boxes.length} objects | ${stopwatch.elapsedMilliseconds} ms processing\n'
             'Prepare ${result['prepareMs']} ms | Model ${result['inferenceMs']} ms';
@@ -267,7 +284,12 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _paused = state != AppLifecycleState.resumed;
-    if (_paused && mounted) setState(() => _boxes = []);
+    if (_paused && mounted) {
+      setState(() {
+        _boxes = [];
+        observationBatch = null;
+      });
+    }
   }
 
   @override
