@@ -2,6 +2,8 @@ enum ProximityLevel {
   veryClose,
   nearby,
   far,
+  /// Proximity cannot be determined from an available, usable distance estimate.
+  unknown,
 }
 
 class ProximityUtils {
@@ -27,6 +29,8 @@ class ProximityUtils {
 
       case ProximityLevel.far:
         return 'far';
+      case ProximityLevel.unknown:
+        return 'unknown';
     }
   }
 }
