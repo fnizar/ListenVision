@@ -170,6 +170,10 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
   String? _lastObservationSummary;
+  List<Detection> _lastMeasurementDetections = [];
+  DateTime? _lastMeasurementLogAt;
+  int? _lastMeasurementWidth;
+  int? _lastMeasurementHeight;
   double? _imageRatio;
 
   @override
@@ -263,6 +267,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       // preprocessing or using preview/model dimensions for frame context.
       final swapped = description.sensorOrientation == 90 ||
           description.sensorOrientation == 270;
+      if (kDebugMode) {
+        _logCalibrationMeasurements(
+          detections,
+          swapped ? frame.height : frame.width,
+          swapped ? frame.width : frame.height,
+        );
+      }
       final batch = _guidanceCoordinator.createObservations(
         detections,
         receivedAt,
@@ -297,6 +308,68 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       if (mounted && !_closed) setState(() => _error = e.toString());
     } finally {
       _busy = false;
+    }
+  }
+
+  /// Logs restored upright-image measurements, never model/preview pixels.
+  /// Suppression is for manual calibration collection, not periodic sampling.
+  void _logCalibrationMeasurements(
+    List<Detection> detections,
+    int imageWidth,
+    int imageHeight,
+  ) {
+    if (!kDebugMode) return;
+    final now = DateTime.now();
+    final previousTime = _lastMeasurementLogAt;
+    if (previousTime != null &&
+        now.difference(previousTime) < const Duration(seconds: 1)) {
+      return;
+    }
+
+    final valid = detections.where((detection) =>
+        detection.className.isNotEmpty &&
+        detection.confidence.isFinite && detection.confidence >= 0 &&
+        detection.confidence <= 1 &&
+        [detection.x, detection.y, detection.width, detection.height]
+            .every((value) => value.isFinite && value >= 0 && value <= 1) &&
+        detection.width > 0 && detection.height > 0).toList()
+      ..sort((a, b) {
+        final labelOrder = a.className.compareTo(b.className);
+        if (labelOrder != 0) return labelOrder;
+        final heightOrder = a.height.compareTo(b.height);
+        return heightOrder != 0 ? heightOrder : a.width.compareTo(b.width);
+      });
+    // Compare against the last logged sample so gradual changes accumulate.
+    // Ignore confidence jitter; dimensions must change by at least 5% or 5 px.
+    var changed = imageWidth != _lastMeasurementWidth ||
+        imageHeight != _lastMeasurementHeight ||
+        valid.length != _lastMeasurementDetections.length;
+    if (!changed) {
+      for (var i = 0; i < valid.length; i++) {
+        final current = valid[i];
+        final previous = _lastMeasurementDetections[i];
+        if (current.className != previous.className ||
+            (current.height - previous.height).abs() * imageHeight >=
+                math.max(5.0, previous.height * imageHeight * 0.05) ||
+            (current.width - previous.width).abs() * imageWidth >=
+                math.max(5.0, previous.width * imageWidth * 0.05)) {
+          changed = true;
+          break;
+        }
+      }
+    }
+    if (!changed) return;
+    _lastMeasurementDetections = valid;
+    _lastMeasurementWidth = imageWidth;
+    _lastMeasurementHeight = imageHeight;
+    _lastMeasurementLogAt = now;
+    for (final detection in valid) {
+      debugPrint('Object: ${detection.className}\n'
+          'Confidence: ${(detection.confidence * 100).round()}%\n'
+          'Bounding box height: ${(detection.height * imageHeight).round()} px\n'
+          'Bounding box width: ${(detection.width * imageWidth).round()} px\n'
+          'Image height: $imageHeight px\n'
+          'Image width: $imageWidth px');
     }
   }
 
