@@ -13,6 +13,7 @@ import '../models/detection.dart';
 import '../models/distance_calibration.dart';
 import '../models/guidance_decision.dart';
 import '../services/obstacle_priority_service.dart';
+import '../services/audio_guidance_service.dart';
 import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
 import '../utils/position_utils.dart';
@@ -175,6 +176,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
   final _priorityService = const ObstaclePriorityService();
+  final _audioGuidance = AudioGuidanceService();
   GuidanceDecision? guidanceDecision;
   GuidanceDecision? _lastLoggedDecision;
   bool _hasLoggedDecision = false;
@@ -283,6 +285,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         swapped ? frame.width : frame.height,
       );
       final decision = _priorityService.selectPriority(batch.observations);
+      _audioGuidance.submit(decision);
       if (kDebugMode) {
         _logGuidanceDecision(decision);
         _logCalibrationMeasurements(batch);
@@ -428,6 +431,11 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _paused = state != AppLifecycleState.resumed;
+    if (_paused) {
+      unawaited(_audioGuidance.pause());
+    } else {
+      _audioGuidance.resume();
+    }
     if (_paused && mounted) {
       setState(() {
         _boxes = [];
@@ -442,6 +450,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     _closed = true;
+    unawaited(_audioGuidance.dispose());
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_release());
     super.dispose();
