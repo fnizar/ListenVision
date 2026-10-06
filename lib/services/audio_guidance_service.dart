@@ -51,9 +51,7 @@ class AudioGuidancePolicy {
 
   String messageFor(GuidanceDecision decision) {
     final observation = decision.observation;
-    final label = observation.detection.className == 'dining table'
-        ? 'table'
-        : observation.detection.className.trim();
+    final label = observation.category ?? '';
     if (label.isEmpty) return '';
     final object = '${label[0].toUpperCase()}${label.substring(1)}';
     final location = PositionUtils.toReadableText(observation.position);

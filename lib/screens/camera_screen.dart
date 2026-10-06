@@ -299,7 +299,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         // Stable ordering prevents confidence-order changes from repeating
         // the same summary. Keep duplicate rows to reflect observation counts.
         final rows = batch.observations.map((observation) =>
-            '- ${observation.detection.className} / '
+            '- ${observation.category} / '
             '${PositionUtils.toReadableText(observation.position)} / '
             '${ProximityUtils.toReadableText(observation.proximity)} / '
             '${observation.distanceStatus.name}').toList()..sort();
@@ -338,7 +338,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       final distance = current.distanceMeters;
       final oldDistance = old.distanceMeters;
       changed = changed || decision.score != previous.score ||
-          current.detection.className != old.detection.className ||
+          current.category != old.category ||
           current.position != old.position || current.proximity != old.proximity ||
           current.distanceStatus != old.distanceStatus ||
           (current.detection.x - old.detection.x).abs() >= 0.1 ||
@@ -356,7 +356,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     }
     final observation = decision.observation;
     debugPrint('Guidance Decision:\n'
-        'Object: ${observation.detection.className}\n'
+        'Object: ${observation.category}\n'
         'Position: ${PositionUtils.toReadableText(observation.position)}\n'
         'Distance: ${observation.distanceMeters == null ? 'unknown' : '${observation.distanceMeters!.toStringAsFixed(1)} m'}\n'
         'Proximity: ${ProximityUtils.toReadableText(observation.proximity)}\n'

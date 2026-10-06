@@ -53,7 +53,7 @@ void main() {
   });
   test('unknown proximity contributes zero', () {
     expect(service.selectPriority([obstacle('person')])!.score, 8);
-    expect(service.selectPriority([obstacle('book')])!.score, 3);
+    expect(service.selectPriority([obstacle('book')]), isNull);
   });
   test('same score uses confidence as tie breaker', () {
     final low = obstacle('car', confidence: 0.7);
@@ -67,17 +67,15 @@ void main() {
     final valid = obstacle('chair');
     expect(service.selectPriority([invalid, valid])!.observation, same(valid));
   });
-  test('table aliases and requested object weights are supported', () {
+  test('supported COCO labels retain intended object weights', () {
     for (final entry in {
       'person': 5,
       'car': 5,
       'bus': 5,
       'truck': 5,
-      'stairs': 5,
       'bicycle': 4,
       'motorcycle': 4,
       'chair': 2,
-      'table': 2,
       'dining table': 2,
     }.entries) {
       expect(

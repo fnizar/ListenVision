@@ -17,7 +17,7 @@ class GuidanceDiagnostics {
     final observation = decision?.observation;
     final key = observation == null
         ? 'none'
-        : '${observation.detection.className}/${observation.position.name}/'
+        : '${observation.category}/${observation.position.name}/'
               '${observation.proximity.name}/${decision!.score}';
     if (key == _lastSelection && audioAction != 'spoken') return null;
     _lastSelection = key;
@@ -27,7 +27,9 @@ class GuidanceDiagnostics {
     }
     final current = decision.observation;
     return 'ListenVision Guidance Cycle\n'
-        'Detected: ${current.detection.className}\n'
+        'Detected: ${current.category}\n'
+        'Raw detector class: ${current.detection.className}\n'
+        'ListenVision category: ${current.category}\n'
         'Confidence: ${(current.detection.confidence * 100).round()}%\n'
         'Position: ${PositionUtils.toReadableText(current.position)}\n'
         'Distance: ${current.distanceMeters == null ? 'unknown' : '${current.distanceMeters!.toStringAsFixed(2)} m'}\n'

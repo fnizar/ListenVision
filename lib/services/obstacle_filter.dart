@@ -1,32 +1,15 @@
 import '../models/detection.dart';
+import '../models/obstacle_category.dart';
 
 class ObstacleFilter {
-  // COCO classes that correspond to ListenVision obstacle categories.
-  static const Set<String> relevantClasses = {
-    // Pedestrian
-    'person',
+  static Set<String> get relevantClasses =>
+      ObstacleCategory.cocoMapping.keys.toSet();
 
-    // Chair
-    'chair',
-
-    // Table
-    'dining table',
-
-    // Vehicle
-    'car',
-    'motorcycle',
-    'bus',
-    'truck',
-
-    // Bicycle
-    'bicycle',
-  };
-
-  static List<Detection> filterRelevantObstacles(
-    List<Detection> detections,
-  ) {
-    return detections.where((detection) {
-      return relevantClasses.contains(detection.className);
-    }).toList();
-  }
+  static List<Detection> filterRelevantObstacles(List<Detection> detections) =>
+      detections
+          .where(
+            (detection) =>
+                ObstacleCategory.fromCoco(detection.className) != null,
+          )
+          .toList();
 }

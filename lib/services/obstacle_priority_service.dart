@@ -8,10 +8,11 @@ class ObstaclePriorityService {
   const ObstaclePriorityService();
 
   static const _objectWeights = <String, int>{
-    'person': 5, 'car': 5, 'bus': 5, 'truck': 5, 'stairs': 5,
-    'bicycle': 4, 'motorcycle': 4, 'chair': 2, 'table': 2,
-    // The detector uses the COCO label for tables.
-    'dining table': 2,
+    'person': 5,
+    'vehicle': 5,
+    'bicycle': 4,
+    'chair': 2,
+    'table': 2,
   };
 
   /// Selects one valid observation without sorting or modifying the input.
@@ -20,6 +21,8 @@ class ObstaclePriorityService {
     GuidanceDecision? selected;
     for (final observation in observations) {
       final detection = observation.detection;
+      final category = observation.category;
+      if (category == null) continue;
       // Detection's constructor does not validate its normalised contract.
       if (detection.className.trim().isEmpty ||
           !detection.confidence.isFinite ||
@@ -45,7 +48,10 @@ class ObstaclePriorityService {
           ? 3
           : 1;
       final score =
-          (_objectWeights[detection.className] ?? 0) +
+          // Preserve the established motorcycle importance within the vehicle group.
+          (category == 'vehicle' && detection.className == 'motorcycle'
+              ? 4
+              : _objectWeights[category]!) +
           proximityScore +
           positionScore;
       if (selected == null ||
@@ -57,7 +63,7 @@ class ObstaclePriorityService {
           observation: observation,
           score: score,
           message:
-              '${detection.className} '
+              '$category '
               '${PositionUtils.toReadableText(observation.position)}',
         );
       }

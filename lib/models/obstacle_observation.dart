@@ -1,6 +1,7 @@
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
 import 'detection.dart';
+import 'obstacle_category.dart';
 
 /// Whether distance was estimated, or why an estimate is unavailable.
 enum DistanceStatus {
@@ -16,6 +17,10 @@ enum DistanceStatus {
 /// An estimated distance is approximate, not a ground-truth measurement.
 class ObstacleObservation {
   final Detection detection;
+
+  /// Canonical guidance category; the detection retains the raw COCO label.
+  /// Null means unsupported and must never be selected for guidance.
+  String? get category => ObstacleCategory.fromCoco(detection.className);
   final HorizontalPosition position;
   final double? distanceMeters;
   final ProximityLevel proximity;

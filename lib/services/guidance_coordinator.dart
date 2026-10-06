@@ -1,6 +1,7 @@
 import '../models/detection.dart';
 import '../models/distance_calibration.dart';
 import '../models/obstacle_observation.dart';
+import '../models/obstacle_category.dart';
 import '../utils/proximity_utils.dart';
 import 'obstacle_filter.dart';
 import 'distance_service.dart';
@@ -33,7 +34,10 @@ class GuidanceCoordinator {
     var status = DistanceStatus.uncalibrated;
     final config = calibration;
     if (config != null) {
-      final referenceHeight = config.supportedClassHeights[detection.className];
+      final referenceHeight =
+          config.supportedClassHeights[ObstacleCategory.fromCoco(
+            detection.className,
+          )];
       if (referenceHeight == null) {
         status = DistanceStatus.unsupportedClass;
       } else {

@@ -54,6 +54,42 @@ class FakeSpeech implements GuidanceSpeechEngine {
 
 void main() {
   final start = DateTime.utc(2026);
+  test('canonical categories produce navigation focused messages', () {
+    final policy = AudioGuidancePolicy();
+    expect(
+      policy.messageFor(
+        warning(
+          label: 'chair',
+          position: HorizontalPosition.left,
+          proximity: ProximityLevel.unknown,
+        ),
+      ),
+      'Chair left',
+    );
+    expect(
+      policy.messageFor(
+        warning(
+          label: 'dining table',
+          position: HorizontalPosition.right,
+          proximity: ProximityLevel.far,
+        ),
+      ),
+      'Table right, far',
+    );
+    expect(
+      policy.messageFor(
+        warning(label: 'car', proximity: ProximityLevel.veryClose),
+      ),
+      'Vehicle ahead, very close',
+    );
+    expect(
+      policy.messageFor(
+        warning(label: 'bicycle', position: HorizontalPosition.left),
+      ),
+      'Bicycle left, nearby',
+    );
+    expect(policy.request(warning(label: 'stairs'), start), isNull);
+  });
   test(
     'concise ahead, left, right and unknown messages omit numeric distance',
     () {
