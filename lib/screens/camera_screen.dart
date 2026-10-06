@@ -14,6 +14,7 @@ import '../models/distance_calibration.dart';
 import '../models/guidance_decision.dart';
 import '../services/obstacle_priority_service.dart';
 import '../services/audio_guidance_service.dart';
+import '../services/guidance_diagnostics.dart';
 import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
 import '../utils/position_utils.dart';
@@ -176,7 +177,10 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
   final _priorityService = const ObstaclePriorityService();
-  final _audioGuidance = AudioGuidanceService();
+  final _guidanceDiagnostics = GuidanceDiagnostics();
+  late final _audioGuidance = AudioGuidanceService(
+    diagnostics: _guidanceDiagnostics,
+  );
   GuidanceDecision? guidanceDecision;
   GuidanceDecision? _lastLoggedDecision;
   bool _hasLoggedDecision = false;
@@ -285,6 +289,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         swapped ? frame.width : frame.height,
       );
       final decision = _priorityService.selectPriority(batch.observations);
+      if (kDebugMode && decision == null) {
+        _guidanceDiagnostics.report(null, audioAction: 'suppressed');
+      }
       _audioGuidance.submit(decision);
       if (kDebugMode) {
         _logGuidanceDecision(decision);

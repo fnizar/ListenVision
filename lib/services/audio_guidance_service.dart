@@ -4,6 +4,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import '../models/guidance_decision.dart';
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
+import 'guidance_diagnostics.dart';
 
 /// Injectable platform boundary; tests need no physical TTS engine.
 abstract class GuidanceSpeechEngine {
@@ -88,6 +89,7 @@ class AudioGuidanceService {
   final GuidanceSpeechEngine _engine;
   final AudioGuidancePolicy _policy;
   final DateTime Function() _now;
+  final GuidanceDiagnostics? diagnostics;
   Future<void>? _initialization;
   GuidanceDecision? _pending;
   bool _hasPending = false;
@@ -101,6 +103,7 @@ class AudioGuidanceService {
     GuidanceSpeechEngine? engine,
     AudioGuidancePolicy? policy,
     DateTime Function()? now,
+    this.diagnostics,
   }) : _engine = engine ?? FlutterGuidanceSpeechEngine(),
        _policy = policy ?? AudioGuidancePolicy(),
        _now = now ?? DateTime.now;
@@ -127,7 +130,14 @@ class AudioGuidanceService {
           continue;
         }
         final message = _policy.request(decision, _now());
-        if (message == null) continue;
+        if (message == null) {
+          diagnostics?.report(
+            decision,
+            audioAction: 'suppressed',
+            audioMessage: _policy.messageFor(decision),
+          );
+          continue;
+        }
         await _engine.stop();
         if (_paused || _disposed || generation != _generation) {
           _policy.reset();
@@ -136,6 +146,11 @@ class AudioGuidanceService {
         await _engine.speak(message);
         if (_paused || _disposed) await _engine.stop();
         if (kDebugMode) debugPrint('Audio Guidance:\n"$message"');
+        diagnostics?.report(
+          decision,
+          audioAction: 'spoken',
+          audioMessage: message,
+        );
       }
     } catch (error) {
       _failed = true;
