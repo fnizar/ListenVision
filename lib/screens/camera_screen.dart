@@ -267,13 +267,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       // preprocessing or using preview/model dimensions for frame context.
       final swapped = description.sensorOrientation == 90 ||
           description.sensorOrientation == 270;
-      if (kDebugMode) {
-        _logCalibrationMeasurements(
-          detections,
-          swapped ? frame.height : frame.width,
-          swapped ? frame.width : frame.height,
-        );
-      }
       final batch = _guidanceCoordinator.createObservations(
         detections,
         receivedAt,
@@ -281,6 +274,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         swapped ? frame.width : frame.height,
       );
       if (kDebugMode) {
+        _logCalibrationMeasurements(batch);
         // Stable ordering prevents confidence-order changes from repeating
         // the same summary. Keep duplicate rows to reflect observation counts.
         final rows = batch.observations.map((observation) =>
@@ -312,13 +306,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   }
 
   /// Logs restored upright-image measurements, never model/preview pixels.
-  /// Suppression is for manual calibration collection, not periodic sampling.
-  void _logCalibrationMeasurements(
-    List<Detection> detections,
-    int imageWidth,
-    int imageHeight,
-  ) {
+  /// This logging supports empirical calibration by collecting bounding box
+  /// measurements from the actual smartphone camera stream.
+  void _logCalibrationMeasurements(ObstacleObservationBatch batch) {
     if (!kDebugMode) return;
+    final imageWidth = batch.uprightImageWidth;
+    final imageHeight = batch.uprightImageHeight;
+    final detections = batch.observations.map((o) => o.detection);
     final now = DateTime.now();
     final previousTime = _lastMeasurementLogAt;
     if (previousTime != null &&
@@ -340,7 +334,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         return heightOrder != 0 ? heightOrder : a.width.compareTo(b.width);
       });
     // Compare against the last logged sample so gradual changes accumulate.
-    // Ignore confidence jitter; dimensions must change by at least 5% or 5 px.
+    // Ignore confidence jitter; require the larger of 5% and 5 px.
+    // Repeat stable samples after five seconds, subject to frame availability.
     var changed = imageWidth != _lastMeasurementWidth ||
         imageHeight != _lastMeasurementHeight ||
         valid.length != _lastMeasurementDetections.length;
@@ -358,18 +353,24 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         }
       }
     }
-    if (!changed) return;
+    final cooldownElapsed = previousTime == null ||
+        now.difference(previousTime) >= const Duration(seconds: 5);
+    if (!changed && !cooldownElapsed) return;
     _lastMeasurementDetections = valid;
     _lastMeasurementWidth = imageWidth;
     _lastMeasurementHeight = imageHeight;
     _lastMeasurementLogAt = now;
     for (final detection in valid) {
-      debugPrint('Object: ${detection.className}\n'
+      final observation = batch.observations.firstWhere(
+          (observation) => identical(observation.detection, detection));
+      debugPrint('Calibration Sample:\n'
+          'Object: ${detection.className}\n'
           'Confidence: ${(detection.confidence * 100).round()}%\n'
           'Bounding box height: ${(detection.height * imageHeight).round()} px\n'
           'Bounding box width: ${(detection.width * imageWidth).round()} px\n'
           'Image height: $imageHeight px\n'
-          'Image width: $imageWidth px');
+          'Image width: $imageWidth px\n'
+          'Status: ${observation.distanceStatus.name}');
     }
   }
 
@@ -458,4 +459,3 @@ class _BoxPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _BoxPainter oldDelegate) => oldDelegate.boxes != boxes;
 }
-
