@@ -2,6 +2,15 @@
 /// Focal length must use the same upright image pixel scale as the box height.
 /// The caller must ensure the lens, crop, zoom and resolution match calibration.
 class DistanceCalibration {
+  /// Initial Samsung profile supplied from controlled Android-stream YOLO-box
+  /// measurements. Valid only for the camera setup used in those experiments;
+  /// 1.7 m is a person reference-height assumption, not every person's height.
+  static final samsungPerson = DistanceCalibration(
+    identifier: 'samsung-person-initial',
+    focalLengthPixels: 204,
+    supportedClassHeights: {'person': 1.7},
+  );
+
   final String identifier;
   final double focalLengthPixels;
 

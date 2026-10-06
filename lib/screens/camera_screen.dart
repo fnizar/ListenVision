@@ -10,6 +10,7 @@ import 'package:tflite_flutter/tflite_flutter.dart';
 
 import '../models/coco_labels.dart';
 import '../models/detection.dart';
+import '../models/distance_calibration.dart';
 import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
 import '../utils/position_utils.dart';
@@ -166,7 +167,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   String? _error;
   String _status = 'Loading camera and model...';
   List<Detection> _boxes = [];
-  final _guidanceCoordinator = const GuidanceCoordinator();
+  final _guidanceCoordinator = GuidanceCoordinator(
+    calibration: DistanceCalibration.samsungPerson,
+  );
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
   String? _lastObservationSummary;
@@ -370,6 +373,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           'Bounding box width: ${(detection.width * imageWidth).round()} px\n'
           'Image height: $imageHeight px\n'
           'Image width: $imageWidth px\n'
+          'Estimated distance: ${observation.distanceMeters == null ? 'unknown' : '${observation.distanceMeters!.toStringAsFixed(2)} metres'}\n'
+          'Proximity: ${ProximityUtils.toReadableText(observation.proximity)}\n'
           'Status: ${observation.distanceStatus.name}');
     }
   }
