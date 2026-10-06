@@ -11,6 +11,8 @@ import 'package:tflite_flutter/tflite_flutter.dart';
 import '../models/coco_labels.dart';
 import '../models/detection.dart';
 import '../models/distance_calibration.dart';
+import '../models/guidance_decision.dart';
+import '../services/obstacle_priority_service.dart';
 import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
 import '../utils/position_utils.dart';
@@ -172,6 +174,10 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   );
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
+  final _priorityService = const ObstaclePriorityService();
+  GuidanceDecision? guidanceDecision;
+  GuidanceDecision? _lastLoggedDecision;
+  bool _hasLoggedDecision = false;
   String? _lastObservationSummary;
   List<Detection> _lastMeasurementDetections = [];
   DateTime? _lastMeasurementLogAt;
@@ -276,7 +282,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         swapped ? frame.height : frame.width,
         swapped ? frame.width : frame.height,
       );
+      final decision = _priorityService.selectPriority(batch.observations);
       if (kDebugMode) {
+        _logGuidanceDecision(decision);
         _logCalibrationMeasurements(batch);
         // Stable ordering prevents confidence-order changes from repeating
         // the same summary. Keep duplicate rows to reflect observation counts.
@@ -296,6 +304,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       setState(() {
         _boxes = detections;
         observationBatch = batch;
+        guidanceDecision = decision;
         _imageRatio = result['ratio'] as double;
         _status = '${boxes.length} objects | ${stopwatch.elapsedMilliseconds} ms processing\n'
             'Prepare ${result['prepareMs']} ms | Model ${result['inferenceMs']} ms';
@@ -306,6 +315,43 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     } finally {
       _busy = false;
     }
+  }
+
+  /// Compare semantic selection and coarse geometry, not frame object identity.
+  void _logGuidanceDecision(GuidanceDecision? decision) {
+    if (!kDebugMode) return;
+    final previous = _lastLoggedDecision;
+    var changed = !_hasLoggedDecision || (decision == null) != (previous == null);
+    if (decision != null && previous != null) {
+      final current = decision.observation;
+      final old = previous.observation;
+      final distance = current.distanceMeters;
+      final oldDistance = old.distanceMeters;
+      changed = changed || decision.score != previous.score ||
+          current.detection.className != old.detection.className ||
+          current.position != old.position || current.proximity != old.proximity ||
+          current.distanceStatus != old.distanceStatus ||
+          (current.detection.x - old.detection.x).abs() >= 0.1 ||
+          (current.detection.y - old.detection.y).abs() >= 0.1 ||
+          (distance == null) != (oldDistance == null) ||
+          (distance != null && oldDistance != null &&
+              (distance - oldDistance).abs() >= math.max(0.2, oldDistance * 0.1));
+    }
+    if (!changed) return;
+    _lastLoggedDecision = decision;
+    _hasLoggedDecision = true;
+    if (decision == null) {
+      debugPrint('Guidance Decision: none');
+      return;
+    }
+    final observation = decision.observation;
+    debugPrint('Guidance Decision:\n'
+        'Object: ${observation.detection.className}\n'
+        'Position: ${PositionUtils.toReadableText(observation.position)}\n'
+        'Distance: ${observation.distanceMeters == null ? 'unknown' : '${observation.distanceMeters!.toStringAsFixed(1)} m'}\n'
+        'Proximity: ${ProximityUtils.toReadableText(observation.proximity)}\n'
+        'Priority score: ${decision.score}\n'
+        'Message: ${decision.message}');
   }
 
   /// Logs restored upright-image measurements, never model/preview pixels.
@@ -386,6 +432,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       setState(() {
         _boxes = [];
         observationBatch = null;
+        guidanceDecision = null;
+        _lastLoggedDecision = null;
+        _hasLoggedDecision = false;
       });
     }
   }
