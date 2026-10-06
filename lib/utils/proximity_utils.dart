@@ -2,12 +2,16 @@ enum ProximityLevel {
   veryClose,
   nearby,
   far,
+
   /// Proximity cannot be determined from an available, usable distance estimate.
   unknown,
 }
 
 class ProximityUtils {
   static ProximityLevel fromDistance(double distanceMeters) {
+    if (!distanceMeters.isFinite || distanceMeters <= 0) {
+      return ProximityLevel.unknown;
+    }
     if (distanceMeters <= 1.5) {
       return ProximityLevel.veryClose;
     }

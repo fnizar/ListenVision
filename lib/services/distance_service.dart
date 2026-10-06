@@ -4,13 +4,18 @@ class DistanceService {
     required double focalLengthPixels,
     required double boundingBoxHeightPixels,
   }) {
-    if (referenceHeightMeters <= 0 ||
+    if (!referenceHeightMeters.isFinite ||
+        !focalLengthPixels.isFinite ||
+        !boundingBoxHeightPixels.isFinite ||
+        referenceHeightMeters <= 0 ||
         focalLengthPixels <= 0 ||
         boundingBoxHeightPixels <= 0) {
       return null;
     }
 
-    return (referenceHeightMeters * focalLengthPixels) /
-        boundingBoxHeightPixels;
+    // Assumes full visible reference height and matching calibrated pixel scale.
+    final distance =
+        (referenceHeightMeters * focalLengthPixels) / boundingBoxHeightPixels;
+    return distance.isFinite && distance > 0 ? distance : null;
   }
 }
