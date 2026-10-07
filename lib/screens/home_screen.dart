@@ -1,65 +1,230 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import '../controllers/guidance_controller.dart';
+import '../services/voice_command_service.dart';
+import 'camera_screen.dart';
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  /// Injected controllers keep accessibility tests independent of hardware.
+  final GuidanceController? controller;
+  final VoiceCommandController? voiceController;
+  const HomeScreen({super.key, this.controller, this.voiceController});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          "ListenVision",
-        ),
-        centerTitle: true,
-      ),
+  State<HomeScreen> createState() => _HomeScreenState();
+}
 
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
+  late final GuidanceController _guidance;
+  late final VoiceCommandController _voice;
 
-          children: [
-
-            const Icon(
-              Icons.camera_alt,
-              size: 90,
-              color: Colors.blue,
-            ),
-
-            const SizedBox(height: 30),
-
-            const Text(
-              "Ready to Assist",
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            const Text(
-              "Detect obstacles and receive\nreal-time audio guidance",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-              ),
-            ),
-
-            const SizedBox(height: 40),
-
-            ElevatedButton(
-              onPressed: () {
-                // Camera detection will be added here later
-              },
-
-              child: const Text(
-                "Start Detection",
-              ),
-            ),
-
-          ],
-        ),
-      ),
-    );
+  @override
+  void initState() {
+    super.initState();
+    _guidance = widget.controller ?? GuidanceController();
+    _voice =
+        widget.voiceController ??
+        VoiceCommandController(
+          onListeningChanged: _guidance.setVoiceListening,
+          onCommand: _guidance.handleCommand,
+        );
+    WidgetsBinding.instance.addObserver(this);
   }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final foreground = state == AppLifecycleState.resumed;
+    _guidance.setForeground(foreground);
+    // Permission dialogs can temporarily make the app inactive. Cancel only on
+    // actual backgrounding so the first microphone grant can finish normally.
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      unawaited(_voice.cancel());
+    }
+  }
+
+  Future<void> _toggleGuidance() async {
+    await _voice.cancel();
+    if (!mounted) return;
+    if (_guidance.cameraRequested) {
+      await _guidance.stop();
+    } else {
+      _guidance.start();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    if (widget.voiceController == null) _voice.dispose();
+    if (widget.controller == null) _guidance.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([_guidance, _voice]),
+    builder: (context, _) => Scaffold(
+      appBar: AppBar(title: const Text('ListenVision')),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Hear concise warnings about nearby obstacles.',
+                style: TextStyle(fontSize: 22),
+              ),
+              const SizedBox(height: 20),
+              Semantics(
+                liveRegion: true,
+                label: 'System state: ${_guidance.stateDescription}',
+                excludeSemantics: true,
+                child: Text(
+                  'State: ${_guidance.stateText}',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              if (_guidance.stateDescription != _guidance.stateText)
+                Text(_guidance.stateDescription),
+              if (_guidance.audioIssue != null)
+                Semantics(liveRegion: true, child: Text(_guidance.audioIssue!)),
+              const SizedBox(height: 16),
+              if (_guidance.cameraRequested) ...[
+                Semantics(
+                  header: true,
+                  child: const Text(
+                    'Current guidance',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text('Current obstacle: ${_guidance.obstacleText}'),
+                Text('Position: ${_guidance.positionText}'),
+                Text('Proximity: ${_guidance.proximityText}'),
+                const SizedBox(height: 8),
+                Text(
+                  _guidance.guidanceText,
+                  style: const TextStyle(fontSize: 24),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  key: const ValueKey('live-camera'),
+                  height: 260,
+                  child: CameraScreen(controller: _guidance),
+                ),
+                const SizedBox(height: 16),
+              ],
+              Semantics(liveRegion: true, child: Text(_voice.status)),
+              const SizedBox(height: 16),
+              ExpansionTile(
+                title: const Text('Audio and feedback settings'),
+                children: [
+                  SwitchListTile(
+                    title: const Text('Speech enabled'),
+                    subtitle: const Text(
+                      'Obstacle warnings and control confirmations',
+                    ),
+                    value: _guidance.audioSettings.speechEnabled,
+                    onChanged: (enabled) => unawaited(
+                      _guidance.updateAudioSettings(
+                        _guidance.audioSettings.copyWith(
+                          speechEnabled: enabled,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Speech rate: slow to fast'),
+                        Semantics(
+                          label: 'Speech rate',
+                          child: Slider(
+                            min: 0.25,
+                            max: 0.75,
+                            divisions: 4,
+                            value: _guidance.audioSettings.speechRate,
+                            label:
+                                '${(_guidance.audioSettings.speechRate * 100).round()}%',
+                            semanticFormatterCallback: (value) =>
+                                'Speech rate ${(value * 100).round()} percent',
+                            onChanged: (rate) => unawaited(
+                              _guidance.updateAudioSettings(
+                                _guidance.audioSettings.copyWith(
+                                  speechRate: rate,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const Text(
+                          'Use Android media volume buttons to adjust speech volume.',
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                    ),
+                  ),
+                  SwitchListTile(
+                    title: const Text('Haptic warning'),
+                    subtitle: const Text(
+                      'Brief feedback for very close obstacles',
+                    ),
+                    value: _guidance.hapticEnabled,
+                    onChanged: _guidance.setHapticEnabled,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _guidance.stopping ? null : _toggleGuidance,
+                  child: Text(
+                    _guidance.cameraRequested
+                        ? 'Stop Guidance'
+                        : 'Start Guidance',
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  icon: Icon(_voice.listening ? Icons.mic_off : Icons.mic),
+                  label: Text(
+                    _voice.listening
+                        ? 'Cancel voice command'
+                        : 'Activate voice commands',
+                  ),
+                  onPressed: _guidance.stopping
+                      ? null
+                      : () => unawaited(
+                          _voice.listening ? _voice.cancel() : _voice.listen(),
+                        ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

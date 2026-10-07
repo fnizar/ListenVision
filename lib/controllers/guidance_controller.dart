@@ -1,0 +1,254 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import '../models/audio_settings.dart';
+import '../models/guidance_decision.dart';
+import '../services/audio_guidance_service.dart';
+import '../services/guidance_diagnostics.dart';
+import '../services/haptic_warning_service.dart';
+import '../services/voice_command_service.dart';
+import '../utils/position_utils.dart';
+import '../utils/proximity_utils.dart';
+
+enum GuidanceState { ready, cameraActive, guidanceActive, stopped, error }
+
+/// Application controls and presentation state only. The existing camera
+/// component still owns frames, inference, observations and priority selection.
+class GuidanceController extends ChangeNotifier {
+  final diagnostics = GuidanceDiagnostics();
+  late final AudioGuidanceService _audio;
+  final HapticWarningService _haptics;
+  final _messages = AudioGuidancePolicy();
+  AudioSettings audioSettings = AudioSettings();
+  GuidanceState state = GuidanceState.ready;
+  GuidanceDecision? decision;
+  bool cameraRequested = false;
+  bool stopping = false;
+  bool _cameraMounted = false;
+  bool _foreground = true;
+  bool _listening = false;
+  bool _closed = false;
+  bool _confirming = false;
+  bool _startConfirmationPending = false;
+  Future<void>? _confirmation;
+  Completer<void>? _release;
+  String? errorMessage;
+  String? audioIssue;
+
+  GuidanceController({
+    AudioGuidanceService? audio,
+    HapticWarningService? haptics,
+  }) : _haptics = haptics ?? HapticWarningService() {
+    _audio =
+        audio ??
+        AudioGuidanceService(
+          diagnostics: diagnostics,
+          onUnavailable: () {
+            if (_closed) return;
+            audioIssue =
+                'Speech unavailable. The guidance summary and manual controls remain available.';
+            notifyListeners();
+          },
+        );
+  }
+
+  String get stateText => switch (state) {
+    GuidanceState.ready => 'Ready',
+    GuidanceState.cameraActive => 'Camera active',
+    GuidanceState.guidanceActive => 'Guidance active',
+    GuidanceState.stopped => 'Stopped',
+    GuidanceState.error => 'Error',
+  };
+  String get stateDescription => !_foreground && cameraRequested
+      ? 'Guidance paused while the app is in the background.'
+      : stopping
+      ? 'Stopping camera and guidance.'
+      : errorMessage ??
+            (cameraRequested && state == GuidanceState.ready
+                ? 'Starting camera.'
+                : stateText);
+  String get obstacleText => decision?.observation.category ?? 'None';
+  String get positionText => decision == null
+      ? 'Unknown'
+      : PositionUtils.toReadableText(decision!.observation.position);
+  String get proximityText => decision == null
+      ? 'Unknown'
+      : ProximityUtils.toReadableText(decision!.observation.proximity);
+  String get guidanceText => decision == null
+      ? 'No current obstacle warning.'
+      : _messages.messageFor(decision!);
+  bool get hapticEnabled => _haptics.enabled;
+
+  void start() {
+    if (_closed || cameraRequested || stopping || !_foreground) return;
+    cameraRequested = true;
+    state = GuidanceState.ready;
+    errorMessage = null;
+    decision = null;
+    _startConfirmationPending = false;
+    _haptics.reset();
+    notifyListeners();
+  }
+
+  /// Registered by the camera component, so rapid start/stop before mounting
+  /// does not wait for a release callback that can never arrive.
+  void cameraMounted() {
+    _cameraMounted = true;
+    _release = Completer<void>();
+  }
+
+  Future<void> cameraReady() async {
+    if (_closed || !cameraRequested) return;
+    state = GuidanceState.cameraActive;
+    _startConfirmationPending = true;
+    notifyListeners();
+    await _confirmStartIfReady();
+  }
+
+  Future<void> _confirmStartIfReady() async {
+    if (!_startConfirmationPending ||
+        _closed ||
+        !cameraRequested ||
+        !_foreground ||
+        _listening ||
+        _confirming ||
+        state == GuidanceState.error) {
+      return;
+    }
+    _startConfirmationPending = false;
+    _confirming = true;
+    _confirmation = _audio.announceConfirmation(
+      'Guidance started',
+      shouldSpeak: () =>
+          !_closed && cameraRequested && _foreground && !_listening,
+    );
+    await _confirmation;
+    _confirming = false;
+    _resumeAudio();
+  }
+
+  void acceptDecision(GuidanceDecision? current) {
+    if (_closed ||
+        !cameraRequested ||
+        !_foreground ||
+        state == GuidanceState.error) {
+      return;
+    }
+    final previous = guidanceText;
+    final previousState = state;
+    decision = current;
+    state = GuidanceState.guidanceActive;
+    if (!_listening && !_confirming) {
+      _audio.submit(current);
+      _haptics.submit(current);
+    }
+    // Rebuild/announce only semantic summary changes, never confidence jitter.
+    if (previous != guidanceText || previousState != state) notifyListeners();
+  }
+
+  Future<void> stop() async {
+    if (_closed || stopping || !cameraRequested) return;
+    stopping = true;
+    cameraRequested = false;
+    _startConfirmationPending = false;
+    decision = null;
+    state = GuidanceState.stopped;
+    errorMessage = null;
+    notifyListeners(); // Removes camera; release waits for its in-flight frame.
+    await _audio.quiet();
+    await _confirmation;
+    if (_cameraMounted) await _release?.future;
+    if (_closed) return;
+    _haptics.reset();
+    if (_foreground && !_listening) {
+      await _audio.announceConfirmation(
+        'Guidance stopped',
+        shouldSpeak: () => !_closed && _foreground && !_listening,
+      );
+    }
+    if (_closed) return;
+    stopping = false;
+    notifyListeners();
+  }
+
+  void cameraReleased() {
+    _cameraMounted = false;
+    if (!(_release?.isCompleted ?? true)) _release!.complete();
+  }
+
+  void reportCameraError() {
+    if (_closed || !cameraRequested) return;
+    state = GuidanceState.error;
+    errorMessage =
+        'Camera guidance is unavailable. Check camera permission, then stop and try again.';
+    decision = null;
+    unawaited(_audio.pause());
+    notifyListeners();
+  }
+
+  Future<void> handleCommand(VoiceCommand command) async {
+    switch (command) {
+      case VoiceCommand.startGuidance:
+        start();
+      case VoiceCommand.stopGuidance:
+        await stop();
+    }
+  }
+
+  Future<void> setVoiceListening(bool listening) async {
+    if (_closed) return;
+    _listening = listening;
+    if (listening) {
+      await _audio.quiet();
+      await _confirmation;
+    } else {
+      _resumeAudio();
+    }
+  }
+
+  void setForeground(bool foreground) {
+    if (_closed || _foreground == foreground) return;
+    _foreground = foreground;
+    if (!foreground) {
+      decision = null;
+      unawaited(_audio.pause());
+    } else {
+      _resumeAudio();
+    }
+    notifyListeners();
+  }
+
+  void _resumeAudio() {
+    if (_startConfirmationPending) {
+      unawaited(_confirmStartIfReady());
+      return;
+    }
+    if (!_closed &&
+        cameraRequested &&
+        _foreground &&
+        !_listening &&
+        !_confirming &&
+        state != GuidanceState.error) {
+      _audio.resume();
+    }
+  }
+
+  Future<void> updateAudioSettings(AudioSettings settings) async {
+    if (_closed) return;
+    audioSettings = settings;
+    notifyListeners();
+    await _audio.updateSettings(settings);
+  }
+
+  void setHapticEnabled(bool enabled) {
+    _haptics.enabled = enabled;
+    _haptics.reset();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _closed = true;
+    unawaited(_audio.dispose());
+    super.dispose();
+  }
+}

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +12,8 @@ import '../models/detection.dart';
 import '../models/distance_calibration.dart';
 import '../models/guidance_decision.dart';
 import '../services/obstacle_priority_service.dart';
-import '../services/audio_guidance_service.dart';
-import '../services/guidance_diagnostics.dart';
+import '../controllers/guidance_controller.dart';
+
 import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
 import '../utils/position_utils.dart';
@@ -155,12 +154,14 @@ double boxOverlap(List<double> a, List<double> b) {
 }
 
 class CameraScreen extends StatefulWidget {
-  const CameraScreen({super.key});
+  final GuidanceController controller;
+  const CameraScreen({super.key, required this.controller});
   @override
   State<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
+class _CameraScreenState extends State<CameraScreen>
+    with WidgetsBindingObserver {
   CameraController? _camera;
   Interpreter? _model;
   Future<void>? _pending;
@@ -169,7 +170,6 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   bool _closed = false;
   bool _paused = false;
   String? _error;
-  String _status = 'Loading camera and model...';
   List<Detection> _boxes = [];
   final _guidanceCoordinator = GuidanceCoordinator(
     calibration: DistanceCalibration.samsungPerson,
@@ -177,10 +177,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
   final _priorityService = const ObstaclePriorityService();
-  final _guidanceDiagnostics = GuidanceDiagnostics();
-  late final _audioGuidance = AudioGuidanceService(
-    diagnostics: _guidanceDiagnostics,
-  );
+  late final _guidanceDiagnostics = widget.controller.diagnostics;
   GuidanceDecision? guidanceDecision;
   GuidanceDecision? _lastLoggedDecision;
   bool _hasLoggedDecision = false;
@@ -194,6 +191,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void initState() {
     super.initState();
+    widget.controller.cameraMounted();
     WidgetsBinding.instance.addObserver(this);
     _initialization = _initialize();
   }
@@ -226,21 +224,24 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       if (_closed) return;
       await camera.lockCaptureOrientation(DeviceOrientation.portraitUp);
       if (_closed) return;
-      setState(() => _status = 'Ready. Point at a person or chair.');
+      if (mounted) setState(() {});
       await camera.startImageStream((frame) {
         if (_busy || _closed || _paused || _error != null) return;
         _pending = _detect(frame);
       });
+      unawaited(widget.controller.cameraReady());
     } catch (e, stack) {
       debugPrint('ListenVision initialization: $e\n$stack');
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) {
+        setState(() => _error = e.toString());
+        widget.controller.reportCameraError();
+      }
     }
   }
 
   Future<void> _detect(CameraImage frame) async {
     final receivedAt = DateTime.now();
     _busy = true;
-    final stopwatch = Stopwatch()..start();
     try {
       if (frame.format.group != ImageFormatGroup.yuv420) {
         throw StateError('Unexpected camera format: ${frame.format.group}');
@@ -292,7 +293,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       if (kDebugMode && decision == null) {
         _guidanceDiagnostics.report(null, audioAction: 'suppressed');
       }
-      _audioGuidance.submit(decision);
+      widget.controller.acceptDecision(decision);
       if (kDebugMode) {
         _logGuidanceDecision(decision);
         _logCalibrationMeasurements(batch);
@@ -316,12 +317,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         observationBatch = batch;
         guidanceDecision = decision;
         _imageRatio = result['ratio'] as double;
-        _status = '${boxes.length} objects | ${stopwatch.elapsedMilliseconds} ms processing\n'
-            'Prepare ${result['prepareMs']} ms | Model ${result['inferenceMs']} ms';
       });
     } catch (e, stack) {
       debugPrint('ListenVision detection: $e\n$stack');
-      if (mounted && !_closed) setState(() => _error = e.toString());
+      if (mounted && !_closed) {
+        setState(() => _error = e.toString());
+        widget.controller.reportCameraError();
+      }
     } finally {
       _busy = false;
     }
@@ -438,11 +440,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _paused = state != AppLifecycleState.resumed;
-    if (_paused) {
-      unawaited(_audioGuidance.pause());
-    } else {
-      _audioGuidance.resume();
-    }
+    widget.controller.setForeground(!_paused);
     if (_paused && mounted) {
       setState(() {
         _boxes = [];
@@ -457,43 +455,65 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     _closed = true;
-    unawaited(_audioGuidance.dispose());
+
     WidgetsBinding.instance.removeObserver(this);
-    unawaited(_release());
+    unawaited(
+      _release()
+          .catchError((Object error) {
+            debugPrint('Camera release: $error');
+          })
+          .whenComplete(widget.controller.cameraReleased),
+    );
     super.dispose();
   }
 
   Future<void> _release() async {
     await _initialization;
-    if (_camera?.value.isStreamingImages ?? false) {
-      await _camera!.stopImageStream();
+    try {
+      if (_camera?.value.isStreamingImages ?? false) {
+        await _camera!.stopImageStream();
+      }
+    } finally {
+      await _pending;
+      // Stop/restart must release both resources, even if stopping the stream
+      // fails. Closing the model still waits for the existing worker to finish.
+      try {
+        await _camera?.dispose();
+      } finally {
+        _model?.close();
+      }
     }
-    await _pending;
-    // Initialization might still be completing. Its closed checks stop setup;
-    // any already-created resources are released here.
-    await _camera?.dispose();
-    _model?.close();
   }
 
   @override
   Widget build(BuildContext context) {
     final camera = _camera;
-    return Scaffold(
-      appBar: AppBar(title: const Text('ListenVision Camera')),
-      body: Column(children: [
-        Expanded(child: _error != null
-            ? Center(child: Padding(padding: const EdgeInsets.all(20),
-                child: SelectableText('Detection error:\n$_error\n\nClose and restart the app.')))
+    return Semantics(
+      label: 'Live rear camera preview',
+      child: ExcludeSemantics(
+        child: _error != null
+            ? const Center(
+                child: Text(
+                  'Camera unavailable. Use Stop Guidance to restart.',
+                ),
+              )
             : camera == null || !camera.value.isInitialized
-                ? const Center(child: CircularProgressIndicator())
-                : Center(child: AspectRatio(
-                    aspectRatio: _imageRatio ?? 1 / camera.value.aspectRatio,
-                    child: Stack(fit: StackFit.expand, children: [
+            ? const Center(child: CircularProgressIndicator())
+            : Center(
+                child: AspectRatio(
+                  aspectRatio: _imageRatio ?? 1 / camera.value.aspectRatio,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
                       CameraPreview(camera),
-                      IgnorePointer(child: CustomPaint(painter: _BoxPainter(_boxes))),
-                    ])))),
-        Padding(padding: const EdgeInsets.all(14), child: Text(_status)),
-      ]),
+                      IgnorePointer(
+                        child: CustomPaint(painter: _BoxPainter(_boxes)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+      ),
     );
   }
 }

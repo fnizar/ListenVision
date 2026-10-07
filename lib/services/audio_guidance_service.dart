@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import '../models/guidance_decision.dart';
+import '../models/audio_settings.dart';
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
 import 'guidance_diagnostics.dart';
@@ -13,19 +14,51 @@ abstract class GuidanceSpeechEngine {
   Future<void> stop();
 }
 
-class FlutterGuidanceSpeechEngine implements GuidanceSpeechEngine {
+/// Optional settings/confirmation boundary; existing test engines need no change.
+abstract class ConfigurableGuidanceSpeechEngine {
+  Future<void> configure(AudioSettings settings);
+  Future<void> confirm(String message);
+}
+
+class FlutterGuidanceSpeechEngine
+    implements GuidanceSpeechEngine, ConfigurableGuidanceSpeechEngine {
   final FlutterTts _tts = FlutterTts();
+  AudioSettings _settings = AudioSettings();
+  bool _initialized = false;
+  int _stopGeneration = 0;
   @override
   Future<void> initialize() async {
     if (!await _tts.isLanguageAvailable('en-US')) {
       throw StateError('English TTS is unavailable.');
     }
     await _tts.setLanguage('en-US');
-    await _tts.setSpeechRate(0.5);
+    await _tts.setSpeechRate(_settings.speechRate);
     await _tts.setVolume(1.0);
     // Await platform acceptance, not utterance completion, so urgent changes
     // can interrupt. Each accepted replacement is preceded by stop().
     await _tts.awaitSpeakCompletion(false);
+    _initialized = true;
+    await configure(_settings);
+  }
+
+  @override
+  Future<void> configure(AudioSettings settings) async {
+    _settings = settings;
+    if (_initialized) await _tts.setSpeechRate(settings.speechRate);
+  }
+
+  @override
+  Future<void> confirm(String message) async {
+    // Control confirmations finish before warning delivery resumes. The warning
+    // path continues to await acceptance only, preserving urgent interruptions.
+    final generation = _stopGeneration;
+    await _tts.awaitSpeakCompletion(true);
+    try {
+      if (generation != _stopGeneration) return;
+      await speak(message);
+    } finally {
+      await _tts.awaitSpeakCompletion(false);
+    }
   }
 
   @override
@@ -37,6 +70,7 @@ class FlutterGuidanceSpeechEngine implements GuidanceSpeechEngine {
 
   @override
   Future<void> stop() async {
+    _stopGeneration++;
     await _tts.stop();
   }
 }
@@ -88,6 +122,9 @@ class AudioGuidanceService {
   final AudioGuidancePolicy _policy;
   final DateTime Function() _now;
   final GuidanceDiagnostics? diagnostics;
+  final void Function()? onUnavailable;
+  AudioSettings _settings = AudioSettings();
+  Future<void>? _drainTask;
   Future<void>? _initialization;
   GuidanceDecision? _pending;
   bool _hasPending = false;
@@ -102,24 +139,28 @@ class AudioGuidanceService {
     AudioGuidancePolicy? policy,
     DateTime Function()? now,
     this.diagnostics,
+    this.onUnavailable,
   }) : _engine = engine ?? FlutterGuidanceSpeechEngine(),
        _policy = policy ?? AudioGuidancePolicy(),
        _now = now ?? DateTime.now;
 
   void submit(GuidanceDecision? decision) {
-    if (_paused || _disposed || _failed) return;
+    if (_paused || _disposed || _failed || !_settings.speechEnabled) return;
     if (decision == null && _pending == null && !_hasPending) return;
     _pending = decision;
     _hasPending = true;
     _generation++;
-    if (!_busy) unawaited(_drain());
+    if (!_busy) {
+      _drainTask = _drain();
+      unawaited(_drainTask!);
+    }
   }
 
   Future<void> _drain() async {
     _busy = true;
     try {
       await (_initialization ??= _engine.initialize());
-      while (_hasPending && !_paused && !_disposed) {
+      while (_hasPending && !_paused && !_disposed && _settings.speechEnabled) {
         final decision = _pending;
         final generation = _generation;
         _hasPending = false;
@@ -137,12 +178,17 @@ class AudioGuidanceService {
           continue;
         }
         await _engine.stop();
-        if (_paused || _disposed || generation != _generation) {
+        if (_paused ||
+            _disposed ||
+            !_settings.speechEnabled ||
+            generation != _generation) {
           _policy.reset();
           continue;
         }
         await _engine.speak(message);
-        if (_paused || _disposed) await _engine.stop();
+        if (_paused || _disposed || !_settings.speechEnabled) {
+          await _engine.stop();
+        }
         if (kDebugMode) debugPrint('Audio Guidance:\n"$message"');
         diagnostics?.report(
           decision,
@@ -153,9 +199,72 @@ class AudioGuidanceService {
     } catch (error) {
       _failed = true;
       _hasPending = false;
+      onUnavailable?.call();
       if (kDebugMode) debugPrint('Audio guidance unavailable: $error');
     } finally {
       _busy = false;
+    }
+  }
+
+  /// Muting clears pending requests immediately without changing cooldown rules.
+  Future<void> updateSettings(AudioSettings settings) async {
+    _settings = settings;
+    if (!settings.speechEnabled) {
+      _pending = null;
+      _hasPending = false;
+      _generation++;
+      try {
+        await _engine.stop();
+      } catch (_) {
+        onUnavailable?.call();
+      }
+    }
+    final engine = _engine;
+    if (engine is ConfigurableGuidanceSpeechEngine) {
+      try {
+        await (engine as ConfigurableGuidanceSpeechEngine).configure(settings);
+      } catch (_) {
+        onUnavailable?.call();
+      }
+    }
+  }
+
+  /// Wait until any accepted/in-flight warning is quiet before microphone use.
+  Future<void> quiet() async {
+    await pause();
+    await _drainTask;
+  }
+
+  Future<void> announceConfirmation(
+    String message, {
+    bool Function()? shouldSpeak,
+  }) async {
+    await quiet();
+    if (!_settings.speechEnabled || _disposed || _failed) return;
+    try {
+      await (_initialization ??= _engine.initialize());
+      if (_disposed ||
+          !_settings.speechEnabled ||
+          !(shouldSpeak?.call() ?? true)) {
+        return;
+      }
+      final engine = _engine;
+      if (engine is ConfigurableGuidanceSpeechEngine) {
+        await (engine as ConfigurableGuidanceSpeechEngine)
+            .confirm(message)
+            .timeout(const Duration(seconds: 5));
+      } else {
+        await engine.speak(message);
+      }
+    } catch (_) {
+      await _engine.stop().catchError((Object _) {});
+      // Stop, mute, backgrounding or microphone use deliberately interrupt a
+      // confirmation; cancellation is not a speech-engine failure.
+      if (!_disposed &&
+          _settings.speechEnabled &&
+          (shouldSpeak?.call() ?? true)) {
+        onUnavailable?.call();
+      }
     }
   }
 
