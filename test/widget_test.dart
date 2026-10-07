@@ -1,8 +1,86 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:listenvision/main.dart';
+import 'package:listenvision/screens/home_screen.dart';
+import 'package:listenvision/controllers/guidance_controller.dart';
+import 'package:listenvision/services/audio_guidance_service.dart';
+import 'services/frontend_controller_test.dart' show TestSpeech;
 
 void main() {
+  testWidgets('developer camera diagnostics scroll with large text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 850);
+    tester.view.devicePixelRatio = 1;
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+    final controller = GuidanceController(
+      audio: AudioGuidanceService(engine: TestSpeech()),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomeScreen(
+          controller: controller,
+          cameraBuilder: (_, debug) => const ColoredBox(color: Colors.black),
+        ),
+      ),
+    );
+    await tester.ensureVisible(find.text('Developer diagnostics'));
+    await tester.tap(find.text('Developer diagnostics'));
+    await tester.pumpAndSettle();
+    controller.start();
+    await tester.pumpAndSettle();
+    expect(find.text('Temporal state: unknown'), findsOneWidget);
+    expect(find.text('Stop Guidance'), findsOneWidget);
+    expect(find.text('Confidence: unknown'), findsOneWidget);
+    expect(find.text('Speech Settings'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
+  testWidgets('start opens camera mode and stop returns to setup', (
+    tester,
+  ) async {
+    final speech = TestSpeech();
+    final controller = GuidanceController(
+      audio: AudioGuidanceService(engine: speech),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomeScreen(
+          controller: controller,
+          cameraBuilder: (_, debug) => const ColoredBox(
+            color: Colors.black,
+            key: ValueKey('test-camera'),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Start Guidance'), findsOneWidget);
+    expect(find.byKey(const ValueKey('test-camera')), findsNothing);
+    await tester.tap(find.text('Start Guidance'));
+    await tester.pumpAndSettle();
+    await controller.cameraReady();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('test-camera')), findsOneWidget);
+    expect(find.text('Audio and feedback settings'), findsNothing);
+    expect(find.text('Stop Guidance'), findsOneWidget);
+    expect(find.text('Confidence: unknown'), findsNothing);
+    expect(speech.confirmations, contains('Guidance started'));
+    await tester.tap(find.text('Stop Guidance'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('test-camera')), findsNothing);
+    expect(find.text('Start Guidance'), findsOneWidget);
+    expect(speech.confirmations, contains('Guidance stopped'));
+    await controller.announceSetting('Speech rate normal');
+    expect(speech.confirmations, contains('Speech rate normal'));
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
   testWidgets('home has labelled, large manual and microphone controls', (
     tester,
   ) async {

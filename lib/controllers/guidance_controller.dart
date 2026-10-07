@@ -38,6 +38,7 @@ class GuidanceController extends ChangeNotifier {
   Completer<void>? _release;
   String? errorMessage;
   String? audioIssue;
+  String temporalStateText = 'unknown';
 
   GuidanceController({
     AudioGuidanceService? audio,
@@ -144,6 +145,7 @@ class GuidanceController extends ChangeNotifier {
     }
     final previous = guidanceText;
     final previousState = state;
+    final previousTemporalState = temporalStateText;
     decision = current;
     state = GuidanceState.guidanceActive;
     final navigation = _navigation.analyze(batch);
@@ -153,6 +155,7 @@ class GuidanceController extends ChangeNotifier {
           context.relevance == NavigationRelevance.high,
     );
     final approval = _temporal.evaluate(batch, current);
+    temporalStateText = approval.movement.name;
     if (!_listening && !_confirming) {
       // A null approval cancels pending stale warnings; it does not invent a
       // replacement message or modify the audio service's cooldown policy.
@@ -163,7 +166,11 @@ class GuidanceController extends ChangeNotifier {
       _haptics.submit(current);
     }
     // Rebuild/announce only semantic summary changes, never confidence jitter.
-    if (previous != guidanceText || previousState != state) notifyListeners();
+    if (previous != guidanceText ||
+        previousState != state ||
+        previousTemporalState != temporalStateText) {
+      notifyListeners();
+    }
   }
 
   Future<void> stop() async {
@@ -267,6 +274,18 @@ class GuidanceController extends ChangeNotifier {
     _haptics.enabled = enabled;
     _haptics.reset();
     notifyListeners();
+  }
+
+  /// Setup-screen feedback uses the existing confirmation path, never the
+  /// obstacle warning policy. Muted speech remains muted.
+  Future<void> announceSetting(String message) async {
+    if (_closed || cameraRequested || !_foreground || _listening) return;
+    _confirmation = _audio.announceConfirmation(
+      message,
+      shouldSpeak: () =>
+          !_closed && !cameraRequested && _foreground && !_listening,
+    );
+    await _confirmation;
   }
 
   @override

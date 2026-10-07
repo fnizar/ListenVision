@@ -155,7 +155,12 @@ double boxOverlap(List<double> a, List<double> b) {
 
 class CameraScreen extends StatefulWidget {
   final GuidanceController controller;
-  const CameraScreen({super.key, required this.controller});
+  final bool debugDiagnostics;
+  const CameraScreen({
+    super.key,
+    required this.controller,
+    this.debugDiagnostics = false,
+  });
   @override
   State<CameraScreen> createState() => _CameraScreenState();
 }
@@ -499,17 +504,29 @@ class _CameraScreenState extends State<CameraScreen>
               )
             : camera == null || !camera.value.isInitialized
             ? const Center(child: CircularProgressIndicator())
-            : Center(
-                child: AspectRatio(
-                  aspectRatio: _imageRatio ?? 1 / camera.value.aspectRatio,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      CameraPreview(camera),
-                      IgnorePointer(
-                        child: CustomPaint(painter: _BoxPainter(_boxes)),
+            : ClipRect(
+                child: SizedBox.expand(
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      width:
+                          1000 * (_imageRatio ?? 1 / camera.value.aspectRatio),
+                      height: 1000,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          CameraPreview(camera),
+                          IgnorePointer(
+                            child: CustomPaint(
+                              painter: _BoxPainter(
+                                _boxes,
+                                widget.debugDiagnostics,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -520,11 +537,15 @@ class _CameraScreenState extends State<CameraScreen>
 
 class _BoxPainter extends CustomPainter {
   final List<Detection> boxes;
-  _BoxPainter(this.boxes);
+  final bool debugDiagnostics;
+  _BoxPainter(this.boxes, this.debugDiagnostics);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.greenAccent..style = PaintingStyle.stroke..strokeWidth = 3;
+    final paint = Paint()
+      ..color = Colors.greenAccent
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3;
     for (final detection in boxes) {
       final rect = Rect.fromCenter(
         center: Offset(detection.x * size.width, detection.y * size.height),
@@ -532,20 +553,34 @@ class _BoxPainter extends CustomPainter {
         height: detection.height * size.height,
       );
       canvas.drawRect(rect, paint);
-      final label = '${detection.className} '
-          '${(detection.confidence * 100).round()}%';
-      final text = TextPainter(text: TextSpan(text: label,
-          style: const TextStyle(color: Colors.black, fontSize: 14,
-              fontWeight: FontWeight.bold)), textDirection: TextDirection.ltr)
-        ..layout(maxWidth: size.width);
-      final x = rect.left.clamp(0.0, math.max(0.0, size.width - text.width - 8)).toDouble();
+      final label =
+          '${detection.className} '
+          '${debugDiagnostics ? '${(detection.confidence * 100).round()}%' : ''}';
+      final text = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: const TextStyle(
+            color: Colors.black,
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: size.width);
+      final x = rect.left
+          .clamp(0.0, math.max(0.0, size.width - text.width - 8))
+          .toDouble();
       final y = math.max(0.0, rect.top - text.height - 8);
-      canvas.drawRect(Rect.fromLTWH(x, y, text.width + 8, text.height + 8),
-          Paint()..color = Colors.greenAccent);
+      canvas.drawRect(
+        Rect.fromLTWH(x, y, text.width + 8, text.height + 8),
+        Paint()..color = Colors.greenAccent,
+      );
       text.paint(canvas, Offset(x + 4, y + 4));
     }
   }
 
   @override
-  bool shouldRepaint(covariant _BoxPainter oldDelegate) => oldDelegate.boxes != boxes;
+  bool shouldRepaint(covariant _BoxPainter oldDelegate) =>
+      oldDelegate.boxes != boxes ||
+      oldDelegate.debugDiagnostics != debugDiagnostics;
 }
