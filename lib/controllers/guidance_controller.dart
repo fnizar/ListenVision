@@ -2,10 +2,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import '../models/audio_settings.dart';
 import '../models/guidance_decision.dart';
+import '../models/obstacle_observation.dart';
 import '../services/audio_guidance_service.dart';
 import '../services/guidance_diagnostics.dart';
 import '../services/haptic_warning_service.dart';
 import '../services/voice_command_service.dart';
+import '../services/temporal_guidance_service.dart';
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
 
@@ -18,6 +20,7 @@ class GuidanceController extends ChangeNotifier {
   late final AudioGuidanceService _audio;
   final HapticWarningService _haptics;
   final _messages = AudioGuidancePolicy();
+  final _temporal = TemporalGuidanceService();
   AudioSettings audioSettings = AudioSettings();
   GuidanceState state = GuidanceState.ready;
   GuidanceDecision? decision;
@@ -86,6 +89,7 @@ class GuidanceController extends ChangeNotifier {
     decision = null;
     _startConfirmationPending = false;
     _haptics.reset();
+    _temporal.reset();
     notifyListeners();
   }
 
@@ -126,7 +130,10 @@ class GuidanceController extends ChangeNotifier {
     _resumeAudio();
   }
 
-  void acceptDecision(GuidanceDecision? current) {
+  void acceptDecision(
+    GuidanceDecision? current, {
+    required ObstacleObservationBatch batch,
+  }) {
     if (_closed ||
         !cameraRequested ||
         !_foreground ||
@@ -137,8 +144,11 @@ class GuidanceController extends ChangeNotifier {
     final previousState = state;
     decision = current;
     state = GuidanceState.guidanceActive;
+    final approval = _temporal.evaluate(batch, current);
     if (!_listening && !_confirming) {
-      _audio.submit(current);
+      // A null approval cancels pending stale warnings; it does not invent a
+      // replacement message or modify the audio service's cooldown policy.
+      _audio.submit(approval.approvedDecision);
       _haptics.submit(current);
     }
     // Rebuild/announce only semantic summary changes, never confidence jitter.
@@ -152,6 +162,7 @@ class GuidanceController extends ChangeNotifier {
     _startConfirmationPending = false;
     decision = null;
     state = GuidanceState.stopped;
+    _temporal.reset();
     errorMessage = null;
     notifyListeners(); // Removes camera; release waits for its in-flight frame.
     await _audio.quiet();
@@ -182,6 +193,7 @@ class GuidanceController extends ChangeNotifier {
         'Camera guidance is unavailable. Check camera permission, then stop and try again.';
     decision = null;
     unawaited(_audio.pause());
+    _temporal.reset();
     notifyListeners();
   }
 
@@ -210,6 +222,7 @@ class GuidanceController extends ChangeNotifier {
     _foreground = foreground;
     if (!foreground) {
       decision = null;
+      _temporal.reset();
       unawaited(_audio.pause());
     } else {
       _resumeAudio();

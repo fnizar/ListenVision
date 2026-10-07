@@ -45,6 +45,30 @@ It is independent of the unchanged three-second TTS repeated-warning cooldown.
 
 ## Development verification
 
+### Temporal approval
+
+Observation batches and their existing priority-selected decision feed a dedicated
+`TemporalGuidanceService` before audio delivery. It keeps at most three consecutive
+processed selections with the same canonical category and horizontal position.
+New selections are allowed immediately. Monotonic proximity escalation is
+approaching; monotonic de-escalation is moving away and suppresses audio. Stable
+selections are stationary and still obey the existing three-second TTS cooldown.
+Insufficient, unavailable or inconsistent history is unknown and conservatively
+allows the current warning. An empty selection clears history and produces no
+warning. Stop, errors and backgrounding also reset the window.
+
+Within one known proximity band, available distance estimates can indicate a
+monotonic trend if total change reaches 10%. This is an initial noise heuristic,
+not a validated accuracy threshold or a speed estimate. Category/position matching
+does not identify a physical object; apparent approach can also reflect camera
+motion, detection noise or switching between objects in the same zone.
+
+Risk zones are separate from proximity: far is green, nearby yellow, very close
+red, and unavailable proximity unknown. Green is a relative risk label, not proof
+that navigation is safe. Confidence is validated without adding a new filtering
+threshold. Priority rules, calibration, UI summaries and speech cooldown logic
+remain unchanged. Debug logs print semantic temporal changes, not every frame.
+
 Run `dart format` on edited Dart files, `flutter test --concurrency=1`, and targeted
 `dart analyze`. There are no new package dependencies. RECORD_AUDIO and the Android
 RecognitionService visibility query support the native voice adapter.

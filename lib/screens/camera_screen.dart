@@ -293,7 +293,7 @@ class _CameraScreenState extends State<CameraScreen>
       if (kDebugMode && decision == null) {
         _guidanceDiagnostics.report(null, audioAction: 'suppressed');
       }
-      widget.controller.acceptDecision(decision);
+      widget.controller.acceptDecision(decision, batch: batch);
       if (kDebugMode) {
         _logGuidanceDecision(decision);
         _logCalibrationMeasurements(batch);

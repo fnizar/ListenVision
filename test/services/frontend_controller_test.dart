@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:listenvision/controllers/guidance_controller.dart';
 import 'package:listenvision/models/audio_settings.dart';
+import 'package:listenvision/models/guidance_decision.dart';
+import 'package:listenvision/models/obstacle_observation.dart';
 import 'package:listenvision/services/audio_guidance_service.dart';
 import 'package:listenvision/services/voice_command_service.dart';
 import 'audio_guidance_service_test.dart' show warning;
@@ -49,6 +51,18 @@ class InterruptedSpeech extends TestSpeech {
     current = false;
     throw StateError('Confirmation interrupted by a control action.');
   }
+}
+
+void acceptWarning(GuidanceController controller, GuidanceDecision warning) {
+  controller.acceptDecision(
+    warning,
+    batch: ObstacleObservationBatch(
+      observations: [warning.observation],
+      receivedAt: DateTime.utc(2026),
+      uprightImageWidth: 480,
+      uprightImageHeight: 720,
+    ),
+  );
 }
 
 void main() {
@@ -125,7 +139,7 @@ void main() {
       await controller.cameraReady();
       expect(controller.stateText, 'Camera active');
       expect(speech.confirmations, ['Guidance started']);
-      controller.acceptDecision(warning());
+      acceptWarning(controller, warning());
       expect(controller.stateText, 'Guidance active');
       expect(controller.obstacleText, 'person');
       expect(controller.positionText, 'ahead');
@@ -200,16 +214,16 @@ void main() {
       controller.start();
       await controller.cameraReady();
       await controller.setVoiceListening(true);
-      controller.acceptDecision(warning());
+      acceptWarning(controller, warning());
       await pumpEventQueue();
       expect(speech.warnings, isEmpty);
       await controller.setVoiceListening(false);
       controller.setForeground(false);
-      controller.acceptDecision(warning());
+      acceptWarning(controller, warning());
       expect(controller.decision, isNull);
       expect(controller.stateDescription, contains('background'));
       controller.setForeground(true);
-      controller.acceptDecision(warning());
+      acceptWarning(controller, warning());
       await pumpEventQueue();
       expect(speech.warnings, ['Person ahead, nearby']);
       await controller.stop();
