@@ -6,6 +6,7 @@ import '../models/obstacle_observation.dart';
 import '../services/audio_guidance_service.dart';
 import '../services/guidance_diagnostics.dart';
 import '../services/haptic_warning_service.dart';
+import '../services/navigation_zone_service.dart';
 import '../services/voice_command_service.dart';
 import '../services/temporal_guidance_service.dart';
 import '../utils/position_utils.dart';
@@ -21,6 +22,7 @@ class GuidanceController extends ChangeNotifier {
   final HapticWarningService _haptics;
   final _messages = AudioGuidancePolicy();
   final _temporal = TemporalGuidanceService();
+  final _navigation = NavigationZoneService();
   AudioSettings audioSettings = AudioSettings();
   GuidanceState state = GuidanceState.ready;
   GuidanceDecision? decision;
@@ -144,11 +146,20 @@ class GuidanceController extends ChangeNotifier {
     final previousState = state;
     decision = current;
     state = GuidanceState.guidanceActive;
+    final navigation = _navigation.analyze(batch);
+    final insideCorridor = navigation.any(
+      (context) =>
+          identical(context.observation, current?.observation) &&
+          context.relevance == NavigationRelevance.high,
+    );
     final approval = _temporal.evaluate(batch, current);
     if (!_listening && !_confirming) {
       // A null approval cancels pending stale warnings; it does not invent a
       // replacement message or modify the audio service's cooldown policy.
-      _audio.submit(approval.approvedDecision);
+      // Side observations remain available to priority and temporal reasoning.
+      // Corridor entry makes the selected obstacle eligible without changing
+      // either the temporal rules or the existing speech cooldown.
+      _audio.submit(insideCorridor ? approval.approvedDecision : null);
       _haptics.submit(current);
     }
     // Rebuild/announce only semantic summary changes, never confidence jitter.
