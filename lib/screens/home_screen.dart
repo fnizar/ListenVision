@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../controllers/guidance_controller.dart';
 import '../services/voice_command_service.dart';
@@ -26,7 +25,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   late final GuidanceController _guidance;
   late final VoiceCommandController _voice;
   bool _voiceEnabled = true;
-  bool _debug = false;
   String _feedback = '';
 
   @override
@@ -244,22 +242,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ],
             ),
-            if (kDebugMode)
-              SwitchListTile(
-                title: const Text('Developer diagnostics'),
-                subtitle: const Text(
-                  'Show detailed camera guidance data. Debug logs remain available.',
-                ),
-                value: _debug,
-                onChanged: (enabled) {
-                  setState(() => _debug = enabled);
-                  unawaited(
-                    _announce(
-                      'Developer diagnostics ${enabled ? 'enabled' : 'disabled'}',
-                    ),
-                  );
-                },
-              ),
             if (_feedback.isNotEmpty)
               Semantics(liveRegion: true, child: Text(_feedback)),
           ],
@@ -278,83 +260,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          widget.cameraBuilder?.call(_guidance, _debug) ??
+          widget.cameraBuilder?.call(_guidance, false) ??
               CameraScreen(
                 key: const ValueKey('live-camera'),
                 controller: _guidance,
-                debugDiagnostics: _debug,
               ),
-          SafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: SingleChildScrollView(
-                      child: Container(
-                        width: double.infinity,
-                        color: const Color(0xEE121212),
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                _guidance.guidanceText,
-                                style: const TextStyle(
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                            _status(),
-                            if (kDebugMode && _debug) ...[
-                              Text(
-                                'Confidence: ${_guidance.decision == null ? 'unknown' : '${(_guidance.decision!.observation.detection.confidence * 100).round()}%'}',
-                              ),
-                              Text(
-                                'Distance: ${_guidance.decision?.observation.distanceMeters?.toStringAsFixed(2) ?? 'unknown'} m',
-                              ),
-                              Text('Proximity: ${_guidance.proximityText}'),
-                              Text(
-                                'Priority: ${_guidance.decision?.score ?? 'none'}',
-                              ),
-                              Text(
-                                'Temporal state: ${_guidance.temporalStateText}',
-                              ),
-                              const Text(
-                                'Processing and full diagnostics: debug console',
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  color: const Color(0xEE121212),
-                  padding: const EdgeInsets.all(20),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: SizedBox(
                   width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: _guidance.stopping ? null : _toggleGuidance,
-                        icon: const Icon(Icons.stop),
-                        label: const Text('Stop Guidance'),
-                      ),
-                      if (_voiceEnabled) ...[
-                        const SizedBox(height: 12),
-                        _microphone(),
-                        Semantics(liveRegion: true, child: Text(_voice.status)),
-                      ],
-                    ],
+                  child: FilledButton.icon(
+                    onPressed: _guidance.stopping ? null : _toggleGuidance,
+                    icon: const Icon(Icons.stop),
+                    label: const Text('Stop Guidance'),
                   ),
                 ),
-              ],
+              ),
             ),
           ),
         ],
