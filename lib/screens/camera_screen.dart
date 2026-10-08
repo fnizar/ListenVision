@@ -18,6 +18,7 @@ import '../models/obstacle_observation.dart';
 import '../services/guidance_coordinator.dart';
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
+import '../widgets/navigation_overlay.dart';
 
 // Portrait Android YUV420 frames are sampled directly into a letterboxed RGB
 // tensor. Only one frame is processed at a time; incoming frames are dropped
@@ -521,6 +522,7 @@ class _CameraScreenState extends State<CameraScreen>
                               painter: _BoxPainter(
                                 _boxes,
                                 widget.debugDiagnostics,
+                                observationBatch?.observations ?? const [],
                               ),
                             ),
                           ),
@@ -538,15 +540,23 @@ class _CameraScreenState extends State<CameraScreen>
 class _BoxPainter extends CustomPainter {
   final List<Detection> boxes;
   final bool debugDiagnostics;
-  _BoxPainter(this.boxes, this.debugDiagnostics);
+  final List<ObstacleObservation> observations;
+  _BoxPainter(this.boxes, this.debugDiagnostics, this.observations);
 
   @override
   void paint(Canvas canvas, Size size) {
+    NavigationCorridorPainter().paint(canvas, size);
+    final byDetection = {
+      for (final observation in observations)
+        observation.detection: observation,
+    };
     final paint = Paint()
       ..color = Colors.greenAccent
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3;
     for (final detection in boxes) {
+      final color = NavigationOverlayStyle.colorFor(byDetection[detection]);
+      paint.color = color;
       final rect = Rect.fromCenter(
         center: Offset(detection.x * size.width, detection.y * size.height),
         width: detection.width * size.width,
@@ -573,7 +583,7 @@ class _BoxPainter extends CustomPainter {
       final y = math.max(0.0, rect.top - text.height - 8);
       canvas.drawRect(
         Rect.fromLTWH(x, y, text.width + 8, text.height + 8),
-        Paint()..color = Colors.greenAccent,
+        Paint()..color = color,
       );
       text.paint(canvas, Offset(x + 4, y + 4));
     }
@@ -582,5 +592,6 @@ class _BoxPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _BoxPainter oldDelegate) =>
       oldDelegate.boxes != boxes ||
+      oldDelegate.observations != observations ||
       oldDelegate.debugDiagnostics != debugDiagnostics;
 }

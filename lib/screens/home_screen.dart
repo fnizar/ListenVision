@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../controllers/guidance_controller.dart';
 import '../services/voice_command_service.dart';
 import 'camera_screen.dart';
+import '../widgets/navigation_overlay.dart';
 
 class HomeScreen extends StatefulWidget {
   final GuidanceController? controller;
@@ -130,6 +131,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 key: const ValueKey('live-camera'),
                 controller: _guidance,
               ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: SafeArea(
+              bottom: false,
+              child: NavigationWarningBanner(decision: _guidance.decision),
+            ),
+          ),
           Align(
             alignment: Alignment.bottomCenter,
             child: SafeArea(
