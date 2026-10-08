@@ -517,15 +517,18 @@ class _CameraScreenState extends State<CameraScreen>
                         fit: StackFit.expand,
                         children: [
                           CameraPreview(camera),
-                          IgnorePointer(
-                            child: CustomPaint(
-                              painter: _BoxPainter(
-                                _boxes,
-                                widget.debugDiagnostics,
-                                observationBatch?.observations ?? const [],
+                          // Presentation only: inference and observations continue
+                          // in normal mode even though technical paint is hidden.
+                          if (widget.debugDiagnostics)
+                            IgnorePointer(
+                              child: CustomPaint(
+                                painter: _BoxPainter(
+                                  _boxes,
+                                  widget.debugDiagnostics,
+                                  observationBatch?.observations ?? const [],
+                                ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),

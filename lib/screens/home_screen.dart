@@ -4,6 +4,8 @@ import '../controllers/guidance_controller.dart';
 import '../services/voice_command_service.dart';
 import 'camera_screen.dart';
 import '../widgets/navigation_overlay.dart';
+import '../widgets/brief_guidance_notice.dart';
+import '../widgets/guidance_settings.dart';
 
 class HomeScreen extends StatefulWidget {
   final GuidanceController? controller;
@@ -25,6 +27,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   late final GuidanceController _guidance;
   late final VoiceCommandController _voice;
+  bool _voiceEnabled = true;
+  bool _largeText = false;
+  bool _developerMode = false;
+  String _settingsFeedback = '';
 
   @override
   void initState() {
@@ -59,12 +65,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _announceSetting(String message) async {
+    if (!mounted) return;
+    setState(() => _settingsFeedback = message);
+    await _guidance.announceSetting(message);
+  }
+
   Widget _microphone() => OutlinedButton.icon(
     icon: Icon(_voice.listening ? Icons.mic_off : Icons.mic),
     label: Text(
       _voice.listening ? 'Cancel voice command' : 'Activate voice commands',
     ),
-    onPressed: _guidance.stopping
+    onPressed: _guidance.stopping || !_voiceEnabled
         ? null
         : () => unawaited(_voice.listening ? _voice.cancel() : _voice.listen()),
   );
@@ -111,6 +123,47 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             const SizedBox(height: 20),
             _microphone(),
             Semantics(liveRegion: true, child: Text(_voice.status)),
+            const SizedBox(height: 24),
+            Semantics(
+              header: true,
+              child: const Text(
+                'Settings',
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+              ),
+            ),
+            GuidanceSettings(
+              controller: _guidance,
+              voiceEnabled: _voiceEnabled,
+              largeText: _largeText,
+              developerMode: _developerMode,
+              announce: _announceSetting,
+              onVoiceChanged: (enabled) async {
+                if (!enabled) await _voice.cancel();
+                if (!mounted) return;
+                setState(() => _voiceEnabled = enabled);
+                await _announceSetting(
+                  'Voice commands ${enabled ? 'enabled' : 'disabled'}',
+                );
+              },
+              onLargeTextChanged: (enabled) {
+                setState(() => _largeText = enabled);
+                unawaited(
+                  _announceSetting(
+                    'Larger text ${enabled ? 'enabled' : 'disabled'}',
+                  ),
+                );
+              },
+              onDeveloperChanged: (enabled) {
+                setState(() => _developerMode = enabled);
+                unawaited(
+                  _announceSetting(
+                    'Developer mode ${enabled ? 'enabled' : 'disabled'}',
+                  ),
+                );
+              },
+            ),
+            if (_settingsFeedback.isNotEmpty)
+              Semantics(liveRegion: true, child: Text(_settingsFeedback)),
           ],
         ),
       ),
@@ -126,16 +179,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          widget.cameraBuilder?.call(_guidance, false) ??
+          widget.cameraBuilder?.call(_guidance, _developerMode) ??
               CameraScreen(
                 key: const ValueKey('live-camera'),
                 controller: _guidance,
+                debugDiagnostics: _developerMode,
               ),
           Align(
             alignment: Alignment.topCenter,
             child: SafeArea(
               bottom: false,
-              child: NavigationWarningBanner(decision: _guidance.decision),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.55,
+                ),
+                child: SingleChildScrollView(
+                  child: _developerMode
+                      ? DeveloperGuidancePanel(controller: _guidance)
+                      : BriefGuidanceNotice(decision: _guidance.decision),
+                ),
+              ),
             ),
           ),
           Align(
@@ -163,7 +226,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([_guidance, _voice]),
-    builder: (context, _) => _guidance.cameraRequested ? _camera() : _home(),
+    builder: (context, _) => MediaQuery.withClampedTextScaling(
+      minScaleFactor: _largeText ? 1.3 : 0,
+      child: _guidance.cameraRequested ? _camera() : _home(),
+    ),
   );
 
   @override

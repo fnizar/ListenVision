@@ -120,28 +120,29 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets(
-    'simple entry remains accessible with large text and hides settings',
-    (tester) async {
-      tester.view.physicalSize = const Size(400, 850);
-      tester.view.devicePixelRatio = 1;
-      tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-        tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
-      });
-      await tester.pumpWidget(const ListenVisionApp());
-      expect(tester.takeException(), isNull);
-      await tester.ensureVisible(find.text('Start Guidance'));
-      expect(find.text('Start Guidance'), findsOneWidget);
-      expect(find.byType(ExpansionTile), findsNothing);
-      expect(find.byType(SwitchListTile), findsNothing);
-      expect(find.byType(Slider), findsNothing);
-      expect(find.text('Audio and feedback settings'), findsNothing);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump();
-    },
-  );
+  testWidgets('home settings remain accessible with large text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 850);
+    tester.view.devicePixelRatio = 1;
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+    await tester.pumpWidget(const ListenVisionApp());
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Start Guidance'));
+    expect(find.text('Start Guidance'), findsOneWidget);
+    expect(find.text('Audio & Speech'), findsOneWidget);
+    expect(find.text('Accessibility settings'), findsOneWidget);
+    await tester.ensureVisible(find.text('Audio & Speech'));
+    await tester.tap(find.text('Audio & Speech'));
+    await tester.pumpAndSettle();
+    expect(find.text('Speech enabled'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
 }
