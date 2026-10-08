@@ -74,7 +74,7 @@ class VoiceCommandController extends ChangeNotifier {
     this.onFailure,
   }) : _engine = engine ?? AndroidVoiceRecognitionEngine();
 
-  Future<void> listen() async {
+  Future<void> listen({Future<void> Function()? beforeListening}) async {
     if (listening || _closed) return;
     final generation = ++_generation;
     listening = true;
@@ -83,6 +83,10 @@ class VoiceCommandController extends ChangeNotifier {
     VoiceCommand? command;
     String? failure;
     try {
+      // Reserve the session immediately, but speak the activation prompt before
+      // pausing speech/opening the microphone. Cancellation invalidates both.
+      await beforeListening?.call();
+      if (_closed || generation != _generation) return;
       await onListeningChanged(true);
       if (_closed || generation != _generation) return;
       final words = await _engine.listen();

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:listenvision/controllers/guidance_controller.dart';
@@ -18,6 +19,30 @@ class RecoveringRecognizer implements VoiceRecognitionEngine {
 }
 
 void main() {
+  test(
+    'activation prompt finishes before capture and cancellation prevents capture',
+    () async {
+      final prompt = Completer<void>();
+      final recognizer = TestRecognizer();
+      final changes = <bool>[];
+      final voice = VoiceCommandController(
+        engine: recognizer,
+        onListeningChanged: (value) async => changes.add(value),
+        onCommand: (_) async {},
+      );
+      final request = voice.listen(beforeListening: () => prompt.future);
+      await pumpEventQueue();
+      expect(voice.listening, isTrue);
+      expect(changes, isEmpty);
+      await voice.cancel();
+      prompt.complete();
+      await request;
+      expect(changes, [false]);
+      expect(voice.listening, isFalse);
+      voice.dispose();
+    },
+  );
+
   test(
     'service failure is not retried until a new explicit activation',
     () async {

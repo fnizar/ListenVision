@@ -12,6 +12,15 @@ class MainActivity : FlutterActivity() {
         voiceCommands = VoiceCommands(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/voice_commands")
             .setMethodCallHandler(voiceCommands)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/accessibility")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "consumeFirstLaunch") {
+                    val history = getSharedPreferences("accessibility", MODE_PRIVATE)
+                    val first = !history.getBoolean("home_opened", false)
+                    history.edit().putBoolean("home_opened", true).apply()
+                    result.success(first)
+                } else result.notImplemented()
+            }
     }
 
     override fun onPause() {

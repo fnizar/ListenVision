@@ -247,15 +247,23 @@ class GuidanceController extends ChangeNotifier {
     _latestGuidanceMessage ?? 'No guidance message to repeat.',
   );
 
-  /// Voice errors use the existing confirmation path after microphone release.
-  Future<void> announceVoiceFeedback(String message) async {
+  /// Voice controls use the existing confirmation path while the mic is closed.
+  Future<void> announceVoiceFeedback(
+    String message, {
+    bool Function()? shouldSpeak,
+  }) async {
     if (_closed || !_foreground || _listening || _confirming || stopping) {
       return;
     }
     _confirming = true;
     _confirmation = _audio.announceConfirmation(
       message,
-      shouldSpeak: () => !_closed && _foreground && !_listening && !stopping,
+      shouldSpeak: () =>
+          !_closed &&
+          _foreground &&
+          !_listening &&
+          !stopping &&
+          (shouldSpeak?.call() ?? true),
     );
     try {
       await _confirmation;
@@ -320,12 +328,19 @@ class GuidanceController extends ChangeNotifier {
 
   /// Setup-screen feedback uses the existing confirmation path, never the
   /// obstacle warning policy. Muted speech remains muted.
-  Future<void> announceSetting(String message) async {
+  Future<void> announceSetting(
+    String message, {
+    bool Function()? shouldSpeak,
+  }) async {
     if (_closed || cameraRequested || !_foreground || _listening) return;
     _confirmation = _audio.announceConfirmation(
       message,
       shouldSpeak: () =>
-          !_closed && !cameraRequested && _foreground && !_listening,
+          !_closed &&
+          !cameraRequested &&
+          _foreground &&
+          !_listening &&
+          (shouldSpeak?.call() ?? true),
     );
     await _confirmation;
   }
