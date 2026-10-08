@@ -231,12 +231,16 @@ void main() {
     },
   );
 
-  test('parses only the two explicit voice commands', () {
+  test('parses explicit voice commands and short aliases', () {
     expect(parseVoiceCommand('start guidance'), VoiceCommand.startGuidance);
     expect(parseVoiceCommand(' STOP   guidance! '), VoiceCommand.stopGuidance);
+    expect(parseVoiceCommand('start'), VoiceCommand.startGuidance);
+    expect(parseVoiceCommand('stop'), VoiceCommand.stopGuidance);
+    expect(parseVoiceCommand('Open settings'), VoiceCommand.openSettings);
+    expect(parseVoiceCommand('Repeat!'), VoiceCommand.repeat);
     for (final words in [
       '',
-      'start',
+      'please repeat everything',
       'do not start guidance',
       'restart guidance',
     ]) {

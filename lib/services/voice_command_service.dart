@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-enum VoiceCommand { startGuidance, stopGuidance }
+enum VoiceCommand { startGuidance, stopGuidance, openSettings, repeat }
 
 /// Accept only explicit commands; unrelated conversation must not start a camera.
 VoiceCommand? parseVoiceCommand(String words) {
@@ -12,8 +12,10 @@ VoiceCommand? parseVoiceCommand(String words) {
       .trim()
       .replaceAll(RegExp(r'\s+'), ' ');
   return switch (command) {
-    'start guidance' => VoiceCommand.startGuidance,
-    'stop guidance' => VoiceCommand.stopGuidance,
+    'start' || 'start guidance' => VoiceCommand.startGuidance,
+    'stop' || 'stop guidance' => VoiceCommand.stopGuidance,
+    'open settings' => VoiceCommand.openSettings,
+    'repeat' => VoiceCommand.repeat,
     _ => null,
   };
 }
@@ -26,6 +28,8 @@ abstract class VoiceRecognitionEngine {
 /// Android 12+ on-device recognition only. No network fallback or API key.
 class AndroidVoiceRecognitionEngine implements VoiceRecognitionEngine {
   static const _channel = MethodChannel('listenvision/voice_commands');
+  static Future<void> openVoiceSettings() =>
+      _channel.invokeMethod<void>('openVoiceSettings');
   int _generation = 0;
   @override
   Future<String?> listen() async {
@@ -57,7 +61,7 @@ class VoiceCommandController extends ChangeNotifier {
   final Future<void> Function(VoiceCommand command) onCommand;
   bool listening = false;
   String status =
-      'Voice commands: tap the microphone, then say Start guidance or Stop guidance.';
+      'Tap the microphone, then say Start, Stop, Open settings, or Repeat.';
   int _generation = 0;
   bool _closed = false;
 
@@ -71,7 +75,7 @@ class VoiceCommandController extends ChangeNotifier {
     if (listening || _closed) return;
     final generation = ++_generation;
     listening = true;
-    status = 'Listening for Start guidance or Stop guidance.';
+    status = 'Listening for Start, Stop, Open settings, or Repeat.';
     notifyListeners();
     VoiceCommand? command;
     try {
@@ -82,7 +86,12 @@ class VoiceCommandController extends ChangeNotifier {
       command = words == null ? null : parseVoiceCommand(words);
       status = command == null
           ? 'No recognised command. Try again or use the Start or Stop button.'
-          : 'Command recognised: ${command == VoiceCommand.startGuidance ? 'Start guidance' : 'Stop guidance'}.';
+          : 'Command recognised: ${switch (command) {
+              VoiceCommand.startGuidance => 'Start guidance',
+              VoiceCommand.stopGuidance => 'Stop guidance',
+              VoiceCommand.openSettings => 'Open settings',
+              VoiceCommand.repeat => 'Repeat',
+            }}.';
     } on PlatformException catch (error) {
       status =
           error.message ??

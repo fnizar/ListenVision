@@ -26,6 +26,14 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
         when (call.method) {
             "cancel" -> { finish(null); result.success(null) }
             "listen" -> listen(result)
+            "openVoiceSettings" -> {
+                try {
+                    activity.startActivity(Intent("com.android.settings.TTS_SETTINGS"))
+                    result.success(null)
+                } catch (_: Exception) {
+                    result.error("voice_settings_unavailable", "Open Android text-to-speech settings to choose a voice.", null)
+                }
+            }
             else -> result.notImplemented()
         }
     }

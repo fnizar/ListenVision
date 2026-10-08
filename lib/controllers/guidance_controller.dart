@@ -39,6 +39,8 @@ class GuidanceController extends ChangeNotifier {
   String? errorMessage;
   String? audioIssue;
   String temporalStateText = 'unknown';
+  String _startConfirmationMessage = 'Guidance started';
+  String? _latestGuidanceMessage;
 
   GuidanceController({
     AudioGuidanceService? audio,
@@ -84,9 +86,11 @@ class GuidanceController extends ChangeNotifier {
       : _messages.messageFor(decision!);
   bool get hapticEnabled => _haptics.enabled;
 
-  void start() {
+  void start({String confirmationMessage = 'Guidance started'}) {
     if (_closed || cameraRequested || stopping || !_foreground) return;
     cameraRequested = true;
+    _startConfirmationMessage = confirmationMessage;
+    _latestGuidanceMessage = null;
     state = GuidanceState.ready;
     errorMessage = null;
     decision = null;
@@ -124,7 +128,7 @@ class GuidanceController extends ChangeNotifier {
     _startConfirmationPending = false;
     _confirming = true;
     _confirmation = _audio.announceConfirmation(
-      'Guidance started',
+      _startConfirmationMessage,
       shouldSpeak: () =>
           !_closed && cameraRequested && _foreground && !_listening,
     );
@@ -162,7 +166,13 @@ class GuidanceController extends ChangeNotifier {
       // Side observations remain available to priority and temporal reasoning.
       // Corridor entry makes the selected obstacle eligible without changing
       // either the temporal rules or the existing speech cooldown.
-      _audio.submit(insideCorridor ? approval.approvedDecision : null);
+      final approved = insideCorridor ? approval.approvedDecision : null;
+      // Retain only the latest approved phrase for an explicit Repeat command.
+      // This is not tracking, risk calculation, or speech delivery history.
+      if (approved != null) {
+        _latestGuidanceMessage = _messages.messageFor(approved);
+      }
+      _audio.submit(approved);
       _haptics.submit(current);
     }
     // Rebuild/announce only semantic summary changes, never confidence jitter.
@@ -180,6 +190,7 @@ class GuidanceController extends ChangeNotifier {
     _startConfirmationPending = false;
     decision = null;
     state = GuidanceState.stopped;
+    _latestGuidanceMessage = null;
     _temporal.reset();
     errorMessage = null;
     notifyListeners(); // Removes camera; release waits for its in-flight frame.
@@ -210,6 +221,7 @@ class GuidanceController extends ChangeNotifier {
     errorMessage =
         'Camera guidance is unavailable. Check camera permission, then stop and try again.';
     decision = null;
+    _latestGuidanceMessage = null;
     unawaited(_audio.pause());
     _temporal.reset();
     notifyListeners();
@@ -218,9 +230,33 @@ class GuidanceController extends ChangeNotifier {
   Future<void> handleCommand(VoiceCommand command) async {
     switch (command) {
       case VoiceCommand.startGuidance:
-        start();
+        start(confirmationMessage: 'Starting guidance.');
       case VoiceCommand.stopGuidance:
         await stop();
+      case VoiceCommand.openSettings:
+        await stop();
+        await announceSetting('Settings opened.');
+      case VoiceCommand.repeat:
+        await repeatLatestGuidance();
+    }
+  }
+
+  /// User-requested playback uses the existing control-confirmation boundary.
+  /// Frame-based warning generation and its cooldown policy are unchanged.
+  Future<void> repeatLatestGuidance() async {
+    if (_closed || !_foreground || _listening || _confirming || stopping) {
+      return;
+    }
+    _confirming = true;
+    _confirmation = _audio.announceConfirmation(
+      _latestGuidanceMessage ?? 'No guidance message to repeat.',
+      shouldSpeak: () => !_closed && _foreground && !_listening && !stopping,
+    );
+    try {
+      await _confirmation;
+    } finally {
+      _confirming = false;
+      _resumeAudio();
     }
   }
 
@@ -240,6 +276,7 @@ class GuidanceController extends ChangeNotifier {
     _foreground = foreground;
     if (!foreground) {
       decision = null;
+      _latestGuidanceMessage = null;
       _temporal.reset();
       unawaited(_audio.pause());
     } else {
