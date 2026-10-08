@@ -129,7 +129,7 @@ class GuidanceSettings extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
-                      'Activate the microphone, then say “Start”, “Stop”, “Open settings”, or “Repeat”. Android 12 or later and an installed on-device English speech service are required. Recognition is not continuous.',
+                      'Activate the microphone, then say “Start”, “Stop”, “Open settings”, or “Repeat”. An Android English speech service is required. On-device recognition is preferred; the standard fallback may use a network. Recognition is not continuous.',
                     ),
                   ),
                 ],

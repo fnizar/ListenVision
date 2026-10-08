@@ -25,7 +25,8 @@ abstract class VoiceRecognitionEngine {
   Future<void> cancel();
 }
 
-/// Android 12+ on-device recognition only. No network fallback or API key.
+/// Prefers Android on-device recognition; the system fallback may use a network.
+/// No remote API integration or continuous listening.
 class AndroidVoiceRecognitionEngine implements VoiceRecognitionEngine {
   static const _channel = MethodChannel('listenvision/voice_commands');
   static Future<void> openVoiceSettings() =>
@@ -59,6 +60,7 @@ class VoiceCommandController extends ChangeNotifier {
   final VoiceRecognitionEngine _engine;
   final Future<void> Function(bool listening) onListeningChanged;
   final Future<void> Function(VoiceCommand command) onCommand;
+  final Future<void> Function(String message)? onFailure;
   bool listening = false;
   String status =
       'Tap the microphone, then say Start, Stop, Open settings, or Repeat.';
@@ -69,6 +71,7 @@ class VoiceCommandController extends ChangeNotifier {
     VoiceRecognitionEngine? engine,
     required this.onListeningChanged,
     required this.onCommand,
+    this.onFailure,
   }) : _engine = engine ?? AndroidVoiceRecognitionEngine();
 
   Future<void> listen() async {
@@ -78,6 +81,7 @@ class VoiceCommandController extends ChangeNotifier {
     status = 'Listening for Start, Stop, Open settings, or Repeat.';
     notifyListeners();
     VoiceCommand? command;
+    String? failure;
     try {
       await onListeningChanged(true);
       if (_closed || generation != _generation) return;
@@ -93,17 +97,26 @@ class VoiceCommandController extends ChangeNotifier {
               VoiceCommand.repeat => 'Repeat',
             }}.';
     } on PlatformException catch (error) {
+      if (_closed || generation != _generation) return;
       status =
           error.message ??
-          'Voice commands are unavailable. Use the manual controls.';
+          'Voice commands are unavailable on this device. Please use manual controls.';
+      failure = status;
     } catch (_) {
-      status = 'Voice commands are unavailable. Use the manual controls.';
+      if (_closed || generation != _generation) return;
+      status =
+          'Voice commands are unavailable on this device. Please use manual controls.';
+      failure = status;
     } finally {
       if (!_closed && generation == _generation) {
         listening = false;
         await onListeningChanged(false);
         if (!_closed) notifyListeners();
       }
+    }
+    // Speak only after the microphone is released; cancellation invalidates it.
+    if (!_closed && generation == _generation && failure != null) {
+      await onFailure?.call(failure);
     }
     if (!_closed && generation == _generation && command != null) {
       await onCommand(command);

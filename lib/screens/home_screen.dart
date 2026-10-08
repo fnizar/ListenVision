@@ -46,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           engine: widget.voiceEngine,
           onListeningChanged: _guidance.setVoiceListening,
           onCommand: _handleVoiceCommand,
+          onFailure: _guidance.announceVoiceFeedback,
         );
     WidgetsBinding.instance.addObserver(this);
   }

@@ -243,13 +243,18 @@ class GuidanceController extends ChangeNotifier {
 
   /// User-requested playback uses the existing control-confirmation boundary.
   /// Frame-based warning generation and its cooldown policy are unchanged.
-  Future<void> repeatLatestGuidance() async {
+  Future<void> repeatLatestGuidance() => announceVoiceFeedback(
+    _latestGuidanceMessage ?? 'No guidance message to repeat.',
+  );
+
+  /// Voice errors use the existing confirmation path after microphone release.
+  Future<void> announceVoiceFeedback(String message) async {
     if (_closed || !_foreground || _listening || _confirming || stopping) {
       return;
     }
     _confirming = true;
     _confirmation = _audio.announceConfirmation(
-      _latestGuidanceMessage ?? 'No guidance message to repeat.',
+      message,
       shouldSpeak: () => !_closed && _foreground && !_listening && !stopping,
     );
     try {
