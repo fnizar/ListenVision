@@ -120,27 +120,28 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('home scrolls with large text and exposes feedback settings', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(400, 850);
-    tester.view.devicePixelRatio = 1;
-    tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-      tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
-    });
-    await tester.pumpWidget(const ListenVisionApp());
-    expect(tester.takeException(), isNull);
-    await tester.ensureVisible(find.text('Audio and feedback settings'));
-    await tester.tap(find.text('Audio and feedback settings'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Speech enabled'));
-    expect(find.text('Speech enabled'), findsOneWidget);
-    expect(find.text('Haptic warning'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump();
-  });
+  testWidgets(
+    'simple entry remains accessible with large text and hides settings',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 850);
+      tester.view.devicePixelRatio = 1;
+      tester.binding.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+        tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
+      });
+      await tester.pumpWidget(const ListenVisionApp());
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('Start Guidance'));
+      expect(find.text('Start Guidance'), findsOneWidget);
+      expect(find.byType(ExpansionTile), findsNothing);
+      expect(find.byType(SwitchListTile), findsNothing);
+      expect(find.byType(Slider), findsNothing);
+      expect(find.text('Audio and feedback settings'), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump();
+    },
+  );
 }

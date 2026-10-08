@@ -24,8 +24,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   late final GuidanceController _guidance;
   late final VoiceCommandController _voice;
-  bool _voiceEnabled = true;
-  String _feedback = '';
 
   @override
   void initState() {
@@ -60,24 +58,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _announce(String message) async {
-    if (!mounted) return;
-    setState(() => _feedback = message);
-    await _guidance.announceSetting(message);
-  }
-
-  String _rateName(double value) => value < 0.5
-      ? 'slow'
-      : value > 0.5
-      ? 'fast'
-      : 'normal';
-
   Widget _microphone() => OutlinedButton.icon(
     icon: Icon(_voice.listening ? Icons.mic_off : Icons.mic),
     label: Text(
       _voice.listening ? 'Cancel voice command' : 'Activate voice commands',
     ),
-    onPressed: _guidance.stopping || !_voiceEnabled
+    onPressed: _guidance.stopping
         ? null
         : () => unawaited(_voice.listening ? _voice.cancel() : _voice.listen()),
   );
@@ -122,134 +108,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             const SizedBox(height: 20),
             _status(),
             const SizedBox(height: 20),
-            Semantics(
-              header: true,
-              child: const Text(
-                'Settings',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-              ),
-            ),
-            ExpansionTile(
-              title: const Text('Audio and feedback settings'),
-              children: [
-                const ListTile(title: Text('Speech Settings')),
-                SwitchListTile(
-                  title: const Text('Speech enabled'),
-                  subtitle: const Text(
-                    'Obstacle warnings and control confirmations',
-                  ),
-                  value: _guidance.audioSettings.speechEnabled,
-                  onChanged: (enabled) async {
-                    await _guidance.updateAudioSettings(
-                      _guidance.audioSettings.copyWith(speechEnabled: enabled),
-                    );
-                    await _announce(
-                      'Speech ${enabled ? 'enabled' : 'disabled'}',
-                    );
-                  },
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Speech rate: ${_rateName(_guidance.audioSettings.speechRate)}',
-                      ),
-                      Slider(
-                        min: 0.25,
-                        max: 0.75,
-                        divisions: 4,
-                        value: _guidance.audioSettings.speechRate,
-                        label: _rateName(_guidance.audioSettings.speechRate),
-                        semanticFormatterCallback: (value) =>
-                            'Speech rate ${_rateName(value)}',
-                        onChanged: (rate) => unawaited(
-                          _guidance.updateAudioSettings(
-                            _guidance.audioSettings.copyWith(speechRate: rate),
-                          ),
-                        ),
-                        onChangeEnd: (rate) => unawaited(
-                          _announce('Speech rate ${_rateName(rate)}'),
-                        ),
-                      ),
-                      const Text(
-                        'Choose your speech voice in Android text-to-speech settings.',
-                      ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'Audio Feedback',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const Text(
-                        'Use Android media volume buttons to adjust speech volume.',
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-                  ),
-                ),
-                SwitchListTile(
-                  title: const Text('Haptic warning'),
-                  subtitle: const Text(
-                    'Brief feedback for very close obstacles',
-                  ),
-                  value: _guidance.hapticEnabled,
-                  onChanged: (enabled) {
-                    _guidance.setHapticEnabled(enabled);
-                    unawaited(
-                      _announce(
-                        'Haptic warnings ${enabled ? 'enabled' : 'disabled'}',
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-            ExpansionTile(
-              title: const Text('Voice Commands'),
-              children: [
-                SwitchListTile(
-                  title: const Text('Voice commands enabled'),
-                  value: _voiceEnabled,
-                  onChanged: (enabled) async {
-                    if (!enabled) await _voice.cancel();
-                    if (!mounted) return;
-                    setState(() => _voiceEnabled = enabled);
-                    await _announce(
-                      'Voice commands ${enabled ? 'enabled' : 'disabled'}',
-                    );
-                  },
-                ),
-                const Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Text(
-                    'Activate the microphone, then say “Start guidance” or “Stop guidance”. Recognition uses Android speech services; availability and offline support depend on your device.',
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
             _microphone(),
             Semantics(liveRegion: true, child: Text(_voice.status)),
-            ExpansionTile(
-              title: const Text('Help / Tutorial'),
-              children: const [
-                Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Text(
-                    'Start Guidance opens the rear camera. Hold the phone facing your walking direction. Listen for short obstacle warnings, such as “Person ahead, very close”. Press Stop Guidance to return here. Voice commands supplement the buttons. Distance is approximate; guidance does not detect every hazard or replace a mobility aid.',
-                  ),
-                ),
-              ],
-            ),
-            if (_feedback.isNotEmpty)
-              Semantics(liveRegion: true, child: Text(_feedback)),
           ],
         ),
       ),
     ),
   );
-
   Widget _camera() => PopScope(
     canPop: false,
     onPopInvokedWithResult: (didPop, result) {
