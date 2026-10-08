@@ -1,8 +1,50 @@
+import 'package:listenvision/screens/home_screen.dart';
+import 'package:listenvision/controllers/guidance_controller.dart';
+import 'package:listenvision/services/audio_guidance_service.dart';
+import 'services/frontend_controller_test.dart' show TestSpeech;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:listenvision/main.dart';
 
 void main() {
+  testWidgets('start shows only full camera and stop; stop returns home', (
+    tester,
+  ) async {
+    final controller = GuidanceController(
+      audio: AudioGuidanceService(engine: TestSpeech()),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomeScreen(
+          controller: controller,
+          cameraBuilder: (_) => const ColoredBox(
+            color: Colors.black,
+            key: ValueKey('test-camera'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Start Guidance'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSize(find.byKey(const ValueKey('test-camera'))),
+      tester.view.physicalSize / tester.view.devicePixelRatio,
+    );
+    expect(find.byType(Text), findsOneWidget);
+    expect(find.text('Stop Guidance'), findsOneWidget);
+    expect(find.byType(ExpansionTile), findsNothing);
+    expect(find.byType(OutlinedButton), findsNothing);
+    expect(
+      tester.getSize(find.widgetWithText(FilledButton, 'Stop Guidance')).height,
+      greaterThanOrEqualTo(64),
+    );
+    await tester.tap(find.text('Stop Guidance'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('test-camera')), findsNothing);
+    expect(find.text('Start Guidance'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
   testWidgets('home has labelled, large manual and microphone controls', (
     tester,
   ) async {
