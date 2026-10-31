@@ -37,6 +37,7 @@ class _CameraScreenState extends State<CameraScreen>
     with WidgetsBindingObserver {
   CameraController? _camera;
   Interpreter? _model;
+  String _executor = 'unknown';
   DetectorWorker? _detector;
   Future<void>? _pending;
   late final Future<void> _initialization;
@@ -124,12 +125,27 @@ class _CameraScreenState extends State<CameraScreen>
 
   Future<void> _initialize() async {
     try {
-      final model = await Interpreter.fromAsset(
-        DetectorModel.active.asset,
-        options: InterpreterOptions()
-          ..threads = 2
-          ..useNnApiForAndroid = true,
-      );
+      // Try the NNAPI accelerator first. Some devices reject operators in
+      // newer exports (the Samsung Note 20 rejects the YOLOE graph), and
+      // tflite_flutter then fails outright, so fall back to the CPU.
+      var executor = 'nnapi';
+      Interpreter model;
+      try {
+        model = await Interpreter.fromAsset(
+          DetectorModel.active.asset,
+          options: InterpreterOptions()
+            ..threads = 2
+            ..useNnApiForAndroid = true,
+        );
+      } catch (error) {
+        debugPrint('ListenVisionExecution nnapi_failed: $error');
+        executor = 'cpu';
+        model = await Interpreter.fromAsset(
+          DetectorModel.active.asset,
+          options: InterpreterOptions()..threads = 4,
+        );
+      }
+      _executor = executor;
       _model = model;
       if (_closed) return;
       final input = model.getInputTensor(0);
@@ -145,9 +161,9 @@ class _CameraScreenState extends State<CameraScreen>
       _detector = await DetectorWorker.start(model.address);
       if (_closed) return;
       debugPrint(
-        'ListenVisionExecution model=${DetectorModel.active.id} nnapi_requested=true threads=2 '
-        'actual_delegate=unverified fallback=unverified '
-        '(runtime C API does not expose graph partition information)',
+        'ListenVisionExecution model=${DetectorModel.active.id} '
+        'executor=$_executor threads=${_executor == 'cpu' ? 4 : 2} '
+        '(NNAPI may still run part of the graph on CPU; not observable)',
       );
       final cameras = await availableCameras();
       if (_closed) return;
