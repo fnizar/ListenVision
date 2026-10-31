@@ -80,6 +80,7 @@ class DetectorModel {
   /// re-validate on the Samsung recordings.
   static const openVocabulary = DetectorModel(
     id: 'yoloe-11s-listenvision-320',
+    // Weight-only int8 (w8a32): float input/output, 10 MB.
     asset: 'assets/models/listenvision_yoloe_320.tflite',
     labels: listenVisionPrompts,
     confidenceThreshold: 0.30,
@@ -89,6 +90,9 @@ class DetectorModel {
     extraChannels: 32,
   );
 
-  /// The detector the app loads. Change here only after on-device validation.
-  static const active = coco;
+  /// The detector the app loads, chosen at build time so both can be compared
+  /// on the phone: `flutter build apk --dart-define=DETECTOR=yoloe` selects
+  /// [openVocabulary]; no define keeps [coco]. Tests always use [coco].
+  static const _choice = String.fromEnvironment('DETECTOR');
+  static const active = _choice == 'yoloe' ? openVocabulary : coco;
 }

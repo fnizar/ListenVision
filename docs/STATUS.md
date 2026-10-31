@@ -11,11 +11,12 @@ Read this first in every work session. Keep it short: one line per item.
 - Default calibration `DistanceCalibration.samsungDefault` (focal length 204 px is provisional)
 - Spoken low-light, camera-stalled and resumed alerts: `lib/screens/camera_screen.dart`
 - Screen kept on while the app is open: `MainActivity.kt`
-- CI: analysis, tests and release APK on every push (`.github/workflows/flutter-ci.yml`)
+- CI: analysis, tests and two release APKs on every push (`.github/workflows/flutter-ci.yml`): `listenvision-apk-coco` and `listenvision-apk-yoloe`
+- YOLOE-11s (14 prompts, all ten categories) at 320 input, weight-only int8, 10 MB: `assets/models/listenvision_yoloe_320.tflite`; select with `--dart-define=DETECTOR=yoloe`
 
 ## Next
 - Phone checklist on Samsung (screen-on, alerts, TalkBack)
-- Choose detector: COCO vs open-vocabulary on recorded clips; then set `DetectorModel.active`
+- Choose detector: compare both APKs on the phone and on recorded clips (coverage, latency); YOLOE threshold 0.30 is provisional
 - Distance measurements at 1/2/3/5 m; refit focal length; update `samsungDefault`
 - On-device latency per stage, float32 vs float16
 - Staged priority scenes; SUS sessions

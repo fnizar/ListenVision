@@ -145,7 +145,7 @@ class _CameraScreenState extends State<CameraScreen>
       _detector = await DetectorWorker.start(model.address);
       if (_closed) return;
       debugPrint(
-        'ListenVisionExecution nnapi_requested=true threads=2 '
+        'ListenVisionExecution model=${DetectorModel.active.id} nnapi_requested=true threads=2 '
         'actual_delegate=unverified fallback=unverified '
         '(runtime C API does not expose graph partition information)',
       );
