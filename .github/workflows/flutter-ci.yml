@@ -1,0 +1,48 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Format check (report only)
+        run: dart format --output=none --set-exit-if-changed lib test tool || echo "::warning::Formatting differences found"
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Unit and widget tests
+        run: flutter test --reporter expanded
+
+  build-apk:
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: listenvision-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
