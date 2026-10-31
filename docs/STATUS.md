@@ -12,7 +12,7 @@ Read this first in every work session. Keep it short: one line per item.
 - Spoken low-light, camera-stalled and resumed alerts: `lib/screens/camera_screen.dart`
 - Screen kept on while the app is open: `MainActivity.kt`
 - CI: analysis, tests and two release APKs on every push (`.github/workflows/flutter-ci.yml`): `listenvision-apk-coco` and `listenvision-apk-yoloe`
-- YOLOE-11s (14 prompts, all ten categories) at 320 input, weight-only int8, 10 MB: `assets/models/listenvision_yoloe_320.tflite`; select with `--dart-define=DETECTOR=yoloe`
+- YOLOE-11s (14 prompts, all ten categories) at 320 input, float32, 39 MB: `assets/models/listenvision_yoloe_320.tflite`; select with `--dart-define=DETECTOR=yoloe`
 
 ## Next
 - Phone checklist on Samsung (screen-on, alerts, TalkBack)

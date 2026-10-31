@@ -80,7 +80,8 @@ class DetectorModel {
   /// re-validate on the Samsung recordings.
   static const openVocabulary = DetectorModel(
     id: 'yoloe-11s-listenvision-320',
-    // Weight-only int8 (w8a32): float input/output, 10 MB.
+    // Float32 weights (39 MB): the int8-weight export uses hybrid kernels
+    // that the phone's TFLite runtime may not load.
     asset: 'assets/models/listenvision_yoloe_320.tflite',
     labels: listenVisionPrompts,
     confidenceThreshold: 0.30,
