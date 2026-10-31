@@ -6,7 +6,7 @@ import '../services/tiered_priority_service.dart';
 import '../services/voice_command_service.dart';
 import '../services/startup_announcement_service.dart';
 import 'camera_screen.dart';
-import '../widgets/navigation_overlay.dart';
+import '../widgets/reversing_camera_overlay.dart';
 import '../widgets/brief_guidance_notice.dart';
 import '../widgets/guidance_settings.dart';
 import '../widgets/home_voice_gesture.dart';
@@ -360,7 +360,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
                 child: SingleChildScrollView(
                   child: _developerMode
-                      ? DeveloperGuidancePanel(controller: _guidance)
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            DeveloperReadout(controller: _guidance),
+                            const ReversingCameraLegend(),
+                          ],
+                        )
                       : BriefGuidanceNotice(decision: _guidance.decision),
                 ),
               ),

@@ -18,7 +18,7 @@ import '../services/guidance_coordinator.dart';
 import '../services/guidance_diagnostics.dart';
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
-import '../widgets/navigation_overlay.dart';
+import '../widgets/reversing_camera_overlay.dart';
 import '../services/detector_worker.dart';
 
 class CameraScreen extends StatefulWidget {
@@ -61,7 +61,6 @@ class _CameraScreenState extends State<CameraScreen>
   int? _lastMeasurementWidth;
   int? _lastMeasurementHeight;
   double? _imageRatio;
-  int? _displayFrameId;
 
   // Safety monitoring: a blind user cannot see that the camera stalled or
   // that the scene is too dark, so both are spoken.
@@ -146,6 +145,9 @@ class _CameraScreenState extends State<CameraScreen>
         );
       }
       _executor = executor;
+      _guidanceDiagnostics
+        ..modelId = DetectorModel.active.id
+        ..executor = executor;
       _model = model;
       if (_closed) return;
       final input = model.getInputTensor(0);
@@ -240,6 +242,8 @@ class _CameraScreenState extends State<CameraScreen>
       }
       _frameCompleted();
       _checkLight(result['meanLuminance']);
+      final luma = result['meanLuminance'];
+      if (luma is double) _guidanceDiagnostics.meanLuminance = luma;
       trace.preprocessingUs = result['prepareUs'] as int;
       trace.tensorPackingUs = result['packingUs'] as int;
       trace.inferenceCallUs = result['inferenceUs'] as int;
@@ -315,7 +319,6 @@ class _CameraScreenState extends State<CameraScreen>
       }
       setState(() {
         _boxes = detections;
-        _displayFrameId = trace.frameId;
         observationBatch = batch;
         guidanceDecision = decision;
         _imageRatio = result['ratio'] as double;
@@ -553,11 +556,18 @@ class _CameraScreenState extends State<CameraScreen>
                           if (widget.debugDiagnostics)
                             IgnorePointer(
                               child: CustomPaint(
-                                painter: _BoxPainter(
-                                  _boxes,
-                                  widget.debugDiagnostics,
-                                  observationBatch?.observations ?? const [],
-                                  frameId: _displayFrameId,
+                                painter: ReversingCameraPainter(
+                                  boxes: _boxes,
+                                  observations:
+                                      observationBatch?.observations ??
+                                      const [],
+                                  selected:
+                                      widget.controller.decision?.observation,
+                                  calibration:
+                                      _guidanceCoordinator.calibration!,
+                                  imageHeightPixels:
+                                      observationBatch?.uprightImageHeight ??
+                                      0,
                                 ),
                               ),
                             ),
@@ -570,70 +580,4 @@ class _CameraScreenState extends State<CameraScreen>
       ),
     );
   }
-}
-
-class _BoxPainter extends CustomPainter {
-  final List<Detection> boxes;
-  final bool debugDiagnostics;
-  final List<ObstacleObservation> observations;
-  final int? frameId;
-  _BoxPainter(
-    this.boxes,
-    this.debugDiagnostics,
-    this.observations, {
-    this.frameId,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    NavigationCorridorPainter().paint(canvas, size);
-    final byDetection = {
-      for (final observation in observations)
-        observation.detection: observation,
-    };
-    final paint = Paint()
-      ..color = Colors.greenAccent
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3;
-    for (final detection in boxes) {
-      final color = NavigationOverlayStyle.colorFor(byDetection[detection]);
-      paint.color = color;
-      final rect = Rect.fromCenter(
-        center: Offset(detection.x * size.width, detection.y * size.height),
-        width: detection.width * size.width,
-        height: detection.height * size.height,
-      );
-      canvas.drawRect(rect, paint);
-      final label =
-          '${detection.className} '
-          '${debugDiagnostics ? '${(detection.confidence * 100).round()}% [frame ${frameId ?? '?'}]' : ''}';
-      final text = TextPainter(
-        text: TextSpan(
-          text: label,
-          style: const TextStyle(
-            color: Colors.black,
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout(maxWidth: size.width);
-      final x = rect.left
-          .clamp(0.0, math.max(0.0, size.width - text.width - 8))
-          .toDouble();
-      final y = math.max(0.0, rect.top - text.height - 8);
-      canvas.drawRect(
-        Rect.fromLTWH(x, y, text.width + 8, text.height + 8),
-        Paint()..color = color,
-      );
-      text.paint(canvas, Offset(x + 4, y + 4));
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _BoxPainter oldDelegate) =>
-      oldDelegate.boxes != boxes ||
-      oldDelegate.observations != observations ||
-      oldDelegate.debugDiagnostics != debugDiagnostics ||
-      oldDelegate.frameId != frameId;
 }

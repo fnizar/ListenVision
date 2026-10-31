@@ -54,6 +54,16 @@ class GuidanceDiagnostics extends ChangeNotifier {
   GuidanceFrameTrace? latestFrame;
   ({String status, int atUs})? platformSpeechEvent;
 
+  /// Set by the camera screen once the interpreter exists.
+  String modelId = 'unknown', executor = 'unknown';
+
+  /// Smoothed rate of processed frames (exponential moving average).
+  double? framesPerSecond;
+  int? _lastProcessedUs;
+
+  /// Mean luma (0-255) of the latest processed frame, if reported.
+  double? meanLuminance;
+
   GuidanceDiagnostics({
     int Function()? monotonicMicros,
     this.updateInterval = const Duration(milliseconds: 250),
@@ -66,6 +76,8 @@ class GuidanceDiagnostics extends ChangeNotifier {
     receivedFrames = processedFrames = droppedFrames = 0;
     failedFrames = discardedFrames = 0;
     latestFrame = null;
+    framesPerSecond = null;
+    _lastProcessedUs = null;
     _lastLoggedFrameId = null;
     platformSpeechEvent = null;
     _publish();
@@ -102,6 +114,15 @@ class GuidanceDiagnostics extends ChangeNotifier {
       frame.suppressionReason = error;
     } else {
       processedFrames++;
+      final last = _lastProcessedUs;
+      if (last != null && frame.completedUs! > last) {
+        final instant = 1e6 / (frame.completedUs! - last);
+        final previous = framesPerSecond;
+        framesPerSecond = previous == null
+            ? instant
+            : 0.8 * previous + 0.2 * instant;
+      }
+      _lastProcessedUs = frame.completedUs;
     }
     latestFrame = frame;
     _logCompletedFrame(
