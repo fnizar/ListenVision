@@ -30,7 +30,15 @@ jobs:
           if grep -qE '^(ERROR|WARNING)\|' analyze.txt; then exit 1; fi
       - name: Unit and widget tests
         if: success() || failure()
-        run: flutter test --reporter github
+        run: |
+          set +e
+          flutter test --reporter failures-only > test-output.txt 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            msg=$(tail -c 3500 test-output.txt | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
+            echo "::error title=Test failures::$msg"
+          fi
+          exit $code
 
   build-apk:
     runs-on: ubuntu-latest
