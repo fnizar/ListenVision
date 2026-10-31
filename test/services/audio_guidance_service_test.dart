@@ -88,7 +88,11 @@ void main() {
       ),
       'Bicycle left, nearby',
     );
-    expect(policy.request(warning(label: 'stairs'), start), isNull);
+    expect(
+      policy.messageFor(warning(label: 'stairs')),
+      'Stairs ahead, nearby',
+    );
+    expect(policy.request(warning(label: 'banana'), start), isNull);
   });
   test(
     'concise ahead, left, right and unknown messages omit numeric distance',
