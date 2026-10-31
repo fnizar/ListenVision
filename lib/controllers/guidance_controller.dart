@@ -7,6 +7,7 @@ import '../services/audio_guidance_service.dart';
 import '../services/guidance_diagnostics.dart';
 import '../services/haptic_warning_service.dart';
 import '../services/navigation_zone_service.dart';
+import '../services/obstacle_priority_service.dart';
 import '../services/voice_command_service.dart';
 import '../services/temporal_guidance_service.dart';
 import '../utils/position_utils.dart';
@@ -15,7 +16,7 @@ import '../utils/proximity_utils.dart';
 enum GuidanceState { ready, cameraActive, guidanceActive, stopped, error }
 
 /// Application controls and presentation state only. The existing camera
-/// component still owns frames, inference, observations and priority selection.
+/// component owns frames/inference; this controller selects corridor-eligible warnings.
 class GuidanceController extends ChangeNotifier {
   final diagnostics = GuidanceDiagnostics();
   late final AudioGuidanceService _audio;
@@ -23,6 +24,7 @@ class GuidanceController extends ChangeNotifier {
   final _messages = AudioGuidancePolicy();
   final _temporal = TemporalGuidanceService();
   final _navigation = NavigationZoneService();
+  final _priority = const ObstaclePriorityService();
   AudioSettings audioSettings = AudioSettings();
   GuidanceState state = GuidanceState.ready;
   GuidanceDecision? decision;
@@ -88,6 +90,7 @@ class GuidanceController extends ChangeNotifier {
 
   void start({String confirmationMessage = 'Guidance started'}) {
     if (_closed || cameraRequested || stopping || !_foreground) return;
+    diagnostics.resetSession();
     cameraRequested = true;
     _startConfirmationMessage = confirmationMessage;
     _latestGuidanceMessage = null;
@@ -137,42 +140,75 @@ class GuidanceController extends ChangeNotifier {
     _resumeAudio();
   }
 
-  void acceptDecision(
+  GuidanceDecision? acceptDecision(
     GuidanceDecision? current, {
     required ObstacleObservationBatch batch,
+    GuidanceFrameTrace? frame,
+    int? guidanceStartedUs,
   }) {
     if (_closed ||
         !cameraRequested ||
         !_foreground ||
         state == GuidanceState.error) {
-      return;
+      frame?.audio('suppressed', reason: 'guidance_inactive');
+      return null;
     }
+    final selectionStarted = diagnostics.nowUs;
     final previous = guidanceText;
     final previousState = state;
     final previousTemporalState = temporalStateText;
+    final navigation = _navigation.analyze(batch);
+    final eligible = navigation
+        .where((context) => context.relevance == NavigationRelevance.high)
+        .map((context) => context.observation)
+        .toList();
+    final selected = _priority.selectPriority(eligible);
+    // Preserve a supplied valid winner's identity for existing consumers. An
+    // off-corridor winner can no longer mask an eligible lower-scoring object.
+    current =
+        selected != null &&
+            identical(selected.observation, current?.observation) &&
+            selected.score == current?.score
+        ? current
+        : selected;
     decision = current;
     state = GuidanceState.guidanceActive;
-    final navigation = _navigation.analyze(batch);
-    final insideCorridor = navigation.any(
-      (context) =>
-          identical(context.observation, current?.observation) &&
-          context.relevance == NavigationRelevance.high,
-    );
     final approval = _temporal.evaluate(batch, current);
     temporalStateText = approval.movement.name;
+    if (frame != null) {
+      frame.decision = current;
+      frame.corridorStart = _navigation.corridorStart;
+      frame.corridorEnd = _navigation.corridorEnd;
+      frame.temporalState = temporalStateText;
+      frame.selectionUs = diagnostics.nowUs - selectionStarted;
+      frame.guidanceUs =
+          diagnostics.nowUs - (guidanceStartedUs ?? selectionStarted);
+      frame.suppressionReason = current == null
+          ? 'no_eligible_obstacle'
+          : !approval.allowAudio
+          ? 'temporal_moving_away'
+          : _listening
+          ? 'microphone_active'
+          : _confirming
+          ? 'control_confirmation'
+          : 'none';
+      if (frame.suppressionReason != 'none') {
+        frame.audio('suppressed', reason: frame.suppressionReason);
+      }
+    }
     if (!_listening && !_confirming) {
       // A null approval cancels pending stale warnings; it does not invent a
       // replacement message or modify the audio service's cooldown policy.
       // Side observations remain available to priority and temporal reasoning.
       // Corridor entry makes the selected obstacle eligible without changing
       // either the temporal rules or the existing speech cooldown.
-      final approved = insideCorridor ? approval.approvedDecision : null;
+      final approved = approval.approvedDecision;
       // Retain only the latest approved phrase for an explicit Repeat command.
       // This is not tracking, risk calculation, or speech delivery history.
       if (approved != null) {
         _latestGuidanceMessage = _messages.messageFor(approved);
       }
-      _audio.submit(approved);
+      _audio.submit(approved, frame: frame);
       _haptics.submit(current);
     }
     // Rebuild/announce only semantic summary changes, never confidence jitter.
@@ -181,6 +217,7 @@ class GuidanceController extends ChangeNotifier {
         previousTemporalState != temporalStateText) {
       notifyListeners();
     }
+    return current;
   }
 
   Future<void> stop() async {
@@ -349,6 +386,7 @@ class GuidanceController extends ChangeNotifier {
   void dispose() {
     _closed = true;
     unawaited(_audio.dispose());
+    diagnostics.dispose();
     super.dispose();
   }
 }

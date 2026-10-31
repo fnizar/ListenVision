@@ -37,7 +37,7 @@ void main() {
     () {
       final output = GuidanceDiagnostics().cycle(
         decision(),
-        audioAction: 'spoken',
+        audioAction: 'request_accepted',
         audioMessage: 'Person ahead, very close',
       )!;
       for (final field in [
@@ -48,7 +48,7 @@ void main() {
         'Priority score: 13',
         'Selected: yes',
         'Audio message: "Person ahead, very close"',
-        'Audio action: spoken',
+        'Audio action: request_accepted',
       ]) {
         expect(output, contains(field));
       }
@@ -56,13 +56,19 @@ void main() {
   );
   test('identical suppressed frames produce no repeated cycle', () {
     final diagnostics = GuidanceDiagnostics();
-    expect(diagnostics.cycle(decision(), audioAction: 'spoken'), isNotNull);
+    expect(
+      diagnostics.cycle(decision(), audioAction: 'request_accepted'),
+      isNotNull,
+    );
     expect(diagnostics.cycle(decision(), audioAction: 'suppressed'), isNull);
-    expect(diagnostics.cycle(decision(), audioAction: 'spoken'), isNotNull);
+    expect(
+      diagnostics.cycle(decision(), audioAction: 'request_accepted'),
+      isNotNull,
+    );
   });
   test('class position and proximity changes produce diagnostics', () {
     final diagnostics = GuidanceDiagnostics();
-    diagnostics.cycle(decision(), audioAction: 'spoken');
+    diagnostics.cycle(decision(), audioAction: 'request_accepted');
     expect(
       diagnostics.cycle(decision(label: 'chair'), audioAction: 'suppressed'),
       isNotNull,
@@ -84,7 +90,7 @@ void main() {
   });
   test('none transition logs once without a fake message', () {
     final diagnostics = GuidanceDiagnostics();
-    diagnostics.cycle(decision(), audioAction: 'spoken');
+    diagnostics.cycle(decision(), audioAction: 'request_accepted');
     expect(
       diagnostics.cycle(null, audioAction: 'suppressed'),
       contains('Selected: no'),

@@ -23,11 +23,18 @@ abstract class ConfigurableGuidanceSpeechEngine {
 class FlutterGuidanceSpeechEngine
     implements GuidanceSpeechEngine, ConfigurableGuidanceSpeechEngine {
   final FlutterTts _tts = FlutterTts();
+  final void Function(String)? onEvent;
+  FlutterGuidanceSpeechEngine({this.onEvent});
   AudioSettings _settings = AudioSettings();
   bool _initialized = false;
   int _stopGeneration = 0;
   @override
   Future<void> initialize() async {
+    // These callbacks carry no utterance IDs: report global events only.
+    _tts.setStartHandler(() => onEvent?.call('speech_started'));
+    _tts.setCompletionHandler(() => onEvent?.call('speech_completed'));
+    _tts.setCancelHandler(() => onEvent?.call('speech_cancelled'));
+    _tts.setErrorHandler((_) => onEvent?.call('speech_failed'));
     if (!await _tts.isLanguageAvailable('en-US')) {
       throw StateError('English TTS is unavailable.');
     }
@@ -127,6 +134,7 @@ class AudioGuidanceService {
   Future<void>? _drainTask;
   Future<void>? _initialization;
   GuidanceDecision? _pending;
+  GuidanceFrameTrace? _pendingFrame;
   bool _hasPending = false;
   bool _busy = false;
   bool _paused = false;
@@ -140,14 +148,31 @@ class AudioGuidanceService {
     DateTime Function()? now,
     this.diagnostics,
     this.onUnavailable,
-  }) : _engine = engine ?? FlutterGuidanceSpeechEngine(),
+  }) : _engine =
+           engine ??
+           FlutterGuidanceSpeechEngine(onEvent: diagnostics?.platformEvent),
        _policy = policy ?? AudioGuidancePolicy(),
        _now = now ?? DateTime.now;
 
-  void submit(GuidanceDecision? decision) {
-    if (_paused || _disposed || _failed || !_settings.speechEnabled) return;
+  void submit(GuidanceDecision? decision, {GuidanceFrameTrace? frame}) {
+    if (_paused || _disposed || _failed || !_settings.speechEnabled) {
+      frame?.audio(
+        'suppressed',
+        reason: _disposed
+            ? 'audio_disposed'
+            : _failed
+            ? 'audio_failed'
+            : !_settings.speechEnabled
+            ? 'speech_muted'
+            : 'audio_paused',
+      );
+      return;
+    }
     if (decision == null && _pending == null && !_hasPending) return;
+    if (_hasPending) _pendingFrame?.audio('superseded', reason: 'newer_frame');
     _pending = decision;
+    _pendingFrame = frame;
+    if (decision != null) frame?.audio('requested');
     _hasPending = true;
     _generation++;
     if (!_busy) {
@@ -158,10 +183,12 @@ class AudioGuidanceService {
 
   Future<void> _drain() async {
     _busy = true;
+    GuidanceFrameTrace? activeFrame;
     try {
       await (_initialization ??= _engine.initialize());
       while (_hasPending && !_paused && !_disposed && _settings.speechEnabled) {
         final decision = _pending;
+        activeFrame = _pendingFrame;
         final generation = _generation;
         _hasPending = false;
         if (decision == null) {
@@ -170,10 +197,13 @@ class AudioGuidanceService {
         }
         final message = _policy.request(decision, _now());
         if (message == null) {
+          activeFrame?.audio('suppressed', reason: 'cooldown');
           diagnostics?.report(
             decision,
             audioAction: 'suppressed',
             audioMessage: _policy.messageFor(decision),
+            reason: 'cooldown',
+            frameId: activeFrame?.frameId,
           );
           continue;
         }
@@ -182,21 +212,36 @@ class AudioGuidanceService {
             _disposed ||
             !_settings.speechEnabled ||
             generation != _generation) {
+          activeFrame?.audio(
+            'superseded',
+            reason: 'request_invalidated_before_speak',
+          );
           _policy.reset();
           continue;
         }
+        activeFrame?.audio('speak_invoked');
         await _engine.speak(message);
+        activeFrame?.audio('request_accepted');
         if (_paused || _disposed || !_settings.speechEnabled) {
+          activeFrame?.audio(
+            'cancel_requested',
+            reason: 'audio_state_changed_after_acceptance',
+          );
           await _engine.stop();
         }
         if (kDebugMode) debugPrint('Audio Guidance:\n"$message"');
         diagnostics?.report(
           decision,
-          audioAction: 'spoken',
+          audioAction: 'request_accepted',
+          frameId: activeFrame?.frameId,
           audioMessage: message,
         );
       }
     } catch (error) {
+      (activeFrame ?? _pendingFrame)?.audio(
+        'failed',
+        reason: 'speech_engine_error',
+      );
       _failed = true;
       _hasPending = false;
       onUnavailable?.call();
@@ -210,6 +255,8 @@ class AudioGuidanceService {
   Future<void> updateSettings(AudioSettings settings) async {
     _settings = settings;
     if (!settings.speechEnabled) {
+      _pendingFrame?.audio('suppressed', reason: 'speech_muted');
+      _pendingFrame = null;
       _pending = null;
       _hasPending = false;
       _generation++;
@@ -270,6 +317,8 @@ class AudioGuidanceService {
 
   Future<void> pause() async {
     _paused = true;
+    if (_hasPending) _pendingFrame?.audio('suppressed', reason: 'audio_paused');
+    _pendingFrame = null;
     _pending = null;
     _hasPending = false;
     _generation++;

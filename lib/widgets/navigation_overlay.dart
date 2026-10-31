@@ -143,43 +143,33 @@ class DeveloperGuidancePanel extends StatelessWidget {
   final GuidanceController controller;
   const DeveloperGuidancePanel({super.key, required this.controller});
   @override
-  Widget build(BuildContext context) {
-    final observation = controller.decision?.observation;
-    return Container(
-      color: Colors.black87,
-      padding: const EdgeInsets.all(16),
-      width: double.infinity,
-      child: DefaultTextStyle(
-        style: const TextStyle(color: Colors.white, fontSize: 18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Developer diagnostics',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller.diagnostics,
+    builder: (context, _) => ExcludeSemantics(
+      child: Container(
+        color: Colors.black87,
+        padding: const EdgeInsets.all(16),
+        width: double.infinity,
+        child: DefaultTextStyle(
+          style: const TextStyle(color: Colors.white, fontSize: 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Developer diagnostics',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            Text('Object: ${observation?.category ?? 'none'}'),
-            Text(
-              'Confidence: ${observation == null ? 'unknown' : '${(observation.detection.confidence * 100).round()}%'}',
-            ),
-            Text(
-              'Distance: ${observation?.distanceMeters?.toStringAsFixed(2) ?? 'unknown'} m',
-            ),
-            Text('Proximity: ${controller.proximityText}'),
-            Text(
-              'Risk: ${TemporalGuidanceService.riskFor(observation?.proximity ?? ProximityLevel.unknown).name}',
-            ),
-            Text('Temporal state: ${controller.temporalStateText}'),
-            Text(
-              'Navigation zone: ${observation == null ? 'unknown' : NavigationOverlayStyle.zones.classify(centerPixels: observation.detection.x, imageWidth: 1).name}',
-            ),
-            Text('Priority: ${controller.decision?.score ?? 'none'}'),
-          ],
+              for (final line in controller.diagnostics.developerSummary.split(
+                '\n',
+              ))
+                Text(line),
+            ],
+          ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

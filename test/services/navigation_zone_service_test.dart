@@ -149,7 +149,7 @@ void main() {
         );
         controller.acceptDecision(selected, batch: batch);
         await pumpEventQueue();
-        expect(controller.decision, same(selected));
+        expect(controller.decision, x == 0.1 ? isNull : same(selected));
         expect(selected!.score, x == 0.1 ? 6 : 8);
         expect(speech.warnings, x == 0.1 ? isEmpty : ['Person ahead']);
       }

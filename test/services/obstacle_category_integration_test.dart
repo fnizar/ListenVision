@@ -56,7 +56,7 @@ void main() {
       );
       final output = GuidanceDiagnostics().cycle(
         decision,
-        audioAction: 'spoken',
+        audioAction: 'request_accepted',
         audioMessage: message,
       )!;
       expect(output, contains('Raw detector class: ${entry.key}'));

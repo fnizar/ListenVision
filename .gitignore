@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Temporary export files
+ListenVision_basic_detection/
+ListenVision_basic_detection.zip
