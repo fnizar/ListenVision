@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
-import '../models/coco_labels.dart';
+import '../models/detector_model.dart';
+import '../models/obstacle_category.dart';
 
 /// Upright source geometry. Tensor size and detector rules remain unchanged.
 class YoloFrameGeometry {
@@ -18,6 +19,9 @@ class YoloFrameGeometry {
 /// One reusable float32 input per worker. Padding is reset on every frame.
 class YoloFrameBuffer {
   final Float32List input = Float32List(640 * 640 * 3);
+
+  /// Mean luma (0-255) of the last prepared frame, for low-light warnings.
+  double meanLuminance = 0;
   YoloFrameGeometry prepare(Map<String, Object> request) {
     final rawWidth = request['width'] as int;
     final rawHeight = request['height'] as int;
@@ -46,6 +50,7 @@ class YoloFrameBuffer {
     final top = (edge - resizedHeight) ~/ 2;
     final input = this.input;
     input.fillRange(0, input.length, 114 / 255);
+    var luminanceSum = 0.0;
     for (var y = 0; y < resizedHeight; y++) {
       final sy = ((y + 0.5) * sourceHeight / resizedHeight)
           .floor()
@@ -76,6 +81,7 @@ class YoloFrameBuffer {
             ry = sy;
         }
         final luminance = yBytes[ry * yStride + rx * yStep].toDouble();
+        luminanceSum += luminance;
         final u = uBytes[(ry ~/ 2) * uStride + (rx ~/ 2) * uStep] - 128.0;
         final v = vBytes[(ry ~/ 2) * vStride + (rx ~/ 2) * vStep] - 128.0;
         final offset = ((y + top) * edge + x + left) * 3;
@@ -85,6 +91,8 @@ class YoloFrameBuffer {
         input[offset + 2] = (luminance + 1.772 * u).clamp(0.0, 255.0) / 255;
       }
     }
+    final pixels = resizedWidth * resizedHeight;
+    meanLuminance = pixels > 0 ? luminanceSum / pixels : 0;
     return YoloFrameGeometry(
       sourceWidth,
       sourceHeight,
@@ -96,44 +104,39 @@ class YoloFrameBuffer {
   }
 }
 
-/// Channel-major [1,84,8400] output view: no nested output allocation/copy.
+/// Channel-major [1, 4 + classes, anchors] output view: no nested output
+/// allocation/copy. Only labels that map to a guidance category are kept.
 List<Map<String, Object>> decodeYoloOutput(
   Float32List output,
-  YoloFrameGeometry g,
-) {
-  if (output.length != 84 * 8400) throw StateError('Unexpected output length');
-  const edge = 640;
+  YoloFrameGeometry g, {
+  DetectorModel model = DetectorModel.active,
+}) {
+  if (output.length != model.outputLength) {
+    throw StateError('Unexpected output length');
+  }
+  final edge = model.inputSize;
+  final anchors = model.anchors;
+  final classCount = model.classCount;
+  final threshold = model.confidenceThreshold;
   final left = g.left, top = g.top;
   final resizedWidth = g.resizedWidth, resizedHeight = g.resizedHeight;
   final candidates = <Map<String, Object>>[];
-  for (var i = 0; i < 8400; i++) {
+  for (var i = 0; i < anchors; i++) {
     var confidence = 0.0;
     var classId = 0;
-    for (var c = 0; c < 80; c++) {
-      if (output[(c + 4) * 8400 + i] > confidence) {
-        confidence = output[(c + 4) * 8400 + i];
+    for (var c = 0; c < classCount; c++) {
+      if (output[(c + 4) * anchors + i] > confidence) {
+        confidence = output[(c + 4) * anchors + i];
         classId = c;
       }
     }
-    if (confidence < 0.60) continue;
-
-    const allowedLabels = {
-      'person',
-      'chair',
-      'dining table',
-      'car',
-      'motorcycle',
-      'bus',
-      'truck',
-      'bicycle',
-    };
-
-    if (!allowedLabels.contains(cocoLabels[classId])) continue;
+    if (confidence < threshold) continue;
+    if (ObstacleCategory.fromLabel(model.labels[classId]) == null) continue;
     // Ultralytics TFLite exports use coordinates normalized to model input.
-    final cx = output[0 * 8400 + i] * edge;
-    final cy = output[1 * 8400 + i] * edge;
-    final width = output[2 * 8400 + i] * edge;
-    final height = output[3 * 8400 + i] * edge;
+    final cx = output[0 * anchors + i] * edge;
+    final cy = output[1 * anchors + i] * edge;
+    final width = output[2 * anchors + i] * edge;
+    final height = output[3 * anchors + i] * edge;
     final x1 = ((cx - width / 2 - left) / resizedWidth)
         .clamp(0.0, 1.0)
         .toDouble();

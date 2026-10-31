@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../controllers/guidance_controller.dart';
+import '../services/tiered_priority_service.dart';
 import '../services/voice_command_service.dart';
 import '../services/startup_announcement_service.dart';
 import 'camera_screen.dart';
@@ -105,7 +106,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    _guidance = widget.controller ?? GuidanceController();
+    _guidance =
+        widget.controller ??
+        GuidanceController(priorityPolicy: const TieredPriorityPolicy());
     _voice =
         widget.voiceController ??
         VoiceCommandController(

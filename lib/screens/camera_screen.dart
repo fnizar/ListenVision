@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
-import '../models/coco_labels.dart';
+import '../models/detector_model.dart';
 import '../models/detection.dart';
 import '../models/distance_calibration.dart';
 import '../models/guidance_decision.dart';
@@ -46,7 +46,7 @@ class _CameraScreenState extends State<CameraScreen>
   String? _error;
   List<Detection> _boxes = [];
   final _guidanceCoordinator = GuidanceCoordinator(
-    calibration: DistanceCalibration.samsungPerson,
+    calibration: DistanceCalibration.samsungDefault,
   );
   // Latest frame interpretation, ready for future guidance consumers.
   ObstacleObservationBatch? observationBatch;
@@ -62,6 +62,58 @@ class _CameraScreenState extends State<CameraScreen>
   double? _imageRatio;
   int? _displayFrameId;
 
+  // Safety monitoring: a blind user cannot see that the camera stalled or
+  // that the scene is too dark, so both are spoken.
+  static const _lowLightLuma = 35.0;
+  static const _stallTimeout = Duration(seconds: 5);
+  Timer? _watchdog;
+  DateTime? _lastFrameDoneAt;
+  bool _stallAnnounced = false;
+  int _darkFrames = 0;
+  DateTime? _lastLowLightAlertAt;
+
+  void _checkLight(Object? luma) {
+    if (luma is! double) return;
+    _darkFrames = luma < _lowLightLuma ? _darkFrames + 1 : 0;
+    final now = DateTime.now();
+    if (_darkFrames >= 3 &&
+        (_lastLowLightAlertAt == null ||
+            now.difference(_lastLowLightAlertAt!) >
+                const Duration(seconds: 30))) {
+      _lastLowLightAlertAt = now;
+      unawaited(
+        widget.controller.announceGuidanceAlert(
+          'Low light. Obstacle detection may be unreliable.',
+        ),
+      );
+    }
+  }
+
+  void _startWatchdog() {
+    _lastFrameDoneAt = DateTime.now();
+    _watchdog?.cancel();
+    _watchdog = Timer.periodic(const Duration(seconds: 1), (_) {
+      final last = _lastFrameDoneAt;
+      if (_closed || _paused || _error != null || last == null) return;
+      if (!_stallAnnounced && DateTime.now().difference(last) > _stallTimeout) {
+        _stallAnnounced = true;
+        unawaited(
+          widget.controller.announceGuidanceAlert(
+            'Warning. Guidance interrupted. Camera is not responding.',
+          ),
+        );
+      }
+    });
+  }
+
+  void _frameCompleted() {
+    _lastFrameDoneAt = DateTime.now();
+    if (_stallAnnounced) {
+      _stallAnnounced = false;
+      unawaited(widget.controller.announceGuidanceAlert('Guidance resumed.'));
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -73,7 +125,7 @@ class _CameraScreenState extends State<CameraScreen>
   Future<void> _initialize() async {
     try {
       final model = await Interpreter.fromAsset(
-        'assets/models/yolo_model.tflite',
+        DetectorModel.active.asset,
         options: InterpreterOptions()
           ..threads = 2
           ..useNnApiForAndroid = true,
@@ -82,8 +134,8 @@ class _CameraScreenState extends State<CameraScreen>
       if (_closed) return;
       final input = model.getInputTensor(0);
       final output = model.getOutputTensor(0);
-      if (!listEquals(input.shape, [1, 640, 640, 3]) ||
-          !listEquals(output.shape, [1, 84, 8400]) ||
+      if (!listEquals(input.shape, DetectorModel.active.inputShape) ||
+          !listEquals(output.shape, DetectorModel.active.outputShape) ||
           input.type != TensorType.float32 ||
           output.type != TensorType.float32) {
         throw StateError(
@@ -127,6 +179,7 @@ class _CameraScreenState extends State<CameraScreen>
         if (trace == null) return;
         _pending = _detect(frame, trace);
       });
+      _startWatchdog();
       unawaited(widget.controller.cameraReady());
     } catch (e, stack) {
       debugPrint('ListenVision initialization: $e\n$stack');
@@ -169,6 +222,8 @@ class _CameraScreenState extends State<CameraScreen>
         _guidanceDiagnostics.finishFrame(trace, discarded: true);
         return;
       }
+      _frameCompleted();
+      _checkLight(result['meanLuminance']);
       trace.preprocessingUs = result['prepareUs'] as int;
       trace.tensorPackingUs = result['packingUs'] as int;
       trace.inferenceCallUs = result['inferenceUs'] as int;
@@ -184,7 +239,7 @@ class _CameraScreenState extends State<CameraScreen>
         // These corners already describe the upright image in [0, 1]. Keep
         // that normalisation so geometry is independent of preview resolution.
         return Detection(
-          className: cocoLabels[box['classId'] as int],
+          className: DetectorModel.active.labels[box['classId'] as int],
           confidence: box['score'] as double,
           x: (corners[0] + corners[2]) / 2,
           y: (corners[1] + corners[3]) / 2,
@@ -399,6 +454,8 @@ class _CameraScreenState extends State<CameraScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _paused = state != AppLifecycleState.resumed;
+    // Restart the stall clock so returning to the app is not reported as a stall.
+    if (!_paused) _lastFrameDoneAt = DateTime.now();
     widget.controller.setForeground(!_paused);
     if (_paused && mounted) {
       setState(() {
@@ -414,6 +471,7 @@ class _CameraScreenState extends State<CameraScreen>
   @override
   void dispose() {
     _closed = true;
+    _watchdog?.cancel();
 
     WidgetsBinding.instance.removeObserver(this);
     unawaited(

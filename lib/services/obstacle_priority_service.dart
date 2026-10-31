@@ -13,6 +13,11 @@ class ObstaclePriorityService {
     'bicycle': 4,
     'chair': 2,
     'table': 2,
+    'stairs': 5,
+    'door': 3,
+    'pole': 3,
+    'trash bin': 2,
+    'wall': 2,
   };
 
   /// Selects one valid observation without sorting or modifying the input.
@@ -51,7 +56,7 @@ class ObstaclePriorityService {
           // Preserve the established motorcycle importance within the vehicle group.
           (category == 'vehicle' && detection.className == 'motorcycle'
               ? 4
-              : _objectWeights[category]!) +
+              : (_objectWeights[category] ?? 1)) +
           proximityScore +
           positionScore;
       if (selected == null ||

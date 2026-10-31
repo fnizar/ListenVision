@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:tflite_flutter/tflite_flutter.dart';
+import '../models/detector_model.dart';
 import 'yolo_frame_processor.dart';
 
 /// Injectable only to exercise worker lifecycle without a native TFLite library.
@@ -20,7 +21,7 @@ class _NativeProcessor implements DetectorProcessor {
     // fromAddress allocates in tflite_flutter 0.12.1, even with allocated:true.
     // Do that ONCE at startup, never for individual frames.
     if (input.numBytes() != 640 * 640 * 3 * 4 ||
-        output.numBytes() != 84 * 8400 * 4 ||
+        output.numBytes() != DetectorModel.active.outputLength * 4 ||
         input.type != TensorType.float32 ||
         output.type != TensorType.float32) {
       throw StateError('Unexpected float32 tensor contract');
@@ -54,6 +55,7 @@ class _NativeProcessor implements DetectorProcessor {
     return {
       'boxes': boxes,
       'ratio': geometry.sourceWidth / geometry.sourceHeight,
+      'meanLuminance': buffer.meanLuminance,
       'prepareUs': prepareUs,
       'packingUs': packingUs,
       'inferenceUs': invokeUs,

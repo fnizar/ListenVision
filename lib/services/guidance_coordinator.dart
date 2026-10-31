@@ -30,51 +30,77 @@ class GuidanceCoordinator {
   }
 
   ObstacleObservation _createObservation(Detection detection, int imageHeight) {
-    double? distance;
-    var status = DistanceStatus.uncalibrated;
     final config = calibration;
-    if (config != null) {
-      final referenceHeight =
-          config.supportedClassHeights[ObstacleCategory.fromCoco(
-            detection.className,
-          )];
-      if (referenceHeight == null) {
-        status = DistanceStatus.unsupportedClass;
-      } else {
-        status = DistanceStatus.unreliableGeometry;
-        // Reject invalid boxes and possible truncation at any image edge.
-        // Interior boxes can still be occluded; this is not a visibility proof.
-        final valid =
-            [
-              detection.x,
-              detection.y,
-              detection.width,
-              detection.height,
-            ].every((value) => value.isFinite && value >= 0 && value <= 1) &&
-            detection.width > 0 &&
-            detection.height > 0 &&
-            detection.x - detection.width / 2 > 0 &&
-            detection.x + detection.width / 2 < 1 &&
-            detection.y - detection.height / 2 > 0 &&
-            detection.y + detection.height / 2 < 1;
-        if (valid) {
-          distance = DistanceService.estimateDistance(
-            referenceHeightMeters: referenceHeight,
-            focalLengthPixels: config.focalLengthPixels,
-            boundingBoxHeightPixels: detection.height * imageHeight,
-          );
-          if (distance != null) status = DistanceStatus.estimated;
-        }
-      }
+    if (config == null) return _unavailable(detection, DistanceStatus.uncalibrated);
+    final referenceHeight =
+        config.supportedClassHeights[detection.className] ??
+        config.supportedClassHeights[ObstacleCategory.fromLabel(
+          detection.className,
+        )];
+    final ground = config.groundCameraHeightMeters;
+    if (referenceHeight == null && ground == null) {
+      return _unavailable(detection, DistanceStatus.unsupportedClass);
+    }
+    final valid =
+        [
+          detection.x,
+          detection.y,
+          detection.width,
+          detection.height,
+        ].every((value) => value.isFinite && value >= 0 && value <= 1) &&
+        detection.width > 0 &&
+        detection.height > 0;
+    if (!valid) {
+      return _unavailable(detection, DistanceStatus.unreliableGeometry);
+    }
+    // Boxes are clamped to the frame. A box cut off at the top or bottom shows
+    // less than the object's real height, so the estimate is an upper bound:
+    // the obstacle is at most this far away. Left/right cuts keep full height.
+    const edgeTolerance = 0.002;
+    final topCut = detection.y - detection.height / 2 <= edgeTolerance;
+    final bottomCut = detection.y + detection.height / 2 >= 1 - edgeTolerance;
+    double? distance;
+    var method = DistanceMethod.none;
+    var upperBound = false;
+    if (referenceHeight != null) {
+      distance = DistanceService.estimateDistance(
+        referenceHeightMeters: referenceHeight,
+        focalLengthPixels: config.focalLengthPixels,
+        boundingBoxHeightPixels: detection.height * imageHeight,
+      );
+      method = DistanceMethod.referenceHeight;
+      upperBound = topCut || bottomCut;
+    } else if (ground != null) {
+      final bottom = detection.y + detection.height / 2;
+      distance = DistanceService.estimateGroundDistance(
+        cameraHeightMeters: ground,
+        focalLengthPixels: config.focalLengthPixels,
+        pixelsBelowCentre: (bottom - 0.5) * imageHeight,
+      );
+      method = DistanceMethod.groundContact;
+      // The object continues below the frame, so its ground contact is closer.
+      upperBound = bottomCut;
+    }
+    if (distance == null) {
+      return _unavailable(detection, DistanceStatus.unreliableGeometry);
     }
     return ObstacleObservation(
       detection: detection,
       position: detection.getHorizontalPosition(1.0),
       distanceMeters: distance,
-      proximity: distance == null
-          ? ProximityLevel.unknown
-          : ProximityUtils.fromDistance(distance),
-      distanceStatus: status,
+      proximity: ProximityUtils.fromDistance(distance),
+      distanceStatus: DistanceStatus.estimated,
+      distanceMethod: method,
+      distanceIsUpperBound: upperBound,
     );
   }
+
+  ObstacleObservation _unavailable(Detection detection, DistanceStatus status) =>
+      ObstacleObservation(
+        detection: detection,
+        position: detection.getHorizontalPosition(1.0),
+        distanceMeters: null,
+        proximity: ProximityLevel.unknown,
+        distanceStatus: status,
+      );
 }

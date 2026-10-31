@@ -90,16 +90,52 @@ void main() {
         observe(coordinator, detection('chair', height: 0)),
         DistanceStatus.unreliableGeometry,
       ),
-      (
-        observe(coordinator, detection('chair', y: 0.25)),
-        DistanceStatus.unreliableGeometry,
-      ),
     ];
     for (final (result, status) in cases) {
       expect(result.distanceMeters, isNull);
       expect(result.proximity, ProximityLevel.unknown);
       expect(result.distanceStatus, status);
     }
+  });
+  test('box cut off by the frame edge gives a safe upper bound', () {
+    // Top edge at 0: the visible height understates the real height.
+    final result = observe(coordinator, detection('chair', y: 0.25));
+    expect(result.distanceStatus, DistanceStatus.estimated);
+    expect(result.distanceIsUpperBound, isTrue);
+    expect(result.distanceMethod, DistanceMethod.referenceHeight);
+    expect(result.distanceMeters, closeTo(1.0 * 600 / 400, 1e-9));
+    final whole = observe(coordinator, detection('chair'));
+    expect(whole.distanceIsUpperBound, isFalse);
+  });
+  test('ground contact covers classes without a reference height', () {
+    final ground = GuidanceCoordinator(
+      calibration: DistanceCalibration(
+        identifier: 'ground-test',
+        focalLengthPixels: 600,
+        supportedClassHeights: {'person': 1.8},
+        groundCameraHeightMeters: 1.2,
+      ),
+    );
+    // Box bottom at 0.75 of an 800 px image: 200 px below the centre row.
+    final stairs = observe(ground, detection('stairs', y: 0.6, height: 0.3));
+    expect(stairs.distanceMethod, DistanceMethod.groundContact);
+    expect(stairs.distanceMeters, closeTo(1.2 * 600 / 200, 1e-9));
+    expect(stairs.distanceIsUpperBound, isFalse);
+    // Bottom touching the frame: the object continues closer than estimated.
+    final cut = observe(ground, detection('wall', y: 0.75, height: 0.5));
+    expect(cut.distanceIsUpperBound, isTrue);
+    // Box entirely above the horizon: no ground contact visible.
+    final high = observe(ground, detection('pole', y: 0.2, height: 0.2));
+    expect(high.distanceStatus, DistanceStatus.unreliableGeometry);
+    expect(high.proximity, ProximityLevel.unknown);
+    expect(
+      DistanceService.estimateGroundDistance(
+        cameraHeightMeters: 1.2,
+        focalLengthPixels: 600,
+        pixelsBelowCentre: 0,
+      ),
+      isNull,
+    );
   });
   test('proximity boundaries and invalid distances', () {
     expect(ProximityUtils.fromDistance(1.5), ProximityLevel.veryClose);

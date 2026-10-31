@@ -7,7 +7,7 @@ import '../services/audio_guidance_service.dart';
 import '../services/guidance_diagnostics.dart';
 import '../services/haptic_warning_service.dart';
 import '../services/navigation_zone_service.dart';
-import '../services/obstacle_priority_service.dart';
+import '../services/tiered_priority_service.dart';
 import '../services/voice_command_service.dart';
 import '../services/temporal_guidance_service.dart';
 import '../utils/position_utils.dart';
@@ -24,7 +24,9 @@ class GuidanceController extends ChangeNotifier {
   final _messages = AudioGuidancePolicy();
   final _temporal = TemporalGuidanceService();
   final _navigation = NavigationZoneService();
-  final _priority = const ObstaclePriorityService();
+  /// Obstacle selection rule. The app uses the tiered proposal rule; tests and
+  /// offline comparisons can inject the additive rule.
+  final PriorityPolicy priorityPolicy;
   AudioSettings audioSettings = AudioSettings();
   GuidanceState state = GuidanceState.ready;
   GuidanceDecision? decision;
@@ -47,6 +49,7 @@ class GuidanceController extends ChangeNotifier {
   GuidanceController({
     AudioGuidanceService? audio,
     HapticWarningService? haptics,
+    this.priorityPolicy = const AdditivePriorityPolicy(),
   }) : _haptics = haptics ?? HapticWarningService() {
     _audio =
         audio ??
@@ -162,7 +165,7 @@ class GuidanceController extends ChangeNotifier {
         .where((context) => context.relevance == NavigationRelevance.high)
         .map((context) => context.observation)
         .toList();
-    final selected = _priority.selectPriority(eligible);
+    final selected = priorityPolicy.selectPriority(eligible);
     // Preserve a supplied valid winner's identity for existing consumers. An
     // off-corridor winner can no longer mask an eligible lower-scoring object.
     current =
@@ -283,6 +286,13 @@ class GuidanceController extends ChangeNotifier {
   Future<void> repeatLatestGuidance() => announceVoiceFeedback(
     _latestGuidanceMessage ?? 'No guidance message to repeat.',
   );
+
+  /// Safety alerts raised during guidance (low light, stalled camera). Uses the
+  /// confirmation path, which pauses and then resumes obstacle speech.
+  Future<void> announceGuidanceAlert(String message) {
+    if (!cameraRequested) return Future.value();
+    return announceVoiceFeedback(message, shouldSpeak: () => cameraRequested);
+  }
 
   /// Voice controls use the existing confirmation path while the mic is closed.
   Future<void> announceVoiceFeedback(

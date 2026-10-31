@@ -11,6 +11,9 @@ enum DistanceStatus {
   unreliableGeometry,
 }
 
+/// Which geometric method produced an estimated distance.
+enum DistanceMethod { none, referenceHeight, groundContact }
+
 /// How a detection can be interpreted for guidance.
 ///
 /// Keeps the original detection without duplicating its geometry or confidence.
@@ -32,6 +35,8 @@ class ObstacleObservation {
     required this.distanceMeters,
     required this.proximity,
     required this.distanceStatus,
+    this.distanceMethod = DistanceMethod.none,
+    this.distanceIsUpperBound = false,
   }) {
     final distance = distanceMeters;
     if (distanceStatus == DistanceStatus.estimated) {

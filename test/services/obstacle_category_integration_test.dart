@@ -74,14 +74,7 @@ void main() {
         'TV',
         'book',
         'banana',
-        'stairs',
-        'door',
-        'glass door',
-        'pole',
         'signpost',
-        'trash bin',
-        'wall',
-        'table',
         'vehicle',
       ]) {
         expect(ObstacleCategory.fromCoco(label), isNull);
