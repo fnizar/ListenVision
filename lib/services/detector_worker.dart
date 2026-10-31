@@ -20,7 +20,7 @@ class _NativeProcessor implements DetectorProcessor {
     : interpreter = Interpreter.fromAddress(address, allocated: true) {
     // fromAddress allocates in tflite_flutter 0.12.1, even with allocated:true.
     // Do that ONCE at startup, never for individual frames.
-    if (input.numBytes() != 640 * 640 * 3 * 4 ||
+    if (input.numBytes() != DetectorModel.active.inputLength * 4 ||
         output.numBytes() != DetectorModel.active.outputLength * 4 ||
         input.type != TensorType.float32 ||
         output.type != TensorType.float32) {

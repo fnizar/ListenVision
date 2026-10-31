@@ -18,7 +18,10 @@ class YoloFrameGeometry {
 
 /// One reusable float32 input per worker. Padding is reset on every frame.
 class YoloFrameBuffer {
-  final Float32List input = Float32List(640 * 640 * 3);
+  final DetectorModel model;
+  final Float32List input;
+  YoloFrameBuffer({this.model = DetectorModel.active})
+    : input = Float32List(model.inputLength);
 
   /// Mean luma (0-255) of the last prepared frame, for low-light warnings.
   double meanLuminance = 0;
@@ -42,7 +45,9 @@ class YoloFrameBuffer {
     final swapped = rotation == 90 || rotation == 270;
     final sourceWidth = swapped ? rawHeight : rawWidth;
     final sourceHeight = swapped ? rawWidth : rawHeight;
-    const edge = 640;
+    final edge = model.inputSize;
+    final plane = edge * edge;
+    final planar = model.channelsFirst;
     final scale = math.min(edge / sourceWidth, edge / sourceHeight);
     final resizedWidth = (sourceWidth * scale).round();
     final resizedHeight = (sourceHeight * scale).round();
@@ -84,11 +89,21 @@ class YoloFrameBuffer {
         luminanceSum += luminance;
         final u = uBytes[(ry ~/ 2) * uStride + (rx ~/ 2) * uStep] - 128.0;
         final v = vBytes[(ry ~/ 2) * vStride + (rx ~/ 2) * vStep] - 128.0;
-        final offset = ((y + top) * edge + x + left) * 3;
-        input[offset] = (luminance + 1.402 * v).clamp(0.0, 255.0) / 255;
-        input[offset + 1] =
+        final r = (luminance + 1.402 * v).clamp(0.0, 255.0) / 255;
+        final gr =
             (luminance - 0.344136 * u - 0.714136 * v).clamp(0.0, 255.0) / 255;
-        input[offset + 2] = (luminance + 1.772 * u).clamp(0.0, 255.0) / 255;
+        final b = (luminance + 1.772 * u).clamp(0.0, 255.0) / 255;
+        final pixel = (y + top) * edge + x + left;
+        if (planar) {
+          input[pixel] = r;
+          input[plane + pixel] = gr;
+          input[2 * plane + pixel] = b;
+        } else {
+          final offset = pixel * 3;
+          input[offset] = r;
+          input[offset + 1] = gr;
+          input[offset + 2] = b;
+        }
       }
     }
     final pixels = resizedWidth * resizedHeight;

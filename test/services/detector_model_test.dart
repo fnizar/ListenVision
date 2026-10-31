@@ -30,7 +30,8 @@ void main() {
 
   test('model contracts derive tensor shapes from labels', () {
     expect(DetectorModel.coco.outputShape, [1, 84, 8400]);
-    expect(DetectorModel.openVocabulary.outputShape, [1, 18, 8400]);
+    expect(DetectorModel.openVocabulary.outputShape, [1, 50, 2100]);
+    expect(DetectorModel.openVocabulary.inputShape, [1, 3, 320, 320]);
     expect(DetectorModel.coco.inputShape, [1, 640, 640, 3]);
   });
 
@@ -46,7 +47,7 @@ void main() {
     put(2, 0.25);
     put(3, 0.25);
     put(4 + stairs, 0.45);
-    const geometry = YoloFrameGeometry(640, 640, 640, 640, 0, 0);
+    const geometry = YoloFrameGeometry(320, 320, 320, 320, 0, 0);
     final boxes = decodeYoloOutput(output, geometry, model: model);
     expect(boxes, hasLength(1));
     expect(boxes.single['classId'], stairs);
@@ -57,5 +58,34 @@ void main() {
       () => decodeYoloOutput(Float32List(10), geometry, model: model),
       throwsStateError,
     );
+  });
+
+  test('planar buffer holds the same pixels as the interleaved one', () {
+    // 4x2 frame, rotation 0: one red-ish pixel in the top-left corner.
+    final y = Uint8List.fromList([200, 50, 50, 50, 50, 50, 50, 50]);
+    final u = Uint8List.fromList([128, 128]);
+    final v = Uint8List.fromList([255, 128]);
+    final frame = <String, Object>{
+      'width': 4,
+      'height': 2,
+      'rotation': 0,
+      'planes': [
+        {'bytes': y, 'row': 4, 'pixel': 1},
+        {'bytes': u, 'row': 2, 'pixel': 1},
+        {'bytes': v, 'row': 2, 'pixel': 1},
+      ],
+    };
+    final interleaved = YoloFrameBuffer(model: DetectorModel.coco);
+    final planar = YoloFrameBuffer(model: DetectorModel.openVocabulary);
+    final gi = interleaved.prepare(frame);
+    final gp = planar.prepare(frame);
+    expect(planar.input.length, 320 * 320 * 3);
+    final ip = (gi.top * 640 + gi.left) * 3;
+    final pp = gp.top * 320 + gp.left;
+    const plane = 320 * 320;
+    for (var c = 0; c < 3; c++) {
+      expect(planar.input[c * plane + pp], closeTo(interleaved.input[ip + c], 1e-6));
+    }
+    expect(interleaved.meanLuminance, greaterThan(0));
   });
 }
