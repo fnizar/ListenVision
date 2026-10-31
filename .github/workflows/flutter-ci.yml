@@ -35,7 +35,7 @@ jobs:
           flutter test --reporter failures-only > test-output.txt 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            msg=$(tail -c 3500 test-output.txt | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
+            msg=$(grep -E -A30 "\[E\]|Expected:|EXCEPTION CAUGHT" test-output.txt | grep -v -E "^(ListenVisionPerf|ListenVisionTts)" | head -c 3500 | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"} {print}')
             echo "::error title=Test failures::$msg"
           fi
           exit $code
