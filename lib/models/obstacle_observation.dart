@@ -28,6 +28,11 @@ class ObstacleObservation {
   final double? distanceMeters;
   final ProximityLevel proximity;
   final DistanceStatus distanceStatus;
+  final DistanceMethod distanceMethod;
+
+  /// True when the box is cut off by the frame edge, so the real object is at
+  /// most [distanceMeters] away (it is probably closer). Safe-side estimate.
+  final bool distanceIsUpperBound;
 
   ObstacleObservation({
     required this.detection,
