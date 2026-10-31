@@ -21,9 +21,16 @@ jobs:
       - name: Format check (report only)
         run: dart format --output=none --set-exit-if-changed lib test tool || echo "::warning::Formatting differences found"
       - name: Analyze
-        run: flutter analyze --no-fatal-infos
+        run: |
+          set +e
+          dart analyze --format=machine > analyze.txt 2>&1
+          awk -F'|' -v root="$GITHUB_WORKSPACE/" 'NF>=8 && $1!="INFO" {
+            sev = ($1=="ERROR") ? "error" : "warning"; f = $4; sub(root, "", f);
+            printf "::%s file=%s,line=%s,col=%s::%s %s\n", sev, f, $5, $6, $3, $8 }' analyze.txt
+          if grep -qE '^(ERROR|WARNING)\|' analyze.txt; then exit 1; fi
       - name: Unit and widget tests
-        run: flutter test --reporter expanded
+        if: success() || failure()
+        run: flutter test --reporter github
 
   build-apk:
     runs-on: ubuntu-latest
