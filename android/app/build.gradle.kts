@@ -25,11 +25,23 @@ android {
         versionName = flutter.versionName
     }
 
+    // One fixed test key for every build (CI and local), so a new APK can
+    // update an installed one. Test-only key: not for a Play Store release.
+    signingConfigs {
+        create("test") {
+            storeFile = file("listenvision-test.jks")
+            storePassword = "listenvision"
+            keyAlias = "listenvision"
+            keyPassword = "listenvision"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("test")
+        }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("test")
         }
     }
 }
