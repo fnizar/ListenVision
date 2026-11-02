@@ -86,17 +86,21 @@ class FlutterGuidanceSpeechEngine
 /// Pure message/cooldown policy.
 ///
 /// [cooldown] suppresses repeating the identical warning. [minInterval] is a
-/// separate floor between any two *different* warnings, so a blind user gets
-/// a gap to process one warning before the next starts — switching which
-/// obstacle is selected every frame otherwise "bombards" them with speech.
-/// A genuinely more urgent decision (closer proximity band, or equal band
-/// with a higher-severity category) always interrupts immediately: safety
-/// escalation is never delayed by the floor.
+/// separate floor that applies only when the selected *category* changes —
+/// a blind user needs a gap to process one obstacle's warning before a
+/// different obstacle's starts, otherwise flicker between similar-priority
+/// detections "bombards" them with speech. Updates about the same category
+/// (its proximity or position changing) are never held by this floor, since
+/// that is live tracking information about the one obstacle already being
+/// read out. A genuinely more urgent decision (closer proximity band, or
+/// the same band with a higher-severity category) always interrupts the
+/// floor immediately: safety escalation is never delayed.
 class AudioGuidancePolicy {
   final Duration cooldown;
   final Duration minInterval;
   String? _lastMessage;
   DateTime? _lastSpokenAt;
+  String? _lastCategory;
   ProximityLevel? _lastProximity;
   int? _lastSeverity;
   AudioGuidancePolicy({
@@ -136,12 +140,14 @@ class AudioGuidancePolicy {
     if (decision == null) return null;
     final message = messageFor(decision);
     if (message.isEmpty) return null;
+    final category = decision.observation.category;
     final sameMessage = message == _lastMessage;
+    final sameCategory = category == _lastCategory;
     final elapsed = _lastSpokenAt == null ? null : now.difference(_lastSpokenAt!);
     if (sameMessage && elapsed != null && elapsed < cooldown) {
       return null;
     }
-    if (!sameMessage &&
+    if (!sameCategory &&
         elapsed != null &&
         elapsed < minInterval &&
         !_isEscalation(decision)) {
@@ -149,14 +155,16 @@ class AudioGuidancePolicy {
     }
     _lastMessage = message;
     _lastSpokenAt = now;
+    _lastCategory = category;
     _lastProximity = decision.observation.proximity;
-    _lastSeverity = ObstacleCategory.severity[decision.observation.category] ?? 0;
+    _lastSeverity = ObstacleCategory.severity[category] ?? 0;
     return message;
   }
 
   void reset() {
     _lastMessage = null;
     _lastSpokenAt = null;
+    _lastCategory = null;
     _lastProximity = null;
     _lastSeverity = null;
   }
