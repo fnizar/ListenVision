@@ -134,18 +134,47 @@ void main() {
       isNotNull,
     );
   });
-  test('urgent proximity and changed obstacle bypass cooldown', () {
+  test('a more urgent warning interrupts immediately', () {
     final policy = AudioGuidancePolicy();
     policy.request(warning(), start);
     expect(
       policy.request(warning(proximity: ProximityLevel.veryClose), start),
       'Person ahead, very close',
     );
+    // Stairs (severity 5) outranks person (severity 1) at the same band.
     expect(
-      policy.request(warning(label: 'chair'), start),
-      'Chair ahead, nearby',
+      policy.request(
+        warning(label: 'stairs', proximity: ProximityLevel.veryClose),
+        start,
+      ),
+      'Stairs ahead, very close',
     );
   });
+  test(
+    'switching to a different, no-more-urgent obstacle waits for the '
+    'minimum gap instead of bombarding the user',
+    () {
+      final policy = AudioGuidancePolicy();
+      policy.request(warning(), start);
+      // A different object at the same or a lesser proximity band must not
+      // interrupt right away: give the first warning time to be heard.
+      expect(policy.request(warning(label: 'chair'), start), isNull);
+      expect(
+        policy.request(
+          warning(label: 'chair'),
+          start.add(const Duration(seconds: 1)),
+        ),
+        isNull,
+      );
+      expect(
+        policy.request(
+          warning(label: 'chair'),
+          start.add(const Duration(seconds: 2)),
+        ),
+        'Chair ahead, nearby',
+      );
+    },
+  );
   test('null produces no request or fake message', () {
     final policy = AudioGuidancePolicy();
     expect(policy.request(null, start), isNull);

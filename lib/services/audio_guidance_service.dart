@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import '../models/guidance_decision.dart';
 import '../models/audio_settings.dart';
+import '../models/obstacle_category.dart';
 import '../utils/position_utils.dart';
 import '../utils/proximity_utils.dart';
 import 'guidance_diagnostics.dart';
@@ -82,13 +83,42 @@ class FlutterGuidanceSpeechEngine
   }
 }
 
-/// Pure message/cooldown policy. Class, position or proximity changes bypass
-/// the identical-warning cooldown, including escalation to very close.
+/// Pure message/cooldown policy.
+///
+/// [cooldown] suppresses repeating the identical warning. [minInterval] is a
+/// separate floor between any two *different* warnings, so a blind user gets
+/// a gap to process one warning before the next starts — switching which
+/// obstacle is selected every frame otherwise "bombards" them with speech.
+/// A genuinely more urgent decision (closer proximity band, or equal band
+/// with a higher-severity category) always interrupts immediately: safety
+/// escalation is never delayed by the floor.
 class AudioGuidancePolicy {
   final Duration cooldown;
+  final Duration minInterval;
   String? _lastMessage;
   DateTime? _lastSpokenAt;
-  AudioGuidancePolicy({this.cooldown = const Duration(seconds: 3)});
+  ProximityLevel? _lastProximity;
+  int? _lastSeverity;
+  AudioGuidancePolicy({
+    this.cooldown = const Duration(seconds: 3),
+    this.minInterval = const Duration(seconds: 2),
+  });
+
+  static int _proximityTier(ProximityLevel level) => switch (level) {
+    ProximityLevel.veryClose => 3,
+    ProximityLevel.nearby => 2,
+    ProximityLevel.far => 1,
+    ProximityLevel.unknown => 0,
+  };
+
+  bool _isEscalation(GuidanceDecision decision) {
+    if (_lastSpokenAt == null || _lastProximity == null) return true;
+    final tier = _proximityTier(decision.observation.proximity);
+    final lastTier = _proximityTier(_lastProximity!);
+    if (tier != lastTier) return tier > lastTier;
+    final severity = ObstacleCategory.severity[decision.observation.category] ?? 0;
+    return severity > (_lastSeverity ?? 0);
+  }
 
   String messageFor(GuidanceDecision decision) {
     final observation = decision.observation;
@@ -106,19 +136,29 @@ class AudioGuidancePolicy {
     if (decision == null) return null;
     final message = messageFor(decision);
     if (message.isEmpty) return null;
-    if (message == _lastMessage &&
-        _lastSpokenAt != null &&
-        now.difference(_lastSpokenAt!) < cooldown) {
+    final sameMessage = message == _lastMessage;
+    final elapsed = _lastSpokenAt == null ? null : now.difference(_lastSpokenAt!);
+    if (sameMessage && elapsed != null && elapsed < cooldown) {
+      return null;
+    }
+    if (!sameMessage &&
+        elapsed != null &&
+        elapsed < minInterval &&
+        !_isEscalation(decision)) {
       return null;
     }
     _lastMessage = message;
     _lastSpokenAt = now;
+    _lastProximity = decision.observation.proximity;
+    _lastSeverity = ObstacleCategory.severity[decision.observation.category] ?? 0;
     return message;
   }
 
   void reset() {
     _lastMessage = null;
     _lastSpokenAt = null;
+    _lastProximity = null;
+    _lastSeverity = null;
   }
 }
 
