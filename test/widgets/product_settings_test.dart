@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:listenvision/screens/home_screen.dart';
+import 'package:listenvision/screens/settings_screen.dart';
 import 'package:listenvision/widgets/reversing_camera_overlay.dart';
 import 'package:listenvision/controllers/guidance_controller.dart';
 import 'package:listenvision/services/audio_guidance_service.dart';
@@ -10,7 +11,7 @@ import '../services/frontend_controller_test.dart'
 
 void main() {
   testWidgets(
-    'open settings command returns from camera and scrolls to settings',
+    'open settings command stops the camera and opens the Settings route',
     (tester) async {
       final speech = TestSpeech();
       final recognizer = TestRecognizer();
@@ -35,9 +36,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(controller.cameraRequested, isFalse);
       expect(speech.confirmations, contains('Settings opened.'));
-      expect(find.text('Start Guidance'), findsOneWidget);
+      expect(find.text('Start Guidance'), findsNothing);
+      expect(find.byType(SettingsScreen), findsOneWidget);
       expect(
-        tester.getTopLeft(find.text('Audio & Speech')).dy,
+        tester.getTopLeft(find.text('Speech and voice')).dy,
         inInclusiveRange(
           0,
           tester.view.physicalSize.height / tester.view.devicePixelRatio,
@@ -77,9 +79,13 @@ void main() {
           ),
         ),
       );
-      await tester.ensureVisible(find.text('Voice selection'));
-      await tester.tap(find.text('Voice selection'));
+      await _openSettings(tester);
+      await tester.tap(find.text('Preview speech'));
       await tester.pumpAndSettle();
+      expect(
+        speech.confirmations,
+        contains('This is a sample of ListenVision guidance.'),
+      );
       await tester.ensureVisible(find.text('Choose Android voice'));
       await tester.tap(find.text('Choose Android voice'));
       await tester.pumpAndSettle();
@@ -113,11 +119,11 @@ void main() {
       expect(find.byType(DeveloperReadout), findsNothing);
       await tester.tap(find.text('Stop Guidance'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Developer tools'));
-      await tester.tap(find.text('Developer tools'));
+      await _openSettings(tester);
+      await tester.ensureVisible(find.text('Show camera diagnostics'));
+      await tester.tap(find.text('Show camera diagnostics'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Developer mode'));
-      await tester.tap(find.text('Developer mode'));
+      await tester.pageBack();
       await tester.pumpAndSettle();
       controller.start();
       await tester.pumpAndSettle();
@@ -144,9 +150,7 @@ void main() {
           ),
         ),
       );
-      await tester.ensureVisible(find.text('Haptic feedback'));
-      await tester.tap(find.text('Haptic feedback'));
-      await tester.pumpAndSettle();
+      await _openSettings(tester);
       await tester.ensureVisible(find.text('Haptic warnings enabled'));
       await tester.tap(find.text('Haptic warnings enabled'));
       await tester.pumpAndSettle();
@@ -156,4 +160,12 @@ void main() {
       controller.dispose();
     },
   );
+}
+
+Future<void> _openSettings(WidgetTester tester) async {
+  final settings = find.text('Settings');
+  await tester.ensureVisible(settings);
+  await tester.tap(settings);
+  await tester.pumpAndSettle();
+  expect(find.byType(SettingsScreen), findsOneWidget);
 }

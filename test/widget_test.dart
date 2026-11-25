@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:listenvision/main.dart';
 import 'package:listenvision/screens/home_screen.dart';
+import 'package:listenvision/screens/settings_screen.dart';
 import 'package:listenvision/controllers/guidance_controller.dart';
 import 'package:listenvision/services/audio_guidance_service.dart';
 import 'services/frontend_controller_test.dart' show TestSpeech;
@@ -103,8 +104,11 @@ void main() {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(const ListenVisionApp());
     expect(find.text('ListenVision'), findsOneWidget);
-    expect(find.text('State: Ready'), findsOneWidget);
-    expect(find.bySemanticsLabel('System state: Ready'), findsOneWidget);
+    expect(find.text('Ready'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('System state: Ready. Camera off.'),
+      findsOneWidget,
+    );
     final start = find.widgetWithText(FilledButton, 'Start Guidance');
     expect(start, findsOneWidget);
     expect(tester.getSize(start).height, greaterThanOrEqualTo(64));
@@ -120,7 +124,7 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('home settings remain accessible with large text', (
+  testWidgets('dedicated settings remain accessible with large system text', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(400, 850);
@@ -135,12 +139,18 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(find.text('Start Guidance'));
     expect(find.text('Start Guidance'), findsOneWidget);
-    expect(find.text('Audio & Speech'), findsOneWidget);
-    expect(find.text('Accessibility settings'), findsOneWidget);
-    await tester.ensureVisible(find.text('Audio & Speech'));
-    await tester.tap(find.text('Audio & Speech'));
+    expect(find.text('Speech and voice'), findsNothing);
+    await tester.ensureVisible(find.text('Settings'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    expect(find.text('Speech enabled'), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.text('Speech and voice'), findsOneWidget);
+    expect(find.text('Accessibility'), findsOneWidget);
+    await tester.ensureVisible(find.text('Speech enabled'));
+    expect(find.text('Speech enabled').hitTestable(), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Start Guidance'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump();

@@ -1,47 +1,49 @@
 # ListenVision
 
-Android obstacle-awareness FYP application. The live pipeline uses YOLO/TFLite,
-canonical obstacle categories, position and calibrated person proximity, rule-based
-priority selection, and concise Android TTS warnings.
+Android obstacle-awareness capstone at Sunway University. The live pipeline uses
+YOLO/TensorFlow Lite, the rear camera, calibrated distance estimates where available,
+rule-based obstacle selection, and concise Android text-to-speech warnings.
 
-## Accessible interface
+## Using ListenVision
 
-The home screen opens in Ready state without starting the camera. Start Guidance
-starts the existing rear-camera pipeline; Stop Guidance stops speech and releases
-the camera and interpreter before a new session can start. A current obstacle,
-position, proximity, and guidance phrase are shown alongside the camera preview.
-TalkBack labels, live state text, high contrast, scalable text, and large manual
-controls supplement audio. Guidance pauses when the app is backgrounded.
+- Home starts with the camera off. Select **Start Guidance** and hold the phone
+  upright with the rear camera facing the walking direction. **Stop Guidance**
+  stops speech and releases the camera and interpreter before another session starts.
+- Home links to **Settings** and **Help and commands**. Help describes all supported
+  commands, TalkBack use, phone positioning, and the limits of camera detection.
+- ListenVision supplements established mobility aids. Continue to use a cane,
+  guide dog, or other established aid. The camera can miss obstacles, and the
+  absence of a warning does not establish a clear or safe route.
 
-## Voice commands (Android only)
+## Voice commands on Android
 
-Tap Activate voice commands and say exactly "Start guidance" or "Stop guidance".
-Only a short microphone-triggered session is opened (maximum 15 seconds); warnings
-are quiet while listening. Microphone permission is requested only on activation.
-Spoken started/stopped confirmations respect the Speech enabled setting.
+Select **Activate voice commands**, wait for the prompt, and say one command:
+**Start guidance** (or **Start**), **Stop guidance** (or **Stop**), **Open settings**,
+or **Repeat**. Open settings ends active guidance before opening the Settings page.
+Repeat recalls the latest approved warning when one exists.
 
-The native adapter uses Android `createOnDeviceSpeechRecognizer`, requiring
-Android 12 / API 31 or later, a compatible installed on-device recognition service,
-and an available English (en-US) speech model. Older devices, denied permission,
-missing offline models, and recognition errors keep manual controls available.
-There is no network recognizer fallback, remote API, API key, or continuous
-assistant. Installation or downloading of an English offline model must be done
-through the device's speech-service settings. This feature is not implemented for
-iOS, desktop, or web.
-
-Reference: https://developer.android.com/reference/android/speech/SpeechRecognizer
+Recognition opens for one microphone-triggered turn. **Cancel voice command**
+ends listening. Microphone permission is requested on activation, and obstacle
+speech is quiet while listening. Android's on-device recognizer is preferred when
+available. The standard Android recognition service can be used as a fallback and
+may require a network connection. Service availability depends on the device and
+installed language support. The native turn watchdog runs for up to 15 seconds per
+attempt. Manual controls and TalkBack are available with recognition disabled.
 
 ## Audio and feedback settings
 
-Speech enabled controls warnings and control confirmations. Speech rate ranges
-from 0.25 (slow) to 0.75 (fast), with the existing default of 0.5. Android system
-media volume buttons control speech volume; the app does not change system volume.
-Preferences are session-only and reset on application restart.
+**Choose Android voice** opens the system's native text-to-speech settings.
+**Preview speech** plays a sample with speech enabled. Speech rate ranges from
+0.25 to 0.75, with a default of 0.5. Android media volume controls warning volume.
 
-Haptic warning is off by default. When enabled it requests a brief Android system
-haptic for the selected very-close obstacle, with duplicate suppression for three
-seconds. Android haptic settings and device hardware may disable this feedback.
-It is independent of the unchanged three-second TTS repeated-warning cooldown.
+Audio guidance, speech rate, voice-command availability, haptics, and Larger text
+are saved locally across app openings. Developer mode applies to the current app
+session. Opening the app leaves the camera and microphone off. Android text scaling
+still applies when the app's Larger text switch is enabled.
+
+Haptic warnings are off by default. When enabled, the app requests a brief Android
+haptic for a selected very close obstacle. Its three-second duplicate suppression
+is independent of speech cooldown. Hardware and Android settings affect availability.
 
 ## Development verification
 

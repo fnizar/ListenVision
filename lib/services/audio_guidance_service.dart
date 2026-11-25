@@ -36,10 +36,14 @@ class FlutterGuidanceSpeechEngine
     _tts.setCompletionHandler(() => onEvent?.call('speech_completed'));
     _tts.setCancelHandler(() => onEvent?.call('speech_cancelled'));
     _tts.setErrorHandler((_) => onEvent?.call('speech_failed'));
-    if (!await _tts.isLanguageAvailable('en-US')) {
-      throw StateError('English TTS is unavailable.');
+    // Android initialises the system-selected engine and voice. Keep that
+    // selection instead of resetting it to the default voice for en-US.
+    if (defaultTargetPlatform != TargetPlatform.android) {
+      if (!await _tts.isLanguageAvailable('en-US')) {
+        throw StateError('English TTS is unavailable.');
+      }
+      await _tts.setLanguage('en-US');
     }
-    await _tts.setLanguage('en-US');
     await _tts.setSpeechRate(_settings.speechRate);
     await _tts.setVolume(1.0);
     // Await platform acceptance, not utterance completion, so urgent changes

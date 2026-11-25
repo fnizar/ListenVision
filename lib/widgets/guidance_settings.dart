@@ -1,217 +1,161 @@
 import 'package:flutter/material.dart';
-import '../controllers/guidance_controller.dart';
 
-/// Setup presentation delegates audio and haptic preferences to the controller.
+import '../models/audio_settings.dart';
+import '../theme/listenvision_theme.dart';
+import 'product_ui.dart';
+
 class GuidanceSettings extends StatelessWidget {
-  final GuidanceController controller;
-  final bool voiceEnabled, largeText, developerMode;
-  final ValueChanged<bool> onVoiceChanged,
-      onLargeTextChanged,
-      onDeveloperChanged;
-  final Future<void> Function(String) announce;
-  final Future<void> Function() openVoiceSelection;
   const GuidanceSettings({
     super.key,
-    required this.controller,
+    required this.audio,
     required this.voiceEnabled,
+    required this.hapticsEnabled,
     required this.largeText,
     required this.developerMode,
+    required this.openVoiceSelection,
+    required this.previewSpeech,
+    required this.onSpeechRateChanged,
+    required this.onSpeechRateCommitted,
     required this.onVoiceChanged,
+    required this.onSpeechChanged,
+    required this.onHapticsChanged,
     required this.onLargeTextChanged,
     required this.onDeveloperChanged,
-    required this.announce,
-    required this.openVoiceSelection,
+    required this.openHelp,
   });
 
-  static String rateName(double rate) => rate < 0.5
-      ? 'slow'
-      : rate > 0.5
-      ? 'fast'
-      : 'normal';
+  final AudioSettings audio;
+  final bool voiceEnabled, hapticsEnabled, largeText, developerMode;
+  final VoidCallback openVoiceSelection, openHelp;
+  final VoidCallback? previewSpeech;
+  final ValueChanged<double> onSpeechRateChanged, onSpeechRateCommitted;
+  final ValueChanged<bool> onVoiceChanged,
+      onSpeechChanged,
+      onHapticsChanged,
+      onLargeTextChanged,
+      onDeveloperChanged;
+
+  static String rateLabel(double rate) {
+    final percent = (rate * 200).round();
+    if (percent == 100) return 'Normal';
+    return '$percent% of normal';
+  }
 
   @override
   Widget build(BuildContext context) => Column(
-    children:
-        [
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.volume_up_outlined),
-                title: const Text('Audio & Speech'),
-                children: [
-                  SwitchListTile(
-                    title: const Text('Speech enabled'),
-                    value: controller.audioSettings.speechEnabled,
-                    onChanged: (enabled) async {
-                      await controller.updateAudioSettings(
-                        controller.audioSettings.copyWith(
-                          speechEnabled: enabled,
-                        ),
-                      );
-                      await announce(
-                        'Speech ${enabled ? 'enabled' : 'disabled'}.',
-                      );
-                    },
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      'Use Android media volume buttons for warning volume. Choose a voice in Android text-to-speech settings.',
-                    ),
-                  ),
-                ],
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      ProductSection(
+        title: 'Speech and voice',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ProductNavigationRow(
+              icon: Icons.record_voice_over_outlined,
+              title: 'Choose Android voice',
+              subtitle: 'Opens Android text-to-speech settings',
+              onTap: openVoiceSelection,
+            ),
+            const Divider(height: 1, indent: Space.lg, endIndent: Space.lg),
+            ListTile(
+              minTileHeight: 64,
+              leading: const Icon(Icons.play_circle_outline_rounded),
+              title: const Text('Preview speech'),
+              subtitle: Text(
+                audio.speechEnabled
+                    ? 'Hear a sample at the current speed'
+                    : 'Turn on audio guidance to hear a sample',
               ),
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.speed),
-                title: const Text('Speech rate'),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
-                      children: [
-                        Text(
-                          'Speech rate: ${rateName(controller.audioSettings.speechRate)}',
-                        ),
-                        Slider(
-                          min: 0.25,
-                          max: 0.75,
-                          divisions: 4,
-                          value: controller.audioSettings.speechRate,
-                          label: rateName(controller.audioSettings.speechRate),
-                          semanticFormatterCallback: (rate) =>
-                              'Speech rate ${rateName(rate)}',
-                          onChanged: (rate) {
-                            controller.updateAudioSettings(
-                              controller.audioSettings.copyWith(
-                                speechRate: rate,
-                              ),
-                            );
-                          },
-                          onChangeEnd: (rate) {
-                            announce('Speech rate set to ${rateName(rate)}.');
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              enabled: previewSpeech != null,
+              onTap: previewSpeech,
+            ),
+          ],
+        ),
+      ),
+      ProductSection(
+        title: 'Speech rate',
+        child: Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                rateLabel(audio.speechRate),
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.record_voice_over_outlined),
-                title: const Text('Voice selection'),
-                children: [
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      'Select your preferred English voice in Android text-to-speech settings. Available voices depend on your installed speech engine.',
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: OutlinedButton(
-                      onPressed: openVoiceSelection,
-                      child: const Text('Choose Android voice'),
-                    ),
-                  ),
-                ],
-              ),
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.mic_none),
-                title: const Text('Voice commands'),
-                children: [
-                  SwitchListTile(
-                    title: const Text('Voice commands enabled'),
-                    value: voiceEnabled,
-                    onChanged: onVoiceChanged,
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      'Activate the microphone, then say “Start”, “Stop”, “Open settings”, or “Repeat”. An Android English speech service is required. On-device recognition is preferred; the standard fallback may use a network. Recognition is not continuous.',
-                    ),
-                  ),
-                ],
-              ),
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.vibration),
-                title: const Text('Haptic feedback'),
-                children: [
-                  SwitchListTile(
-                    title: const Text('Haptic warnings enabled'),
-                    subtitle: const Text(
-                      'Brief vibration for very close obstacles',
-                    ),
-                    value: controller.hapticEnabled,
-                    onChanged: (enabled) {
-                      controller.setHapticEnabled(enabled);
-                      announce(
-                        'Haptic feedback ${enabled ? 'enabled' : 'disabled'}.',
-                      );
-                    },
-                  ),
-                ],
-              ),
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.accessibility_new),
-                title: const Text('Accessibility settings'),
-                children: [
-                  SwitchListTile(
-                    title: const Text('Larger text'),
-                    value: largeText,
-                    onChanged: onLargeTextChanged,
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      'High contrast and screen-reader labels are always enabled. Enable TalkBack in Android accessibility settings. System text size is respected.',
-                    ),
-                  ),
-                ],
-              ),
-              ExpansionTile(
-                minTileHeight: 72,
-                leading: const Icon(Icons.help_outline),
-                title: const Text('Help / tutorial'),
-                children: const [
-                  Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text(
-                      'Press Start Guidance and hold the rear camera facing your walking direction. Listen for concise warnings. Press Stop Guidance to return to setup. The camera does not detect every hazard; use your usual mobility aid. Distance estimates are approximate.',
-                    ),
-                  ),
-                ],
-              ),
-              ExpansionTile(
-                title: const Text('Developer tools'),
-                children: [
-                  SwitchListTile(
-                    title: const Text('Developer mode'),
-                    subtitle: const Text('Show camera diagnostics for testing'),
-                    value: developerMode,
-                    onChanged: onDeveloperChanged,
-                  ),
-                ],
-              ),
-            ]
-            .map(
-              (tile) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  color: const Color(0xFF152034),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                    side: const BorderSide(color: Color(0xFF334761)),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: tile,
+              Semantics(
+                label: 'Speech rate',
+                child: Slider(
+                  value: audio.speechRate,
+                  min: 0.25,
+                  max: 0.75,
+                  divisions: 10,
+                  semanticFormatterCallback: rateLabel,
+                  onChanged: onSpeechRateChanged,
+                  onChangeEnd: onSpeechRateCommitted,
                 ),
               ),
-            )
-            .toList(),
+            ],
+          ),
+        ),
+      ),
+      ProductSection(
+        title: 'Voice commands',
+        child: SwitchListTile(
+          title: const Text('Voice commands enabled'),
+          subtitle: const Text('Use the microphone button to give a command.'),
+          value: voiceEnabled,
+          onChanged: onVoiceChanged,
+        ),
+      ),
+      ProductSection(
+        title: 'Audio guidance',
+        child: SwitchListTile(
+          title: const Text('Speech enabled'),
+          subtitle: const Text(
+            'Speak warnings and confirmations. Adjust volume with Android media controls.',
+          ),
+          value: audio.speechEnabled,
+          onChanged: onSpeechChanged,
+        ),
+      ),
+      ProductSection(
+        title: 'Haptic feedback',
+        child: SwitchListTile(
+          title: const Text('Haptic warnings enabled'),
+          subtitle: const Text('Vibrate for a selected very close obstacle.'),
+          value: hapticsEnabled,
+          onChanged: onHapticsChanged,
+        ),
+      ),
+      ProductSection(
+        title: 'Accessibility',
+        child: SwitchListTile(
+          title: const Text('Larger text'),
+          subtitle: const Text('Increase the app’s minimum text size.'),
+          value: largeText,
+          onChanged: onLargeTextChanged,
+        ),
+      ),
+      ProductSection(
+        title: 'Developer mode',
+        child: SwitchListTile(
+          title: const Text('Show camera diagnostics'),
+          subtitle: const Text(
+            'For testing. Resets when ListenVision restarts.',
+          ),
+          value: developerMode,
+          onChanged: onDeveloperChanged,
+        ),
+      ),
+      ProductSection(
+        title: 'Help and About',
+        child: ProductNavigationRow(
+          icon: Icons.help_outline_rounded,
+          title: 'Help and commands',
+          onTap: openHelp,
+        ),
+      ),
+    ],
   );
 }

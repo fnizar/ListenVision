@@ -29,6 +29,37 @@ class MainActivity : FlutterActivity() {
                     result.success(first)
                 } else result.notImplemented()
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/preferences")
+            .setMethodCallHandler { call, result ->
+                val preferences = getSharedPreferences("listenvision_settings", MODE_PRIVATE)
+                when (call.method) {
+                    "load" -> result.success(
+                        if (!preferences.contains("speechEnabled")) null else mapOf(
+                            "speechEnabled" to preferences.getBoolean("speechEnabled", true),
+                            "speechRate" to preferences.getFloat("speechRate", 0.5f).toDouble(),
+                            "voiceEnabled" to preferences.getBoolean("voiceEnabled", true),
+                            "hapticsEnabled" to preferences.getBoolean("hapticsEnabled", false),
+                            "largeText" to preferences.getBoolean("largeText", false),
+                        )
+                    )
+                    "save" -> {
+                        val rate = call.argument<Double>("speechRate")
+                        if (rate == null || rate !in 0.25..0.75) {
+                            result.error("invalid_rate", "Speech rate is out of range.", null)
+                        } else {
+                            preferences.edit()
+                                .putBoolean("speechEnabled", call.argument<Boolean>("speechEnabled") ?: true)
+                                .putFloat("speechRate", rate.toFloat())
+                                .putBoolean("voiceEnabled", call.argument<Boolean>("voiceEnabled") ?: true)
+                                .putBoolean("hapticsEnabled", call.argument<Boolean>("hapticsEnabled") ?: false)
+                                .putBoolean("largeText", call.argument<Boolean>("largeText") ?: false)
+                                .apply()
+                            result.success(null)
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
     }
 
     override fun onPause() {

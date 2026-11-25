@@ -1,30 +1,40 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../controllers/guidance_controller.dart';
+import '../services/settings_preferences.dart';
+import '../services/startup_announcement_service.dart';
 import '../services/tiered_priority_service.dart';
 import '../services/voice_command_service.dart';
-import '../services/startup_announcement_service.dart';
-import 'camera_screen.dart';
-import '../widgets/reversing_camera_overlay.dart';
+import '../theme/listenvision_theme.dart';
 import '../widgets/brief_guidance_notice.dart';
 import '../widgets/guidance_settings.dart';
 import '../widgets/home_voice_gesture.dart';
+import '../widgets/product_ui.dart';
+import '../widgets/reversing_camera_overlay.dart';
+import 'camera_screen.dart';
+import 'help_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  final GuidanceController? controller;
-  final VoiceCommandController? voiceController;
-  final VoiceRecognitionEngine? voiceEngine;
-
-  /// Keeps presentation tests independent of camera hardware.
-  final Widget Function(GuidanceController, bool)? cameraBuilder;
   const HomeScreen({
     super.key,
     this.controller,
     this.voiceController,
     this.voiceEngine,
     this.cameraBuilder,
+    this.settingsStore,
   });
+
+  final GuidanceController? controller;
+  final VoiceCommandController? voiceController;
+  final VoiceRecognitionEngine? voiceEngine;
+  final SettingsStore? settingsStore;
+
+  /// Keeps presentation tests independent of camera hardware.
+  final Widget Function(GuidanceController, bool)? cameraBuilder;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -33,75 +43,25 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   late final GuidanceController _guidance;
   late final VoiceCommandController _voice;
-  bool _voiceEnabled = true;
-  bool _largeText = false;
-  bool _developerMode = false;
-  String _settingsFeedback = '';
-  final _settingsKey = GlobalKey();
+  late final Future<void> _settingsLoaded;
+  late final SettingsStore? _settingsStore;
+  late final Listenable _changes;
+  final _display = ValueNotifier((
+    voice: true,
+    largeText: false,
+    developer: false,
+  ));
+  final _settingsFeedback = ValueNotifier('');
   final _startup = StartupAnnouncementService();
+  MaterialPageRoute<void>? _settingsRoute;
+  MaterialPageRoute<void>? _helpRoute;
   bool _welcomeClaimed = false;
   bool _foreground = true;
   int _interactionGeneration = 0;
 
-  void _scheduleWelcome() {
-    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_welcome()));
-    WidgetsBinding.instance.scheduleFrame();
-  }
-
-  bool _homeReady(int generation) =>
-      mounted &&
-      _foreground &&
-      !_guidance.cameraRequested &&
-      !_guidance.stopping &&
-      !_voice.listening &&
-      generation == _interactionGeneration;
-
-  Future<void> _welcome() async {
-    final generation = _interactionGeneration;
-    if (_welcomeClaimed || !_homeReady(generation)) return;
-    _welcomeClaimed = true;
-    final message = await _startup.messageForOpening();
-    if (!_homeReady(generation)) return;
-    for (final phrase in StartupAnnouncementService.phrases(message)) {
-      if (!_homeReady(generation)) return;
-      await _guidance.announceSetting(
-        phrase,
-        shouldSpeak: () => _homeReady(generation),
-      );
-    }
-  }
-
-  Future<void> _activateVoice() async {
-    if (!mounted ||
-        !_foreground ||
-        !_voiceEnabled ||
-        _guidance.stopping ||
-        _voice.listening) {
-      return;
-    }
-    final generation = ++_interactionGeneration;
-    _welcomeClaimed = true;
-    await _voice.listen(
-      beforeListening: () => _guidance.announceVoiceFeedback(
-        'Voice commands activated. Listening.',
-        shouldSpeak: () =>
-            mounted &&
-            _foreground &&
-            _voiceEnabled &&
-            _voice.listening &&
-            generation == _interactionGeneration,
-      ),
-    );
-  }
-
-  Future<void> _toggleVoice() async {
-    if (_voice.listening) {
-      ++_interactionGeneration;
-      await _voice.cancel();
-    } else {
-      await _activateVoice();
-    }
-  }
+  bool get _voiceEnabled => _display.value.voice;
+  bool get _largeText => _display.value.largeText;
+  bool get _developerMode => _display.value.developer;
 
   @override
   void initState() {
@@ -117,11 +77,132 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           onCommand: _handleVoiceCommand,
           onFailure: _guidance.announceVoiceFeedback,
         );
+    _changes = Listenable.merge([
+      _guidance,
+      _voice,
+      _display,
+      _settingsFeedback,
+    ]);
     WidgetsBinding.instance.addObserver(this);
     _foreground =
         WidgetsBinding.instance.lifecycleState == null ||
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+    _settingsStore = widget.settingsStore ?? SettingsStore.forPlatform;
+    _settingsLoaded = _restoreSettings();
     _scheduleWelcome();
+  }
+
+  Future<void> _restoreSettings() async {
+    try {
+      final saved = await _settingsStore?.load().timeout(
+        const Duration(seconds: 2),
+      );
+      if (!mounted || saved == null) return;
+      _display.value = (
+        voice: saved.voiceEnabled,
+        largeText: saved.largeText,
+        developer: false,
+      );
+      _guidance.setHapticEnabled(saved.hapticsEnabled);
+      unawaited(_guidance.updateAudioSettings(saved.audio));
+    } on MissingPluginException {
+      // Preferences are stored by Android.
+    } on PlatformException catch (error) {
+      debugPrint('ListenVision settings load failed: ${error.code}');
+    } on TimeoutException {
+      debugPrint('ListenVision settings load timed out.');
+    }
+  }
+
+  Future<bool> _saveSettings() async {
+    try {
+      await _settingsStore?.save(
+        SettingsPreferences(
+          audio: _guidance.audioSettings,
+          voiceEnabled: _voiceEnabled,
+          largeText: _largeText,
+          hapticsEnabled: _guidance.hapticEnabled,
+        ),
+      );
+      return true;
+    } on MissingPluginException {
+      return true;
+    } on PlatformException catch (error) {
+      debugPrint('ListenVision settings save failed: ${error.code}');
+      return false;
+    }
+  }
+
+  void _scheduleWelcome() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_welcome()));
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  bool _homeReady(int generation) =>
+      mounted &&
+      _foreground &&
+      !_guidance.cameraRequested &&
+      !_guidance.stopping &&
+      !_voice.listening &&
+      generation == _interactionGeneration;
+
+  void _claimInteraction() {
+    ++_interactionGeneration;
+    _welcomeClaimed = true;
+  }
+
+  Future<void> _welcome() async {
+    final generation = _interactionGeneration;
+    await _settingsLoaded;
+    if (_welcomeClaimed || !_homeReady(generation)) return;
+    _welcomeClaimed = true;
+    final message = await _startup.messageForOpening();
+    if (!_homeReady(generation)) return;
+    for (final phrase in StartupAnnouncementService.phrases(
+      message,
+      voiceEnabled: _voiceEnabled,
+    )) {
+      if (!_homeReady(generation)) return;
+      await _guidance.announceSetting(
+        phrase,
+        shouldSpeak: () => _homeReady(generation),
+      );
+    }
+  }
+
+  Future<void> _activateVoice() async {
+    final generation = _interactionGeneration;
+    await _settingsLoaded;
+    if (!mounted ||
+        !_foreground ||
+        !_voiceEnabled ||
+        _guidance.stopping ||
+        _voice.listening ||
+        generation != _interactionGeneration) {
+      return;
+    }
+    _claimInteraction();
+    final session = _interactionGeneration;
+    await _voice.listen(
+      beforeListening: () => _guidance.announceVoiceFeedback(
+        'Voice commands activated. Listening.',
+        shouldSpeak: () =>
+            mounted &&
+            _foreground &&
+            _voiceEnabled &&
+            _voice.listening &&
+            session == _interactionGeneration,
+      ),
+    );
+  }
+
+  Future<void> _toggleVoice() async {
+    if (_voice.listening) {
+      _claimInteraction();
+      await _voice.cancel();
+    } else {
+      await _activateVoice();
+    }
   }
 
   @override
@@ -138,9 +219,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _toggleGuidance() async {
-    ++_interactionGeneration;
-    _welcomeClaimed = true;
+    _claimInteraction();
     await _voice.cancel();
+    await _settingsLoaded;
     if (!mounted) return;
     if (_guidance.cameraRequested) {
       await _guidance.stop();
@@ -151,31 +232,111 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Future<void> _announceSetting(String message) async {
     if (!mounted) return;
-    ++_interactionGeneration;
-    _welcomeClaimed = true;
-    setState(() => _settingsFeedback = message);
-    await _guidance.announceSetting(message);
+    _claimInteraction();
+    final generation = _interactionGeneration;
+    _settingsFeedback.value = message;
+    await _guidance.announceSetting(
+      message,
+      shouldSpeak: () => mounted && generation == _interactionGeneration,
+    );
   }
 
-  Future<void> _handleVoiceCommand(VoiceCommand command) async {
-    await _guidance.handleCommand(command);
-    if (command == VoiceCommand.openSettings && mounted) {
-      await WidgetsBinding.instance.endOfFrame;
-      if (!mounted) return;
-      final settingsContext = _settingsKey.currentContext;
-      if (settingsContext != null && settingsContext.mounted) {
-        await Scrollable.ensureVisible(
-          settingsContext,
-          duration: const Duration(milliseconds: 300),
-          alignment: 0,
-        );
-      }
+  Future<void> _confirmSetting(String message, {bool persist = true}) async {
+    final saving = persist ? _saveSettings() : Future<bool>.value(true);
+    await _announceSetting(message);
+    if (!await saving && mounted && _settingsRoute?.isCurrent == true) {
+      await _announceSetting(
+        'The change applies for this session. Saving failed.',
+      );
     }
   }
 
-  Future<void> _openVoiceSelection() async {
-    await _announceSetting('Opening voice selection.');
+  Future<void> _handleVoiceCommand(VoiceCommand command) async {
     if (!mounted) return;
+    if (command == VoiceCommand.openSettings) {
+      await _openSettings();
+      return;
+    }
+    if (command == VoiceCommand.startGuidance &&
+        (_settingsRoute != null || _helpRoute != null)) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
+    await _guidance.handleCommand(command);
+  }
+
+  Future<void> _openSettings() async {
+    _claimInteraction();
+    await _voice.cancel();
+    if (!mounted || !_foreground) return;
+    if (_guidance.cameraRequested) await _guidance.stop();
+    await _settingsLoaded;
+    if (!mounted ||
+        !_foreground ||
+        _guidance.cameraRequested ||
+        _guidance.stopping) {
+      return;
+    }
+
+    final navigator = Navigator.of(context);
+    final existing = _settingsRoute;
+    if (existing != null) {
+      if (!existing.isCurrent) navigator.popUntil((route) => route == existing);
+    } else {
+      final route = MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/settings'),
+        builder: (_) => _routeContent(_settings),
+      );
+      _settingsFeedback.value = '';
+      _settingsRoute = route;
+      unawaited(
+        navigator.push(route).whenComplete(() => _settingsRoute = null),
+      );
+    }
+    await _guidance.announceSetting('Settings opened.');
+  }
+
+  Future<void> _openHelp() async {
+    _claimInteraction();
+    await _voice.cancel();
+    if (!mounted || !_foreground || _helpRoute != null) return;
+    final route = MaterialPageRoute<void>(
+      settings: const RouteSettings(name: '/help'),
+      builder: (_) => _routeContent(
+        () => HelpScreen(
+          voiceButton: _routeMicrophone(),
+          voiceStatus: _voiceFeedback(),
+        ),
+      ),
+    );
+    _helpRoute = route;
+    unawaited(
+      Navigator.of(context).push(route).whenComplete(() => _helpRoute = null),
+    );
+    await _guidance.announceSetting('Help and commands opened.');
+  }
+
+  Widget _routeContent(Widget Function() builder) => PopScope<void>(
+    onPopInvokedWithResult: (didPop, _) {
+      if (didPop) {
+        _claimInteraction();
+        unawaited(_voice.cancel());
+      }
+    },
+    child: ListenableBuilder(
+      listenable: _changes,
+      builder: (context, _) => _scaled(builder()),
+    ),
+  );
+
+  Widget _scaled(Widget child) => MediaQuery.withClampedTextScaling(
+    minScaleFactor: _largeText ? 1.3 : 0,
+    child: child,
+  );
+
+  Future<void> _openVoiceSelection() async {
+    await _voice.cancel();
+    await _announceSetting('Opening voice selection.');
+    if (!mounted || !_foreground || _settingsRoute?.isCurrent != true) return;
     try {
       await AndroidVoiceRecognitionEngine.openVoiceSettings();
     } on PlatformException catch (error) {
@@ -189,151 +350,223 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  Widget _microphone() => OutlinedButton.icon(
-    icon: Icon(_voice.listening ? Icons.mic_off : Icons.mic),
-    label: Text(
-      _voice.listening ? 'Cancel voice command' : 'Activate voice commands',
-    ),
-    onPressed: _guidance.stopping || !_voiceEnabled
-        ? null
-        : () => unawaited(_toggleVoice()),
-  );
+  Future<void> _previewSpeech() async {
+    await _voice.cancel();
+    if (!mounted || !_foreground || _settingsRoute?.isCurrent != true) return;
+    await _announceSetting('This is a sample of ListenVision guidance.');
+  }
 
-  Widget _status() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Semantics(
-        liveRegion: true,
-        label: 'System state: ${_guidance.stateDescription}',
-        excludeSemantics: true,
-        child: Text(
-          'State: ${_guidance.stateText}',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+  Future<void> _changeVoice(bool enabled) async {
+    _display.value = (
+      voice: enabled,
+      largeText: _largeText,
+      developer: _developerMode,
+    );
+    if (!enabled) await _voice.cancel();
+    if (!mounted) return;
+    await _confirmSetting(
+      'Voice commands ${enabled ? 'enabled' : 'disabled'}.',
+    );
+  }
+
+  void _changeSpeech(bool enabled) {
+    unawaited(
+      _guidance.updateAudioSettings(
+        _guidance.audioSettings.copyWith(speechEnabled: enabled),
       ),
-      if (_guidance.stateDescription != _guidance.stateText)
-        Text(_guidance.stateDescription),
-      if (_guidance.audioIssue != null)
-        Semantics(liveRegion: true, child: Text(_guidance.audioIssue!)),
-    ],
+    );
+    unawaited(_confirmSetting('Speech ${enabled ? 'enabled' : 'disabled'}.'));
+  }
+
+  void _changeSpeechRate(double rate) => unawaited(
+    _guidance.updateAudioSettings(
+      _guidance.audioSettings.copyWith(speechRate: rate),
+    ),
   );
 
-  Widget _home() => Scaffold(
-    backgroundColor: const Color(0xFF080E1C),
-    body: HomeVoiceGesture(
-      onActivate: () => unawaited(_activateVoice()),
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ExcludeSemantics(
-                child: Center(
-                  child: Container(
-                    width: 76,
-                    height: 76,
-                    margin: const EdgeInsets.only(top: 16, bottom: 20),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF15263D),
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: const Color(0xFF39536D)),
-                    ),
-                    child: const Icon(
-                      Icons.hearing,
-                      size: 42,
-                      color: Color(0xFF86E7FF),
-                    ),
-                  ),
-                ),
-              ),
-              Semantics(
-                header: true,
-                child: const Text(
-                  'ListenVision',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'AI obstacle awareness and audio guidance',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22, color: Color(0xFFBAC8DA)),
-              ),
-              const SizedBox(height: 24),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF86E7FF),
-                  foregroundColor: Colors.black,
-                  minimumSize: const Size(64, 80),
-                  padding: const EdgeInsets.all(24),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                onPressed: _guidance.stopping ? null : _toggleGuidance,
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Start Guidance'),
-              ),
-              const SizedBox(height: 20),
-              _status(),
-              const SizedBox(height: 20),
-              _microphone(),
-              Semantics(liveRegion: true, child: Text(_voice.status)),
-              const SizedBox(height: 24),
-              Semantics(
-                header: true,
-                child: const Text(
-                  'Settings',
-                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-                ),
-              ),
-              GuidanceSettings(
-                key: _settingsKey,
-                controller: _guidance,
-                openVoiceSelection: _openVoiceSelection,
-                voiceEnabled: _voiceEnabled,
-                largeText: _largeText,
-                developerMode: _developerMode,
-                announce: _announceSetting,
-                onVoiceChanged: (enabled) async {
-                  if (!enabled) await _voice.cancel();
-                  if (!mounted) return;
-                  setState(() => _voiceEnabled = enabled);
-                  await _announceSetting(
-                    'Voice commands ${enabled ? 'enabled' : 'disabled'}.',
-                  );
-                },
-                onLargeTextChanged: (enabled) {
-                  setState(() => _largeText = enabled);
-                  unawaited(
-                    _announceSetting(
-                      'Larger text ${enabled ? 'enabled' : 'disabled'}',
-                    ),
-                  );
-                },
-                onDeveloperChanged: (enabled) {
-                  setState(() => _developerMode = enabled);
-                  unawaited(
-                    _announceSetting(
-                      'Developer mode ${enabled ? 'enabled' : 'disabled'}',
-                    ),
-                  );
-                },
-              ),
-              if (_settingsFeedback.isNotEmpty)
-                Semantics(liveRegion: true, child: Text(_settingsFeedback)),
-            ],
+  void _changeHaptics(bool enabled) {
+    _guidance.setHapticEnabled(enabled);
+    unawaited(
+      _confirmSetting('Haptic feedback ${enabled ? 'enabled' : 'disabled'}.'),
+    );
+  }
+
+  void _changeLargeText(bool enabled) {
+    _display.value = (
+      voice: _voiceEnabled,
+      largeText: enabled,
+      developer: _developerMode,
+    );
+    unawaited(
+      _confirmSetting('Larger text ${enabled ? 'enabled' : 'disabled'}.'),
+    );
+  }
+
+  void _changeDeveloperMode(bool enabled) {
+    _display.value = (
+      voice: _voiceEnabled,
+      largeText: _largeText,
+      developer: enabled,
+    );
+    unawaited(
+      _confirmSetting(
+        'Developer mode ${enabled ? 'enabled' : 'disabled'}.',
+        persist: false,
+      ),
+    );
+  }
+
+  String get _voiceLabel =>
+      _voice.listening ? 'Cancel voice command' : 'Activate voice commands';
+  IconData get _voiceIcon => _voice.listening ? Icons.mic_off : Icons.mic_none;
+
+  Widget? _routeMicrophone() => !_voiceEnabled
+      ? null
+      : IconButton(
+          tooltip: _voiceLabel,
+          icon: Icon(_voiceIcon),
+          onPressed: () => unawaited(_toggleVoice()),
+        );
+
+  Widget? _voiceFeedback() =>
+      !_voiceEnabled || _voice.status == VoiceCommandController.activationHint
+      ? null
+      : _feedback(_voice.status);
+
+  Widget _feedback(String message) => Padding(
+    padding: const EdgeInsets.only(bottom: Space.lg),
+    child: Semantics(liveRegion: true, child: Text(message)),
+  );
+
+  Widget _settings() => SettingsScreen(
+    voiceButton: _routeMicrophone(),
+    feedback: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ?_voiceFeedback(),
+        if (_settingsFeedback.value.isNotEmpty)
+          _feedback(_settingsFeedback.value),
+        if (_guidance.audioIssue case final issue?) _feedback(issue),
+      ],
+    ),
+    sections: GuidanceSettings(
+      audio: _guidance.audioSettings,
+      voiceEnabled: _voiceEnabled,
+      hapticsEnabled: _guidance.hapticEnabled,
+      largeText: _largeText,
+      developerMode: _developerMode,
+      openVoiceSelection: () => unawaited(_openVoiceSelection()),
+      previewSpeech: _guidance.audioSettings.speechEnabled
+          ? () => unawaited(_previewSpeech())
+          : null,
+      onSpeechRateChanged: _changeSpeechRate,
+      onSpeechRateCommitted: (rate) => unawaited(
+        _confirmSetting('Speech rate ${GuidanceSettings.rateLabel(rate)}.'),
+      ),
+      onVoiceChanged: (enabled) => unawaited(_changeVoice(enabled)),
+      onSpeechChanged: _changeSpeech,
+      onHapticsChanged: _changeHaptics,
+      onLargeTextChanged: _changeLargeText,
+      onDeveloperChanged: _changeDeveloperMode,
+      openHelp: () => unawaited(_openHelp()),
+    ),
+  );
+
+  Widget _home() {
+    final theme = Theme.of(context);
+    final branding = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const ListenVisionMark(),
+        const SizedBox(height: Space.lg),
+        Semantics(
+          header: true,
+          child: Text('ListenVision', style: theme.textTheme.headlineMedium),
+        ),
+        const SizedBox(height: Space.sm),
+        Text(
+          'Hear spoken warnings about obstacles detected by the rear camera.',
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: ListenVisionColors.secondaryText,
           ),
         ),
+      ],
+    );
+    return Scaffold(
+      body: ProductScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_voiceEnabled && !MediaQuery.accessibleNavigationOf(context))
+              HomeVoiceGesture(
+                onActivate: () => unawaited(_activateVoice()),
+                child: branding,
+              )
+            else
+              branding,
+            const SizedBox(height: Space.xl),
+            ProductStatus(
+              title: _guidance.stopping
+                  ? 'Stopping guidance'
+                  : _guidance.stateText,
+              description: _guidance.stopping
+                  ? 'Releasing the camera.'
+                  : 'Camera off.',
+              icon: Icons.videocam_off_outlined,
+            ),
+            const SizedBox(height: Space.lg),
+            if (_guidance.audioIssue case final issue?) _feedback(issue),
+            FilledButton.icon(
+              onPressed: _guidance.stopping ? null : _toggleGuidance,
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('Start Guidance'),
+            ),
+            const SizedBox(height: Space.md),
+            OutlinedButton.icon(
+              onPressed: _guidance.stopping || !_voiceEnabled
+                  ? null
+                  : () => unawaited(_toggleVoice()),
+              icon: Icon(_voiceIcon),
+              label: Text(_voiceLabel),
+            ),
+            if (!_voiceEnabled) ...[
+              const SizedBox(height: Space.sm),
+              const Text('Voice commands are off. Enable them in Settings.'),
+            ],
+            if (_voiceFeedback() case final feedback?) ...[
+              const SizedBox(height: Space.sm),
+              feedback,
+            ],
+            const SizedBox(height: Space.xl),
+            Card(
+              child: Column(
+                children: [
+                  ProductNavigationRow(
+                    icon: Icons.settings_outlined,
+                    title: 'Settings',
+                    onTap: _guidance.stopping
+                        ? null
+                        : () => unawaited(_openSettings()),
+                  ),
+                  const Divider(
+                    height: 1,
+                    indent: Space.lg,
+                    endIndent: Space.lg,
+                  ),
+                  ProductNavigationRow(
+                    icon: Icons.help_outline_rounded,
+                    title: 'Help and commands',
+                    onTap: () => unawaited(_openHelp()),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
+
   Widget _camera() => PopScope(
     canPop: false,
     onPopInvokedWithResult: (didPop, result) {
@@ -428,11 +661,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([_guidance, _voice]),
-    builder: (context, _) => MediaQuery.withClampedTextScaling(
-      minScaleFactor: _largeText ? 1.3 : 0,
-      child: _guidance.cameraRequested ? _camera() : _home(),
-    ),
+    listenable: _changes,
+    builder: (context, _) =>
+        _scaled(_guidance.cameraRequested ? _camera() : _home()),
   );
 
   @override
@@ -441,6 +672,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     if (widget.voiceController == null) _voice.dispose();
     if (widget.controller == null) _guidance.dispose();
+    _display.dispose();
+    _settingsFeedback.dispose();
     super.dispose();
   }
 }

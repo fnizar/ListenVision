@@ -62,8 +62,9 @@ class VoiceCommandController extends ChangeNotifier {
   final Future<void> Function(VoiceCommand command) onCommand;
   final Future<void> Function(String message)? onFailure;
   bool listening = false;
-  String status =
+  static const activationHint =
       'Tap the microphone, then say Start, Stop, Open settings, or Repeat.';
+  String status = activationHint;
   int _generation = 0;
   bool _closed = false;
 
