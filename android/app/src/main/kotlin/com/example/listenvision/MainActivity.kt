@@ -8,6 +8,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var voiceCommands: VoiceCommands? = null
+    private var tutorialSpeech: TutorialSpeech? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,14 +21,39 @@ class MainActivity : FlutterActivity() {
         voiceCommands = VoiceCommands(this)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/voice_commands")
             .setMethodCallHandler(voiceCommands)
+        val tutorialChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger, "listenvision/tutorial_speech",
+        )
+        tutorialSpeech = TutorialSpeech(applicationContext, tutorialChannel)
+        tutorialChannel.setMethodCallHandler(tutorialSpeech)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/accessibility")
             .setMethodCallHandler { call, result ->
-                if (call.method == "consumeFirstLaunch") {
-                    val history = getSharedPreferences("accessibility", MODE_PRIVATE)
-                    val first = !history.getBoolean("home_opened", false)
-                    history.edit().putBoolean("home_opened", true).apply()
-                    result.success(first)
-                } else result.notImplemented()
+                val history = getSharedPreferences("accessibility", MODE_PRIVATE)
+                when (call.method) {
+                    "consumeFirstLaunch" -> {
+                        val first = !history.getBoolean("home_opened", false)
+                        history.edit().putBoolean("home_opened", true).apply()
+                        result.success(first)
+                    }
+                    "tutorialOutcome" -> result.success(history.getString("tutorial_outcome", null))
+                    "finishTutorial" -> {
+                        val outcome = call.arguments as? String
+                        if (outcome == "completed" || outcome == "skipped") {
+                            if (history.getString("tutorial_outcome", null) != "completed" ||
+                                outcome == "completed"
+                            ) {
+                                history.edit()
+                                    .putString("tutorial_outcome", outcome)
+                                    .putBoolean("home_opened", true)
+                                    .apply()
+                            }
+                            result.success(null)
+                        } else {
+                            result.error("invalid_tutorial_outcome", "Unknown tutorial outcome.", null)
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/preferences")
             .setMethodCallHandler { call, result ->
@@ -64,11 +90,13 @@ class MainActivity : FlutterActivity() {
 
     override fun onPause() {
         voiceCommands?.close()
+        tutorialSpeech?.stop()
         super.onPause()
     }
 
     override fun onDestroy() {
         voiceCommands?.close()
+        tutorialSpeech?.close()
         super.onDestroy()
     }
 }

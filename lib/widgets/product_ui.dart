@@ -149,18 +149,23 @@ class ProductStatus extends StatelessWidget {
 }
 
 class ListenVisionMark extends StatelessWidget {
-  const ListenVisionMark({super.key});
+  const ListenVisionMark({super.key, this.size = 64});
+
+  final double size;
 
   @override
-  Widget build(BuildContext context) => const ExcludeSemantics(
+  Widget build(BuildContext context) => ExcludeSemantics(
     child: DecoratedBox(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: ListenVisionColors.navy,
         borderRadius: ListenVisionTheme.radius,
       ),
       child: Padding(
-        padding: EdgeInsets.all(Space.sm),
-        child: CustomPaint(size: Size.square(48), painter: _SoundWavePainter()),
+        padding: EdgeInsets.all(size * .125),
+        child: CustomPaint(
+          size: Size.square(size * .75),
+          painter: const _SoundWavePainter(),
+        ),
       ),
     ),
   );
@@ -174,13 +179,26 @@ class _SoundWavePainter extends CustomPainter {
     final scale = size.width / 48;
     canvas.save();
     canvas.scale(scale);
+    final eye = Path()
+      ..moveTo(3, 24)
+      ..quadraticBezierTo(24, 2, 45, 24)
+      ..quadraticBezierTo(24, 46, 3, 24)
+      ..close();
+    canvas.drawPath(
+      eye,
+      Paint()
+        ..color = ListenVisionColors.outline
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..strokeJoin = StrokeJoin.round,
+    );
     final wave = Path()
-      ..moveTo(7, 25)
+      ..moveTo(9, 25)
       ..lineTo(12, 25)
       ..cubicTo(16, 25, 17, 13, 21, 13)
       ..cubicTo(26, 13, 27, 35, 32, 35)
       ..cubicTo(36, 35, 36, 23, 40, 23)
-      ..lineTo(42, 23);
+      ..lineTo(39, 23);
     canvas.drawPath(
       wave,
       Paint()

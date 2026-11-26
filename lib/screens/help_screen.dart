@@ -4,10 +4,16 @@ import '../theme/listenvision_theme.dart';
 import '../widgets/product_ui.dart';
 
 class HelpScreen extends StatelessWidget {
-  const HelpScreen({super.key, required this.voiceButton, this.voiceStatus});
+  const HelpScreen({
+    super.key,
+    required this.voiceButton,
+    required this.onReplayTutorial,
+    this.voiceStatus,
+  });
 
   final Widget? voiceButton;
   final Widget? voiceStatus;
+  final VoidCallback onReplayTutorial;
 
   @override
   Widget build(BuildContext context) => ProductPage(
@@ -25,6 +31,14 @@ class HelpScreen extends StatelessWidget {
         ),
         const SizedBox(height: Space.lg),
         ?voiceStatus,
+        Card(
+          child: ProductNavigationRow(
+            icon: Icons.replay_rounded,
+            title: 'Replay tutorial',
+            onTap: onReplayTutorial,
+          ),
+        ),
+        const SizedBox(height: Space.xl),
         const ProductSection(
           title: 'Start and stop guidance',
           child: _HelpText([

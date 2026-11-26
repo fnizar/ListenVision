@@ -15,6 +15,7 @@ Read this first in every work session. Keep it short: one line per item.
 - YOLOE-11s (14 prompts, all ten categories) at 320 input, float32, 39 MB: `assets/models/listenvision_yoloe_320.tflite`; select with `--dart-define=DETECTOR=yoloe`
 
 - Phase 2: shared navy/amber theme, Home, Settings and Help, local user preferences, and voice-triggered Settings navigation
+- Phase 3: four-step first-launch tutorial, rear-camera guidance layout, and collapsible developer diagnostics with shared preview geometry
 
 ## Next
 - Phone checklist on Samsung (screen-on, alerts, TalkBack)

@@ -77,6 +77,8 @@ class GuidanceDiagnostics extends ChangeNotifier {
     failedFrames = discardedFrames = 0;
     latestFrame = null;
     framesPerSecond = null;
+    meanLuminance = null;
+    modelId = executor = 'unknown';
     _lastProcessedUs = null;
     _lastLoggedFrameId = null;
     platformSpeechEvent = null;
@@ -218,7 +220,7 @@ class GuidanceDiagnostics extends ChangeNotifier {
     final platform = platformSpeechEvent;
     return [
       'Frame: ${frame?.frameId ?? 'none'} (telemetry snapshot)',
-      'Preview boxes update independently; labels include their own frame ID.',
+      'The preview overlay and the diagnostic snapshot refresh independently.',
       'Received / completed (monotonic): ${ms(frame?.receivedUs)} / ${ms(frame?.completedUs)}',
       'Frames received / processed / dropped: $receivedFrames / $processedFrames / $droppedFrames',
       'Failed / discarded: $failedFrames / $discardedFrames',

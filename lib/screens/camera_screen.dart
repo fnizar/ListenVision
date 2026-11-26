@@ -11,6 +11,7 @@ import '../models/detector_model.dart';
 import '../models/detection.dart';
 import '../models/distance_calibration.dart';
 import '../models/guidance_decision.dart';
+import '../models/live_camera_health.dart';
 import '../controllers/guidance_controller.dart';
 
 import '../models/obstacle_observation.dart';
@@ -24,10 +25,12 @@ import '../services/detector_worker.dart';
 class CameraScreen extends StatefulWidget {
   final GuidanceController controller;
   final bool debugDiagnostics;
+  final ValueChanged<LiveCameraHealth>? onHealthChanged;
   const CameraScreen({
     super.key,
     required this.controller,
     this.debugDiagnostics = false,
+    this.onHealthChanged,
   });
   @override
   State<CameraScreen> createState() => _CameraScreenState();
@@ -71,6 +74,28 @@ class _CameraScreenState extends State<CameraScreen>
   bool _stallAnnounced = false;
   int _darkFrames = 0;
   DateTime? _lastLowLightAlertAt;
+  int _viewGeneration = 0;
+  LiveCameraHealth _health = LiveCameraHealth.starting;
+
+  void _publishHealth() {
+    if (_closed || !mounted) return;
+    final next = _error != null
+        ? LiveCameraHealth.unavailable
+        : _paused
+        ? LiveCameraHealth.paused
+        : _stallAnnounced
+        ? LiveCameraHealth.interrupted
+        : observationBatch != null
+        ? (_darkFrames >= 3
+              ? LiveCameraHealth.lowLight
+              : LiveCameraHealth.active)
+        : _camera?.value.isInitialized == true
+        ? LiveCameraHealth.waitingForFrame
+        : LiveCameraHealth.starting;
+    if (next == _health) return;
+    setState(() => _health = next);
+    widget.onHealthChanged?.call(next);
+  }
 
   void _checkLight(Object? luma) {
     if (luma is! double) return;
@@ -97,6 +122,7 @@ class _CameraScreenState extends State<CameraScreen>
       if (_closed || _paused || _error != null || last == null) return;
       if (!_stallAnnounced && DateTime.now().difference(last) > _stallTimeout) {
         _stallAnnounced = true;
+        _publishHealth();
         unawaited(
           widget.controller.announceGuidanceAlert(
             'Warning. Guidance interrupted. Camera is not responding.',
@@ -172,7 +198,7 @@ class _CameraScreenState extends State<CameraScreen>
       if (cameras.isEmpty) throw StateError('No camera available.');
       final rear = cameras.firstWhere(
         (c) => c.lensDirection == CameraLensDirection.back,
-        orElse: () => cameras.first,
+        orElse: () => throw StateError('Rear camera unavailable.'),
       );
       final camera = CameraController(
         rear,
@@ -199,17 +225,20 @@ class _CameraScreenState extends State<CameraScreen>
       });
       _startWatchdog();
       unawaited(widget.controller.cameraReady());
+      _publishHealth();
     } catch (e, stack) {
       debugPrint('ListenVision initialization: $e\n$stack');
       if (mounted) {
         setState(() => _error = e.toString());
         widget.controller.reportCameraError();
+        _publishHealth();
       }
     }
   }
 
   Future<void> _detect(CameraImage frame, GuidanceFrameTrace trace) async {
     final receivedAt = DateTime.now();
+    final viewGeneration = _viewGeneration;
     _busy = true;
     try {
       if (frame.format.group != ImageFormatGroup.yuv420) {
@@ -317,19 +346,23 @@ class _CameraScreenState extends State<CameraScreen>
           debugPrint(summary);
         }
       }
-      setState(() {
-        _boxes = detections;
-        observationBatch = batch;
-        guidanceDecision = decision;
-        _imageRatio = result['ratio'] as double;
-      });
+      if (viewGeneration == _viewGeneration) {
+        setState(() {
+          _boxes = detections;
+          observationBatch = batch;
+          guidanceDecision = decision;
+          _imageRatio = result['ratio'] as double;
+        });
+      }
       _guidanceDiagnostics.finishFrame(trace);
+      _publishHealth();
     } catch (e, stack) {
       _guidanceDiagnostics.finishFrame(trace, error: 'processing_failed');
       debugPrint('ListenVision detection: $e\n$stack');
       if (mounted && !_closed) {
         setState(() => _error = e.toString());
         widget.controller.reportCameraError();
+        _publishHealth();
       }
     } finally {
       _busy = false;
@@ -477,6 +510,7 @@ class _CameraScreenState extends State<CameraScreen>
     if (!_paused) _lastFrameDoneAt = DateTime.now();
     widget.controller.setForeground(!_paused);
     if (_paused && mounted) {
+      _viewGeneration++;
       setState(() {
         _boxes = [];
         observationBatch = null;
@@ -485,6 +519,7 @@ class _CameraScreenState extends State<CameraScreen>
         _hasLoggedDecision = false;
       });
     }
+    _publishHealth();
   }
 
   @override
@@ -528,55 +563,33 @@ class _CameraScreenState extends State<CameraScreen>
   @override
   Widget build(BuildContext context) {
     final camera = _camera;
+    if (_error != null || _paused || _stallAnnounced) {
+      return const Center(child: Icon(Icons.videocam_off_outlined, size: 40));
+    }
+    if (camera == null || !camera.value.isInitialized) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final batch = observationBatch;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final labelFontFamily = Theme.of(context).textTheme.bodySmall?.fontFamily;
     return Semantics(
       label: 'Live rear camera preview',
       child: ExcludeSemantics(
-        child: _error != null
-            ? const Center(
-                child: Text(
-                  'Camera unavailable. Use Stop Guidance to restart.',
-                ),
-              )
-            : camera == null || !camera.value.isInitialized
-            ? const Center(child: CircularProgressIndicator())
-            : ClipRect(
-                child: SizedBox.expand(
-                  child: FittedBox(
-                    fit: BoxFit.cover,
-                    child: SizedBox(
-                      width:
-                          1000 * (_imageRatio ?? 1 / camera.value.aspectRatio),
-                      height: 1000,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          CameraPreview(camera),
-                          // Presentation only: inference and observations continue
-                          // in normal mode even though technical paint is hidden.
-                          if (widget.debugDiagnostics)
-                            IgnorePointer(
-                              child: CustomPaint(
-                                painter: ReversingCameraPainter(
-                                  boxes: _boxes,
-                                  observations:
-                                      observationBatch?.observations ??
-                                      const [],
-                                  selected:
-                                      widget.controller.decision?.observation,
-                                  calibration:
-                                      _guidanceCoordinator.calibration!,
-                                  imageHeightPixels:
-                                      observationBatch?.uprightImageHeight ??
-                                      0,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+        child: CameraViewport(
+          preview: CameraPreview(camera),
+          imageAspectRatio: _imageRatio ?? 1 / camera.value.aspectRatio,
+          overlay: (imageRect) => ReversingCameraPainter(
+            imageRect: imageRect,
+            boxes: _boxes,
+            observations: batch?.observations ?? const [],
+            selected: guidanceDecision?.observation,
+            calibration: _guidanceCoordinator.calibration!,
+            imageHeightPixels: batch?.uprightImageHeight ?? 0,
+            showGuides: widget.debugDiagnostics,
+            textScaler: textScaler,
+            labelFontFamily: labelFontFamily,
+          ),
+        ),
       ),
     );
   }

@@ -373,6 +373,13 @@ class GuidanceController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Finish any setup speech before the tutorial acquires its narrator.
+  Future<void> quietSetupSpeech() async {
+    if (_closed || cameraRequested) return;
+    await _audio.quiet();
+    await _confirmation;
+  }
+
   /// Setup-screen feedback uses the existing confirmation path, never the
   /// obstacle warning policy. Muted speech remains muted.
   Future<void> announceSetting(

@@ -9,7 +9,7 @@ import 'services/frontend_controller_test.dart' show TestSpeech;
 
 void main() {
   testWidgets(
-    'camera-first mode has only an accessible stop control at large text',
+    'camera-first mode keeps accessible Stop and health visible at large text',
     (tester) async {
       tester.view.physicalSize = const Size(400, 850);
       tester.view.devicePixelRatio = 1;
@@ -35,17 +35,18 @@ void main() {
       );
       controller.start();
       await tester.pumpAndSettle();
-      expect(
-        tester.getSize(find.byKey(const ValueKey('test-camera'))),
-        const Size(400, 850),
-      );
+      final preview = tester.getSize(find.byKey(const ValueKey('test-camera')));
+      expect(preview.width, 400);
+      expect(preview.height, greaterThan(425));
       expect(find.text('Temporal state: unknown'), findsNothing);
       expect(find.text('Stop Guidance'), findsOneWidget);
       expect(find.text('Confidence: unknown'), findsNothing);
       expect(find.text('Speech Settings'), findsNothing);
       expect(find.byType(FilledButton), findsOneWidget);
       expect(find.byType(OutlinedButton), findsNothing);
-      expect(find.byType(Text), findsOneWidget);
+      expect(find.text('Starting guidance'), findsOneWidget);
+      expect(find.text('Waiting for current guidance.'), findsOneWidget);
+      expect(find.text('Processed FPS'), findsNothing);
       expect(
         tester
             .getSize(find.widgetWithText(FilledButton, 'Stop Guidance'))

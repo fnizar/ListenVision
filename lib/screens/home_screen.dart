@@ -7,16 +7,17 @@ import '../controllers/guidance_controller.dart';
 import '../services/settings_preferences.dart';
 import '../services/startup_announcement_service.dart';
 import '../services/tiered_priority_service.dart';
+import '../services/tutorial_service.dart';
 import '../services/voice_command_service.dart';
 import '../theme/listenvision_theme.dart';
-import '../widgets/brief_guidance_notice.dart';
 import '../widgets/guidance_settings.dart';
 import '../widgets/home_voice_gesture.dart';
 import '../widgets/product_ui.dart';
-import '../widgets/reversing_camera_overlay.dart';
 import 'camera_screen.dart';
 import 'help_screen.dart';
+import 'live_guidance_screen.dart';
 import 'settings_screen.dart';
+import 'tutorial_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -26,12 +27,16 @@ class HomeScreen extends StatefulWidget {
     this.voiceEngine,
     this.cameraBuilder,
     this.settingsStore,
+    this.tutorialStore,
+    this.tutorialNarratorBuilder,
   });
 
   final GuidanceController? controller;
   final VoiceCommandController? voiceController;
   final VoiceRecognitionEngine? voiceEngine;
   final SettingsStore? settingsStore;
+  final TutorialStore? tutorialStore;
+  final TutorialNarrator Function()? tutorialNarratorBuilder;
 
   /// Keeps presentation tests independent of camera hardware.
   final Widget Function(GuidanceController, bool)? cameraBuilder;
@@ -45,6 +50,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   late final VoiceCommandController _voice;
   late final Future<void> _settingsLoaded;
   late final SettingsStore? _settingsStore;
+  late final TutorialStore? _tutorialStore;
   late final Listenable _changes;
   final _display = ValueNotifier((
     voice: true,
@@ -56,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   MaterialPageRoute<void>? _settingsRoute;
   MaterialPageRoute<void>? _helpRoute;
   bool _welcomeClaimed = false;
+  bool _tutorialOpen = false;
   bool _foreground = true;
   int _interactionGeneration = 0;
 
@@ -88,6 +95,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         WidgetsBinding.instance.lifecycleState == null ||
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     _settingsStore = widget.settingsStore ?? SettingsStore.forPlatform;
+    _tutorialStore =
+        widget.tutorialStore ??
+        (SettingsStore.forPlatform == null ? null : const TutorialStore());
     _settingsLoaded = _restoreSettings();
     _scheduleWelcome();
   }
@@ -156,6 +166,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await _settingsLoaded;
     if (_welcomeClaimed || !_homeReady(generation)) return;
     _welcomeClaimed = true;
+    final needsIntroduction = await _needsIntroduction();
+    if (!_homeReady(generation)) {
+      if (mounted && !_foreground) _welcomeClaimed = false;
+      return;
+    }
+    if (needsIntroduction) {
+      await _openTutorial();
+      return;
+    }
     final message = await _startup.messageForOpening();
     if (!_homeReady(generation)) return;
     for (final phrase in StartupAnnouncementService.phrases(
@@ -170,6 +189,73 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
+  Future<bool> _needsIntroduction() async {
+    final store = _tutorialStore;
+    if (store == null) return false;
+    try {
+      return await store.needsIntroduction().timeout(
+        const Duration(seconds: 2),
+      );
+    } on PlatformException catch (error) {
+      debugPrint('ListenVision tutorial history unavailable: ${error.code}');
+    } on MissingPluginException {
+      return false;
+    } on TimeoutException {
+      return false;
+    }
+    return false;
+  }
+
+  Future<void> _openTutorial() async {
+    if (_tutorialOpen ||
+        !_foreground ||
+        _guidance.cameraRequested ||
+        _guidance.stopping) {
+      return;
+    }
+    _tutorialOpen = true;
+    _claimInteraction();
+    try {
+      await _voice.cancel();
+      await _guidance.quietSetupSpeech();
+      if (!mounted || !_foreground || _guidance.cameraRequested) return;
+      final narrator =
+          widget.tutorialNarratorBuilder?.call() ??
+          AndroidTutorialNarrator(rate: _guidance.audioSettings.speechRate * 2);
+      final outcome = await Navigator.of(context).push<TutorialOutcome>(
+        MaterialPageRoute<TutorialOutcome>(
+          settings: const RouteSettings(name: '/tutorial'),
+          builder: (_) => _scaled(
+            TutorialScreen(
+              narrator: narrator,
+              recognizer: widget.voiceEngine ?? AndroidVoiceRecognitionEngine(),
+              narrationEnabled: _guidance.audioSettings.speechEnabled,
+              voiceEnabled: _voiceEnabled,
+            ),
+          ),
+        ),
+      );
+      if (outcome != null) {
+        try {
+          await _tutorialStore?.finish(outcome);
+        } on PlatformException catch (error) {
+          debugPrint(
+            'ListenVision tutorial outcome could not be saved: ${error.code}',
+          );
+          if (mounted) {
+            await _guidance.announceSetting(
+              'The tutorial progress could not be saved.',
+            );
+          }
+        } on MissingPluginException {
+          // This host has no Android tutorial history.
+        }
+      }
+    } finally {
+      _tutorialOpen = false;
+    }
+  }
+
   Future<void> _activateVoice() async {
     final generation = _interactionGeneration;
     await _settingsLoaded;
@@ -177,6 +263,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         !_foreground ||
         !_voiceEnabled ||
         _guidance.stopping ||
+        _tutorialOpen ||
         _voice.listening ||
         generation != _interactionGeneration) {
       return;
@@ -222,7 +309,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _claimInteraction();
     await _voice.cancel();
     await _settingsLoaded;
-    if (!mounted) return;
+    if (!mounted || _tutorialOpen) return;
     if (_guidance.cameraRequested) {
       await _guidance.stop();
     } else {
@@ -305,6 +392,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         () => HelpScreen(
           voiceButton: _routeMicrophone(),
           voiceStatus: _voiceFeedback(),
+          onReplayTutorial: () => unawaited(_openTutorial()),
         ),
       ),
     );
@@ -475,17 +563,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget _home() {
     final theme = Theme.of(context);
     final branding = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const ListenVisionMark(),
+        const ListenVisionMark(size: 96),
         const SizedBox(height: Space.lg),
         Semantics(
           header: true,
-          child: Text('ListenVision', style: theme.textTheme.headlineMedium),
+          child: Text(
+            'ListenVision',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineMedium,
+          ),
         ),
         const SizedBox(height: Space.sm),
         Text(
-          'Hear spoken warnings about obstacles detected by the rear camera.',
+          'Spoken obstacle warnings from your rear camera.',
+          textAlign: TextAlign.center,
           style: theme.textTheme.bodyLarge?.copyWith(
             color: ListenVisionColors.secondaryText,
           ),
@@ -567,96 +660,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _camera() => PopScope(
-    canPop: false,
-    onPopInvokedWithResult: (didPop, result) {
-      if (!didPop) unawaited(_toggleGuidance());
-    },
-    child: Scaffold(
-      backgroundColor: Colors.black,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          widget.cameraBuilder?.call(_guidance, _developerMode) ??
-              CameraScreen(
-                key: const ValueKey('live-camera'),
-                controller: _guidance,
-                debugDiagnostics: _developerMode,
-              ),
-          Align(
-            alignment: Alignment.topCenter,
-            child: SafeArea(
-              bottom: false,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: MediaQuery.sizeOf(context).height * 0.55,
-                ),
-                child: SingleChildScrollView(
-                  child: _developerMode
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            DeveloperReadout(controller: _guidance),
-                            const ReversingCameraLegend(),
-                          ],
-                        )
-                      : BriefGuidanceNotice(decision: _guidance.decision),
-                ),
-              ),
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: _guidance.stopping ? null : _toggleGuidance,
-                        icon: const Icon(Icons.stop),
-                        label: const Text('Stop Guidance'),
-                      ),
-                      if (_voiceEnabled)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: Align(
-                            alignment: Alignment.center,
-                            child: SizedBox(
-                              width: 64,
-                              height: 64,
-                              child: IconButton.outlined(
-                                icon: Icon(
-                                  _voice.listening ? Icons.mic_off : Icons.mic,
-                                ),
-                                style: IconButton.styleFrom(
-                                  backgroundColor: Colors.black87,
-                                  foregroundColor: Colors.white,
-                                ),
-                                tooltip: _voice.listening
-                                    ? 'Cancel voice command'
-                                    : 'Activate voice commands',
-                                onPressed: _guidance.stopping
-                                    ? null
-                                    : () => unawaited(_toggleVoice()),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
+  Widget _camera() => LiveGuidanceScreen(
+    controller: _guidance,
+    developer: _developerMode,
+    listening: _voice.listening,
+    onStop: () => unawaited(_toggleGuidance()),
+    onVoice: _voiceEnabled ? () => unawaited(_toggleVoice()) : null,
+    preview: (onHealthChanged) =>
+        widget.cameraBuilder?.call(_guidance, _developerMode) ??
+        CameraScreen(
+          key: const ValueKey('live-camera'),
+          controller: _guidance,
+          debugDiagnostics: _developerMode,
+          onHealthChanged: onHealthChanged,
+        ),
   );
 
   @override

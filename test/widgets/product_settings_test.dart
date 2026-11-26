@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:listenvision/screens/home_screen.dart';
 import 'package:listenvision/screens/settings_screen.dart';
-import 'package:listenvision/widgets/reversing_camera_overlay.dart';
+import 'package:listenvision/widgets/developer_readout.dart';
 import 'package:listenvision/controllers/guidance_controller.dart';
 import 'package:listenvision/services/audio_guidance_service.dart';
 import '../services/frontend_controller_test.dart'
@@ -129,7 +129,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(diagnosticPaint, isTrue);
       expect(find.byType(DeveloperReadout), findsOneWidget);
-      expect(find.text('No obstacle in corridor'), findsOneWidget);
+      expect(find.text('Show diagnostics'), findsOneWidget);
+      await tester.tap(find.text('Show diagnostics'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('No current selection'), findsOneWidget);
+      expect(find.text('Stop Guidance').hitTestable(), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       controller.dispose();
     },

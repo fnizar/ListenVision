@@ -11,6 +11,9 @@ rule-based obstacle selection, and concise Android text-to-speech warnings.
   stops speech and releases the camera and interpreter before another session starts.
 - Home links to **Settings** and **Help and commands**. Help describes all supported
   commands, TalkBack use, phone positioning, and the limits of camera detection.
+- The four-step introduction plays on the first opening when speech is enabled.
+  Complete it or choose Skip to save the outcome. **Replay tutorial** is in Help.
+  The tutorial microphone is optional and accepts Skip, Continue, and Replay during one explicitly activated turn.
 - ListenVision supplements established mobility aids. Continue to use a cane,
   guide dog, or other established aid. The camera can miss obstacles, and the
   absence of a warning does not establish a clear or safe route.
@@ -44,6 +47,19 @@ still applies when the app's Larger text switch is enabled.
 Haptic warnings are off by default. When enabled, the app requests a brief Android
 haptic for a selected very close obstacle. Its three-second duplicate suppression
 is independent of speech cooldown. Hardware and Android settings affect availability.
+
+## Live guidance and diagnostics
+
+Normal guidance shows the rear-camera image, category boxes, the current selected
+obstacle and camera health. Keep using an established mobility aid, including when
+ListenVision stays silent.
+
+Developer mode adds the recorded executor, smoothed processed FPS, native inference
+call time, dropped callbacks, and total app-side processing latency. Expand the
+panel to inspect frame timing, counters, the selected obstacle, and audio status.
+The corridor and 1.5 m, 3 m and 5 m guides share the camera image bounds and use
+provisional Samsung calibration. TTS request acceptance and unattributed platform
+events leave audible playback unverified.
 
 ## Development verification
 
