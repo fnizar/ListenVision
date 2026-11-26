@@ -272,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final session = _interactionGeneration;
     await _voice.listen(
       beforeListening: () => _guidance.announceVoiceFeedback(
-        'Voice commands activated. Listening.',
+        'Voice commands activated.',
         shouldSpeak: () =>
             mounted &&
             _foreground &&
@@ -516,10 +516,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           onPressed: () => unawaited(_toggleVoice()),
         );
 
-  Widget? _voiceFeedback() =>
+  String? get _voiceMessage =>
       !_voiceEnabled || _voice.status == VoiceCommandController.activationHint
       ? null
-      : _feedback(_voice.status);
+      : _voice.status;
+
+  Widget? _voiceFeedback() {
+    final message = _voiceMessage;
+    return message == null ? null : _feedback(message);
+  }
 
   Widget _feedback(String message) => Padding(
     padding: const EdgeInsets.only(bottom: Space.lg),
@@ -664,6 +669,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     controller: _guidance,
     developer: _developerMode,
     listening: _voice.listening,
+    voiceStatus: _voiceMessage,
     onStop: () => unawaited(_toggleGuidance()),
     onVoice: _voiceEnabled ? () => unawaited(_toggleVoice()) : null,
     preview: (onHealthChanged) =>

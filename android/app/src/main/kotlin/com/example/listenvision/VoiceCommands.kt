@@ -16,11 +16,15 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 /** Explicit, short sessions. Prefer local recognition; standard services may use a network. */
-class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHandler {
+class VoiceCommands(
+    private val activity: Activity,
+    private val channel: MethodChannel,
+) : MethodChannel.MethodCallHandler {
     private val handler = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
     private var pending: MethodChannel.Result? = null
     private var generation = 0
+    private var progressRequest: Int? = null
     private var onDevice = false
     private var onDeviceFailed = false
     private var standardAvailable = false
@@ -44,7 +48,7 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
         }
         when (call.method) {
             "cancel" -> { finish(null, reset = true); result.success(null) }
-            "listen" -> listen(result)
+            "listen" -> listen(call.argument<Int>("request"), result)
             "openVoiceSettings" -> {
                 try {
                     activity.startActivity(Intent("com.android.settings.TTS_SETTINGS"))
@@ -57,7 +61,7 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
         }
     }
 
-    private fun listen(result: MethodChannel.Result) {
+    private fun listen(request: Int?, result: MethodChannel.Result) {
         if (pending != null) {
             result.error("busy", "Voice listening is already active.", null)
             return
@@ -76,6 +80,7 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
                 return
             }
             pending = result
+            progressRequest = request
             fallbackUsed = false
             start(localAvailable && !onDeviceFailed)
         } catch (error: Exception) {
@@ -105,12 +110,16 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
             debug("recognizer: ${if (onDevice) "on-device" else "standard"}")
             recognizer!!.setRecognitionListener(object : RecognitionListener {
                 override fun onReadyForSpeech(params: Bundle?) {
-                    if (session == generation && pending != null) debug("onReadyForSpeech")
+                    if (session != generation || pending == null) return
+                    debug("onReadyForSpeech")
+                    reportProgress("listening")
                 }
                 override fun onBeginningOfSpeech() {}
                 override fun onRmsChanged(rmsdB: Float) {}
                 override fun onBufferReceived(buffer: ByteArray?) {}
-                override fun onEndOfSpeech() {}
+                override fun onEndOfSpeech() {
+                    if (session == generation && pending != null) reportProgress("processing")
+                }
                 override fun onPartialResults(partialResults: Bundle?) {}
                 override fun onEvent(eventType: Int, params: Bundle?) {}
                 override fun onError(error: Int) {
@@ -170,12 +179,21 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
         }
         fallbackUsed = true
         ++generation
+        reportProgress("preparing")
         handler.removeCallbacks(timeout)
         destroyRecognizer()
         debug("fallback: standard (one attempt)")
         // Let queued callbacks from the old recognizer drain before replacing it.
         val session = generation
         handler.post { if (pending != null && session == generation) start(false) }
+    }
+
+    private fun reportProgress(phase: String) {
+        val request = progressRequest ?: return
+        // UI feedback is best effort and cannot affect the recognition turn.
+        runCatching {
+            channel.invokeMethod("recognitionProgress", mapOf("request" to request, "phase" to phase))
+        }
     }
 
     private fun destroyRecognizer() {
@@ -190,6 +208,7 @@ class VoiceCommands(private val activity: Activity) : MethodChannel.MethodCallHa
         handler.removeCallbacks(timeout)
         val result = pending
         pending = null
+        progressRequest = null
         if (reset) destroyRecognizer()
         if (code == null) result?.success(words) else result?.error(code, message, null)
     }

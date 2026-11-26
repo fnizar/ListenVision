@@ -155,8 +155,8 @@ void main() {
         ),
       );
       await _openSettings(tester);
-      await tester.ensureVisible(find.text('Haptic warnings enabled'));
-      await tester.tap(find.text('Haptic warnings enabled'));
+      await tester.ensureVisible(find.text('Haptic warnings'));
+      await tester.tap(find.text('Haptic warnings'));
       await tester.pumpAndSettle();
       expect(controller.hapticEnabled, isTrue);
       expect(speech.confirmations, contains('Haptic feedback enabled.'));

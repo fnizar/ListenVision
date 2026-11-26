@@ -102,7 +102,7 @@ class GuidanceSettings extends StatelessWidget {
       ProductSection(
         title: 'Voice commands',
         child: SwitchListTile(
-          title: const Text('Voice commands enabled'),
+          title: const Text('Allow voice commands'),
           subtitle: const Text('Use the microphone button to give a command.'),
           value: voiceEnabled,
           onChanged: onVoiceChanged,
@@ -111,7 +111,7 @@ class GuidanceSettings extends StatelessWidget {
       ProductSection(
         title: 'Audio guidance',
         child: SwitchListTile(
-          title: const Text('Speech enabled'),
+          title: const Text('Spoken guidance'),
           subtitle: const Text(
             'Speak warnings and confirmations. Adjust volume with Android media controls.',
           ),
@@ -122,7 +122,7 @@ class GuidanceSettings extends StatelessWidget {
       ProductSection(
         title: 'Haptic feedback',
         child: SwitchListTile(
-          title: const Text('Haptic warnings enabled'),
+          title: const Text('Haptic warnings'),
           subtitle: const Text('Vibrate for a selected very close obstacle.'),
           value: hapticsEnabled,
           onChanged: onHapticsChanged,

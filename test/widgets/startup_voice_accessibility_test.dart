@@ -128,10 +128,7 @@ void main() {
       onListeningChanged: (value) async {
         if (value) {
           listeningChanges++;
-          expect(
-            speech.confirmations.last,
-            'Voice commands activated. Listening.',
-          );
+          expect(speech.confirmations.last, 'Voice commands activated.');
         }
         await guidance.setVoiceListening(value);
       },

@@ -154,10 +154,10 @@ void main() {
     rate.onChanged!(0.65);
     rate.onChangeEnd!(0.65);
     await tester.pumpAndSettle();
-    await _tapText(tester, 'Haptic warnings enabled');
+    await _tapText(tester, 'Haptic warnings');
     await _tapText(tester, 'Larger text');
-    await _tapText(tester, 'Voice commands enabled');
-    await _tapText(tester, 'Speech enabled');
+    await _tapText(tester, 'Allow voice commands');
+    await _tapText(tester, 'Spoken guidance');
     await _tapText(tester, 'Show camera diagnostics');
     expect(stored, containsPair('speechRate', 0.65));
     expect(stored, containsPair('speechEnabled', false));

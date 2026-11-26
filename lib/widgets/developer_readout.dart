@@ -9,6 +9,15 @@ import 'obstacle_text.dart';
 String _ms(int? us) =>
     us == null ? 'Unavailable' : '${(us / 1000).toStringAsFixed(0)} ms';
 
+enum DeveloperSection {
+  selection('Selection'),
+  audio('Audio'),
+  frames('Frames');
+
+  const DeveloperSection(this.label);
+  final String label;
+}
+
 class DeveloperReadout extends StatelessWidget {
   const DeveloperReadout({
     super.key,
@@ -45,14 +54,6 @@ class DeveloperReadout extends StatelessWidget {
         children: [
           const _SectionTitle('Developer diagnostics'),
           const SizedBox(height: Space.xs),
-          Text('$detector  •  $executor'),
-          const SizedBox(height: Space.xs),
-          CameraHealthLine(health: health),
-          const Text(
-            'Provisional distance calibration',
-            style: TextStyle(color: ListenVisionColors.secondaryText),
-          ),
-          const SizedBox(height: Space.sm),
           _MetricRow(
             ('Processed FPS', fps?.toStringAsFixed(1) ?? 'Unavailable'),
             ('Inference', _ms(frame?.inferenceCallUs)),
@@ -65,6 +66,18 @@ class DeveloperReadout extends StatelessWidget {
             ),
             ('Total latency', _ms(frame?.totalUs)),
           ),
+          const SizedBox(height: Space.sm),
+          CameraHealthLine(health: health, compact: true),
+          const SizedBox(height: Space.xs),
+          Text(
+            '$detector  •  $executor',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          if (frame == null)
+            Text(
+              'Waiting for current readings',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
         ],
       );
     },
@@ -72,8 +85,13 @@ class DeveloperReadout extends StatelessWidget {
 }
 
 class CameraHealthLine extends StatelessWidget {
-  const CameraHealthLine({super.key, required this.health});
+  const CameraHealthLine({
+    super.key,
+    required this.health,
+    this.compact = false,
+  });
   final LiveCameraHealth health;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -102,13 +120,18 @@ class CameraHealthLine extends StatelessWidget {
               children: [
                 Text(
                   health.title,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: compact
+                      ? Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        )
+                      : Theme.of(context).textTheme.titleMedium,
                 ),
                 Text(
                   health.cameraStatus,
-                  style: const TextStyle(
-                    color: ListenVisionColors.secondaryText,
-                  ),
+                  style:
+                      (compact ? Theme.of(context).textTheme.bodySmall : null)
+                          ?.copyWith(color: ListenVisionColors.secondaryText) ??
+                      const TextStyle(color: ListenVisionColors.secondaryText),
                 ),
               ],
             ),
@@ -155,13 +178,27 @@ class _Metric extends StatelessWidget {
           horizontal: Space.sm,
           vertical: Space.xs,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          spacing: Space.xs,
           children: [
-            Text(value, style: Theme.of(context).textTheme.titleMedium),
-            Text(
-              label,
-              style: const TextStyle(color: ListenVisionColors.secondaryText),
+            Expanded(
+              flex: 3,
+              child: Text(
+                label,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: ListenVisionColors.secondaryText,
+                ),
+              ),
+            ),
+            Flexible(
+              flex: 2,
+              child: Text(
+                value == 'Unavailable' ? '—' : value,
+                textAlign: TextAlign.end,
+                style: Theme.of(
+                  context,
+                ).textTheme.labelLarge?.copyWith(fontSize: 14),
+              ),
             ),
           ],
         ),
@@ -175,10 +212,12 @@ class DeveloperDetails extends StatelessWidget {
     super.key,
     required this.diagnostics,
     required this.health,
+    required this.section,
   });
 
   final GuidanceDiagnostics diagnostics;
   final LiveCameraHealth health;
+  final DeveloperSection section;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -212,93 +251,102 @@ class DeveloperDetails extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (frame == null) const Text('Waiting for a current frame.'),
-          _DiagnosticGroup('Selected obstacle', [
-            ('Selection', obstacle?.category ?? 'No current selection'),
-            (
-              'Direction',
-              obstacle == null ? 'Unavailable' : obstacleDirection(obstacle),
-            ),
-            (
-              'Estimated proximity',
-              obstacle == null ? 'Unavailable' : obstacleProximity(obstacle),
-            ),
-            (
-              'Estimated distance',
-              obstacle == null ? 'Unavailable' : estimatedDistance(obstacle),
-            ),
-            (
-              'Confidence',
-              obstacle == null
-                  ? 'Unavailable'
-                  : '${(obstacle.detection.confidence * 100).round()}%',
-            ),
-            ('Distance method', method),
-            (
-              'Upper bound',
-              obstacle?.distanceMeters == null
-                  ? 'Unavailable'
-                  : obstacle!.distanceIsUpperBound
-                  ? 'Yes'
-                  : 'No',
-            ),
-            ('Temporal state', frame?.temporalState ?? 'Unavailable'),
-          ]),
-          _DiagnosticGroup('Frame timing', [
-            ('Frame', frame?.frameId.toString() ?? 'Unavailable'),
-            ('Preprocessing', _ms(frame?.preprocessingUs)),
-            ('Input tensor copy', _ms(frame?.tensorPackingUs)),
-            ('Inference (native invoke)', _ms(frame?.inferenceCallUs)),
-            ('Output tensor view', _ms(frame?.outputReadUs)),
-            ('Decode and NMS', _ms(frame?.postprocessingUs)),
-            ('Worker processing', _ms(frame?.workerTotalUs)),
-            ('Worker round trip', _ms(frame?.workerRoundtripUs)),
-            ('Guidance processing', _ms(frame?.guidanceUs)),
-            ('Selection', _ms(frame?.selectionUs)),
-            ('Total (app receipt to processing complete)', _ms(frame?.totalUs)),
-            (
-              'App receipt to speech request',
-              _ms(frame?.receiveToAudioRequestUs),
-            ),
-          ]),
-          _DiagnosticGroup('Frame counters', [
-            ('Received', '${diagnostics.receivedFrames}'),
-            ('Processed', '${diagnostics.processedFrames}'),
-            ('Dropped', '${diagnostics.droppedFrames}'),
-            ('Failed', '${diagnostics.failedFrames}'),
-            ('Discarded', '${diagnostics.discardedFrames}'),
-            (
-              'Detections (post-NMS)',
-              frame?.detectionCount.toString() ?? 'Unavailable',
-            ),
-            (
-              'Luminance (0–255)',
-              frame == null
-                  ? 'Unavailable'
-                  : (diagnostics.meanLuminance?.round().toString() ??
-                        'Unavailable'),
-            ),
-          ]),
-          _DiagnosticGroup('Audio', [
-            ('Frame audio request', audio),
-            (
-              'Suppression reason',
-              frame?.suppressionReason.replaceAll('_', ' ') ?? 'Unavailable',
-            ),
-            (
-              'Platform TTS event (unattributed)',
-              playback?.status.replaceAll('_', ' ') ?? 'Unavailable',
-            ),
-            ('Audible playback', 'Unverified'),
-          ]),
-          _DiagnosticGroup('About the measurements', [
-            ('Calibration', 'Provisional Samsung profile'),
-            ('Guides', '30–70% image corridor. Estimated 1.5 m, 3 m and 5 m.'),
-            ('Processed FPS', 'Smoothed over processed frames'),
-            ('Drop percentage', 'Share of delivered camera callbacks'),
-            if (diagnostics.executor == 'nnapi')
-              ('NNAPI', 'Some operations may run on the CPU'),
-          ]),
+          if (section == DeveloperSection.selection)
+            _DiagnosticGroup('Selected obstacle', [
+              ('Selection', obstacle?.category ?? 'No current selection'),
+              (
+                'Direction',
+                obstacle == null ? 'Unavailable' : obstacleDirection(obstacle),
+              ),
+              (
+                'Estimated proximity',
+                obstacle == null ? 'Unavailable' : obstacleProximity(obstacle),
+              ),
+              (
+                'Estimated distance',
+                obstacle == null ? 'Unavailable' : estimatedDistance(obstacle),
+              ),
+              (
+                'Confidence',
+                obstacle == null
+                    ? 'Unavailable'
+                    : '${(obstacle.detection.confidence * 100).round()}%',
+              ),
+              ('Distance method', method),
+              (
+                'Upper bound',
+                obstacle?.distanceMeters == null
+                    ? 'Unavailable'
+                    : obstacle!.distanceIsUpperBound
+                    ? 'Yes'
+                    : 'No',
+              ),
+              ('Temporal state', frame?.temporalState ?? 'Unavailable'),
+            ]),
+          if (section == DeveloperSection.frames) ...[
+            _DiagnosticGroup('Frame timing', [
+              ('Frame', frame?.frameId.toString() ?? 'Unavailable'),
+              ('Preprocessing', _ms(frame?.preprocessingUs)),
+              ('Input tensor copy', _ms(frame?.tensorPackingUs)),
+              ('Inference (native invoke)', _ms(frame?.inferenceCallUs)),
+              ('Output tensor view', _ms(frame?.outputReadUs)),
+              ('Decode and NMS', _ms(frame?.postprocessingUs)),
+              ('Worker processing', _ms(frame?.workerTotalUs)),
+              ('Worker round trip', _ms(frame?.workerRoundtripUs)),
+              ('Guidance processing', _ms(frame?.guidanceUs)),
+              ('Selection', _ms(frame?.selectionUs)),
+              (
+                'Total (app receipt to processing complete)',
+                _ms(frame?.totalUs),
+              ),
+              (
+                'App receipt to speech request',
+                _ms(frame?.receiveToAudioRequestUs),
+              ),
+            ]),
+            _DiagnosticGroup('Frame counters', [
+              ('Received', '${diagnostics.receivedFrames}'),
+              ('Processed', '${diagnostics.processedFrames}'),
+              ('Dropped', '${diagnostics.droppedFrames}'),
+              ('Failed', '${diagnostics.failedFrames}'),
+              ('Discarded', '${diagnostics.discardedFrames}'),
+              (
+                'Detections (post-NMS)',
+                frame?.detectionCount.toString() ?? 'Unavailable',
+              ),
+              (
+                'Luminance (0–255)',
+                frame == null
+                    ? 'Unavailable'
+                    : (diagnostics.meanLuminance?.round().toString() ??
+                          'Unavailable'),
+              ),
+            ]),
+            _DiagnosticGroup('About the measurements', [
+              ('Calibration', 'Provisional Samsung profile'),
+              (
+                'Guides',
+                '30–70% image corridor. Estimated 1.5 m, 3 m and 5 m.',
+              ),
+              ('Processed FPS', 'Smoothed over processed frames'),
+              ('Drop percentage', 'Share of delivered camera callbacks'),
+              if (diagnostics.executor == 'nnapi')
+                ('NNAPI', 'Some operations may run on the CPU'),
+            ]),
+          ],
+          if (section == DeveloperSection.audio)
+            _DiagnosticGroup('Speech and playback', [
+              ('Frame audio request', audio),
+              (
+                'Suppression reason',
+                frame?.suppressionReason.replaceAll('_', ' ') ?? 'Unavailable',
+              ),
+              (
+                'Platform TTS event (unattributed)',
+                playback?.status.replaceAll('_', ' ') ?? 'Unavailable',
+              ),
+              ('Audible playback', 'Unverified'),
+            ]),
         ],
       );
     },
@@ -323,7 +371,7 @@ class _DiagnosticGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.lg),
+    padding: const EdgeInsets.only(bottom: Space.lg),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.xs,

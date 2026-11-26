@@ -22,19 +22,27 @@ class ProductPage extends StatelessWidget {
 }
 
 class ProductScrollView extends StatelessWidget {
-  const ProductScrollView({super.key, required this.child});
+  const ProductScrollView({
+    super.key,
+    required this.child,
+    this.controller,
+    this.padding = const EdgeInsets.fromLTRB(
+      Space.xl,
+      Space.xl,
+      Space.xl,
+      Space.xxl,
+    ),
+  });
 
   final Widget child;
+  final ScrollController? controller;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => SafeArea(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        Space.xl,
-        Space.xl,
-        Space.xl,
-        Space.xxl,
-      ),
+      padding: padding,
+      controller: controller,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 540),
@@ -124,7 +132,7 @@ class ProductStatus extends StatelessWidget {
         padding: const EdgeInsets.all(Space.lg),
         child: Row(
           children: [
-            Icon(icon, color: ListenVisionColors.amber),
+            Icon(icon, color: ListenVisionColors.secondaryText),
             const SizedBox(width: Space.md),
             Expanded(
               child: Column(

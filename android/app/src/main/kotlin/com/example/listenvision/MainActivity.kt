@@ -18,9 +18,11 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        voiceCommands = VoiceCommands(this)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "listenvision/voice_commands")
-            .setMethodCallHandler(voiceCommands)
+        val voiceChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger, "listenvision/voice_commands",
+        )
+        voiceCommands = VoiceCommands(this, voiceChannel)
+        voiceChannel.setMethodCallHandler(voiceCommands)
         val tutorialChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger, "listenvision/tutorial_speech",
         )

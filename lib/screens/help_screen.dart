@@ -22,31 +22,7 @@ class HelpScreen extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Help and commands',
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-        ),
-        const SizedBox(height: Space.lg),
         ?voiceStatus,
-        Card(
-          child: ProductNavigationRow(
-            icon: Icons.replay_rounded,
-            title: 'Replay tutorial',
-            onTap: onReplayTutorial,
-          ),
-        ),
-        const SizedBox(height: Space.xl),
-        const ProductSection(
-          title: 'Start and stop guidance',
-          child: _HelpText([
-            'On Home, select Start Guidance. Allow camera access if Android asks.',
-            'Hold the phone upright with the rear camera facing the direction you are walking. Keep the lens uncovered.',
-            'Select Stop Guidance to end the session and release the camera.',
-          ]),
-        ),
         const ProductSection(
           title: 'Voice commands',
           child: Padding(
@@ -55,28 +31,38 @@ class HelpScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Select Activate voice commands and wait for the listening prompt. Say one of these commands. Select Cancel voice command to end listening.',
+                  'Select Activate voice commands. When the app shows Listening, say one command. Use Cancel voice command to exit.',
                 ),
                 SizedBox(height: Space.lg),
-                _Command(
-                  'Start guidance',
-                  'Starts guidance. You can also say “Start”.',
-                ),
-                _Command(
-                  'Stop guidance',
-                  'Stops guidance. You can also say “Stop”.',
-                ),
+                _Command('Start guidance', '“Start” also works.'),
+                _Command('Stop guidance', '“Stop” also works.'),
                 _Command(
                   'Open settings',
-                  'Opens Settings. If guidance is active, it ends first.',
+                  'Ends active guidance before opening Settings.',
                 ),
                 _Command(
                   'Repeat',
-                  'Repeats the most recent approved warning, if available.',
+                  'Repeats the latest approved warning, if available.',
                 ),
               ],
             ),
           ),
+        ),
+        Card(
+          child: ProductNavigationRow(
+            icon: Icons.replay_rounded,
+            title: 'Replay tutorial',
+            onTap: onReplayTutorial,
+          ),
+        ),
+        const SizedBox(height: Space.lg),
+        const ProductSection(
+          title: 'Start and stop guidance',
+          child: _HelpText([
+            'On Home, select Start Guidance. Allow camera access if Android asks.',
+            'Hold the phone upright with the rear camera facing the direction you are walking. Keep the lens uncovered.',
+            'Select Stop Guidance to end the session and release the camera.',
+          ]),
         ),
         const ProductSection(
           title: 'Speech and TalkBack',

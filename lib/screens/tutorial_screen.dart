@@ -51,6 +51,7 @@ class TutorialScreen extends StatefulWidget {
 
 class _TutorialScreenState extends State<TutorialScreen>
     with WidgetsBindingObserver {
+  final _contentScroll = ScrollController();
   Future<void> _handoff = Future<void>.value();
   int _step = 0, _generation = 0;
   bool _speechIssued = false, _microphoneIssued = false;
@@ -164,14 +165,16 @@ class _TutorialScreenState extends State<TutorialScreen>
 
   Future<void> _pause() => _replaceInput((_, quiet) {
     setState(
-      () =>
-          _status = quiet ? 'Narration paused' : 'Audio could not be released.',
+      () => _status = quiet
+          ? 'Narration paused. Replay restarts this step.'
+          : 'Audio could not be released.',
     );
   });
 
   Future<void> _advance() {
     if (_lastStage) return _end(TutorialOutcome.completed);
     return _replaceInput((generation, quiet) {
+      if (_contentScroll.hasClients) _contentScroll.jumpTo(0);
       setState(() {
         _step++;
         _status = '';
@@ -254,6 +257,7 @@ class _TutorialScreenState extends State<TutorialScreen>
 
   @override
   void dispose() {
+    _contentScroll.dispose();
     ++_generation;
     WidgetsBinding.instance.removeObserver(this);
     unawaited(
@@ -283,11 +287,18 @@ class _TutorialScreenState extends State<TutorialScreen>
             children: [
               Expanded(
                 child: ProductScrollView(
+                  controller: _contentScroll,
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.lg,
+                    Space.md,
+                    Space.lg,
+                    Space.md,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Center(child: ListenVisionMark(size: 84)),
-                      const SizedBox(height: Space.lg),
+                      const Center(child: ListenVisionMark(size: 60)),
+                      const SizedBox(height: Space.sm),
                       Text(
                         progress,
                         textAlign: TextAlign.center,
@@ -300,7 +311,7 @@ class _TutorialScreenState extends State<TutorialScreen>
                         value: (_step + 1) / _stages.length,
                         semanticsLabel: 'Tutorial progress',
                       ),
-                      const SizedBox(height: Space.xl),
+                      const SizedBox(height: Space.md),
                       Semantics(
                         header: true,
                         child: Text(
@@ -315,10 +326,10 @@ class _TutorialScreenState extends State<TutorialScreen>
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyLarge,
                       ),
-                      const SizedBox(height: Space.lg),
+                      const SizedBox(height: Space.md),
                       Card(
                         child: Padding(
-                          padding: const EdgeInsets.all(Space.lg),
+                          padding: const EdgeInsets.all(Space.sm),
                           child: Column(
                             children: [
                               _NarrationWave(
@@ -339,41 +350,6 @@ class _TutorialScreenState extends State<TutorialScreen>
                           ),
                         ),
                       ),
-                      const SizedBox(height: Space.md),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: Space.sm,
-                        runSpacing: Space.sm,
-                        children: [
-                          OutlinedButton.icon(
-                            onPressed: disabled ? null : _replay,
-                            icon: const Icon(Icons.replay),
-                            label: const Text('Replay'),
-                          ),
-                          OutlinedButton.icon(
-                            onPressed:
-                                disabled || !(_preparingSpeech || _speaking)
-                                ? null
-                                : _pause,
-                            icon: const Icon(Icons.pause_rounded),
-                            label: const Text('Pause'),
-                          ),
-                        ],
-                      ),
-                      if (widget.voiceEnabled) ...[
-                        const SizedBox(height: Space.md),
-                        OutlinedButton.icon(
-                          onPressed: disabled ? null : _toggleVoice,
-                          icon: Icon(
-                            _voiceTurn ? Icons.mic_off : Icons.mic_none,
-                          ),
-                          label: Text(
-                            _voiceTurn
-                                ? 'Cancel voice command'
-                                : 'Voice commands',
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -382,20 +358,54 @@ class _TutorialScreenState extends State<TutorialScreen>
                 color: ListenVisionColors.navy,
                 child: Padding(
                   padding: const EdgeInsets.all(Space.md),
-                  child: Row(
+                  child: Column(
+                    spacing: Space.sm,
                     children: [
-                      OutlinedButton(
-                        onPressed: disabled
-                            ? null
-                            : () => _end(TutorialOutcome.skipped),
-                        child: const Text('Skip'),
+                      Row(
+                        spacing: Space.sm,
+                        children: [
+                          Expanded(
+                            child: _tutorialAction(
+                              'Replay',
+                              disabled ? null : _replay,
+                            ),
+                          ),
+                          Expanded(
+                            child: _tutorialAction(
+                              'Pause',
+                              disabled || !(_preparingSpeech || _speaking)
+                                  ? null
+                                  : _pause,
+                            ),
+                          ),
+                          if (widget.voiceEnabled)
+                            Expanded(
+                              flex: 2,
+                              child: _tutorialAction(
+                                _voiceTurn
+                                    ? 'Cancel voice command'
+                                    : 'Voice commands',
+                                disabled ? null : _toggleVoice,
+                              ),
+                            ),
+                        ],
                       ),
-                      const SizedBox(width: Space.sm),
-                      Expanded(
-                        child: FilledButton(
-                          onPressed: disabled ? null : _advance,
-                          child: Text(_lastStage ? 'Open app' : 'Continue'),
-                        ),
+                      Row(
+                        spacing: Space.sm,
+                        children: [
+                          OutlinedButton(
+                            onPressed: disabled
+                                ? null
+                                : () => _end(TutorialOutcome.skipped),
+                            child: const Text('Skip'),
+                          ),
+                          Expanded(
+                            child: FilledButton(
+                              onPressed: disabled ? null : _advance,
+                              child: Text(_lastStage ? 'Open app' : 'Continue'),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -407,6 +417,22 @@ class _TutorialScreenState extends State<TutorialScreen>
       ),
     );
   }
+
+  Widget _tutorialAction(String label, VoidCallback? action) => OutlinedButton(
+    onPressed: action,
+    style: OutlinedButton.styleFrom(
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.xs,
+        vertical: Space.sm,
+      ),
+      textStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+    child: Text(label, textAlign: TextAlign.center),
+  );
 }
 
 class _NarrationWave extends StatefulWidget {

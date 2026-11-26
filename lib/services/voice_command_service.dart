@@ -25,16 +25,48 @@ abstract class VoiceRecognitionEngine {
   Future<void> cancel();
 }
 
+enum VoiceCapturePhase { permission, preparing, listening, processing }
+
+/// Optional progress from the recognition engine. A requested turn is not
+/// necessarily listening yet.
+abstract interface class VoiceRecognitionProgress {
+  Future<String?> listenWithProgress(ValueChanged<VoiceCapturePhase> progress);
+}
+
 /// Prefers Android on-device recognition; the system fallback may use a network.
 /// No remote API integration or continuous listening.
-class AndroidVoiceRecognitionEngine implements VoiceRecognitionEngine {
+class AndroidVoiceRecognitionEngine
+    implements VoiceRecognitionEngine, VoiceRecognitionProgress {
   static const _channel = MethodChannel('listenvision/voice_commands');
   static Future<void> openVoiceSettings() =>
       _channel.invokeMethod<void>('openVoiceSettings');
+  static int _nextRequest = 0;
+  static final _observers = <int, ValueChanged<VoiceCapturePhase>>{};
   int _generation = 0;
+
+  static Future<void> _onProgress(MethodCall call) async {
+    if (call.method != 'recognitionProgress') return;
+    final arguments = call.arguments as Map<Object?, Object?>?;
+    final phase = switch (arguments?['phase']) {
+      'preparing' => VoiceCapturePhase.preparing,
+      'listening' => VoiceCapturePhase.listening,
+      'processing' => VoiceCapturePhase.processing,
+      _ => null,
+    };
+    if (phase != null) _observers[arguments?['request']]?.call(phase);
+  }
+
   @override
-  Future<String?> listen() async {
+  Future<String?> listen() => _listen();
+
+  @override
+  Future<String?> listenWithProgress(
+    ValueChanged<VoiceCapturePhase> progress,
+  ) => _listen(progress);
+
+  Future<String?> _listen([ValueChanged<VoiceCapturePhase>? progress]) async {
     final generation = ++_generation;
+    progress?.call(VoiceCapturePhase.permission);
     final granted = await Permission.microphone.request().isGranted;
     if (generation != _generation) return null;
     if (!granted) {
@@ -44,7 +76,21 @@ class AndroidVoiceRecognitionEngine implements VoiceRecognitionEngine {
             'Microphone permission is needed for voice commands. Manual controls remain available.',
       );
     }
-    return _channel.invokeMethod<String>('listen');
+    if (progress == null) return _channel.invokeMethod<String>('listen');
+    progress(VoiceCapturePhase.preparing);
+    final request = ++_nextRequest;
+    if (_observers.isEmpty) _channel.setMethodCallHandler(_onProgress);
+    _observers[request] = (phase) {
+      if (generation == _generation) progress(phase);
+    };
+    try {
+      return await _channel.invokeMethod<String>('listen', {
+        'request': request,
+      });
+    } finally {
+      _observers.remove(request);
+      if (_observers.isEmpty) _channel.setMethodCallHandler(null);
+    }
   }
 
   @override
@@ -79,7 +125,7 @@ class VoiceCommandController extends ChangeNotifier {
     if (listening || _closed) return;
     final generation = ++_generation;
     listening = true;
-    status = 'Listening for Start, Stop, Open settings, or Repeat.';
+    status = 'Preparing voice commands…';
     notifyListeners();
     VoiceCommand? command;
     String? failure;
@@ -90,7 +136,12 @@ class VoiceCommandController extends ChangeNotifier {
       if (_closed || generation != _generation) return;
       await onListeningChanged(true);
       if (_closed || generation != _generation) return;
-      final words = await _engine.listen();
+      final engine = _engine;
+      final words = engine is VoiceRecognitionProgress
+          ? await (engine as VoiceRecognitionProgress).listenWithProgress(
+              (phase) => _showProgress(generation, phase),
+            )
+          : await engine.listen();
       if (_closed || generation != _generation) return;
       command = words == null ? null : parseVoiceCommand(words);
       status = command == null
@@ -126,6 +177,19 @@ class VoiceCommandController extends ChangeNotifier {
     if (!_closed && generation == _generation && command != null) {
       await onCommand(command);
     }
+  }
+
+  void _showProgress(int generation, VoiceCapturePhase phase) {
+    if (_closed || generation != _generation) return;
+    final message = switch (phase) {
+      VoiceCapturePhase.permission => 'Checking microphone permission…',
+      VoiceCapturePhase.preparing => 'Preparing voice commands…',
+      VoiceCapturePhase.listening => 'Listening for a voice command…',
+      VoiceCapturePhase.processing => 'Processing voice command…',
+    };
+    if (message == status) return;
+    status = message;
+    notifyListeners();
   }
 
   Future<void> cancel() async {

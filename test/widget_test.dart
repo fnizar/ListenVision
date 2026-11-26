@@ -147,8 +147,8 @@ void main() {
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(find.text('Speech and voice'), findsOneWidget);
     expect(find.text('Accessibility'), findsOneWidget);
-    await tester.ensureVisible(find.text('Speech enabled'));
-    expect(find.text('Speech enabled').hitTestable(), findsOneWidget);
+    await tester.ensureVisible(find.text('Spoken guidance'));
+    expect(find.text('Spoken guidance').hitTestable(), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Start Guidance'), findsOneWidget);

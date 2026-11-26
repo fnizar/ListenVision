@@ -151,6 +151,47 @@ void main() {
     },
   );
 
+  testWidgets('all tutorial controls are visible on step three at 160%', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1;
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+    final semantics = tester.ensureSemantics();
+    final flow = _Fixture(tester, reduceMotion: true);
+    await flow.openHome();
+    await flow.tap('Continue');
+    await flow.tap('Continue');
+    flow.narrator.onStarted!.call();
+    await tester.pumpAndSettle();
+    expect(find.text('Step 3 of 4'), findsOneWidget);
+    for (final label in [
+      'Replay',
+      'Pause',
+      'Voice commands',
+      'Skip',
+      'Continue',
+    ]) {
+      final button = find.ancestor(
+        of: find.text(label),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is ButtonStyleButton,
+        ),
+      );
+      expect(button.hitTestable(), findsOneWidget);
+      expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
+      expect(find.bySemanticsLabel(label).hitTestable(), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
+    await flow.close();
+    semantics.dispose();
+  });
+
   testWidgets(
     'large text, motion reduction and TalkBack labels match tutorial controls',
     (tester) async {
@@ -172,7 +213,10 @@ void main() {
       expect(find.bySemanticsLabel('Skip').hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
       await flow.tap('Pause');
-      expect(find.text('Narration paused'), findsOneWidget);
+      expect(
+        find.text('Narration paused. Replay restarts this step.'),
+        findsOneWidget,
+      );
       await flow.tap('Replay');
       expect(find.text('Preparing narration'), findsOneWidget);
       await flow.close();

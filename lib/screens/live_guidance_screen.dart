@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../controllers/guidance_controller.dart';
@@ -18,6 +20,7 @@ class LiveGuidanceScreen extends StatefulWidget {
     required this.onStop,
     this.onVoice,
     this.listening = false,
+    this.voiceStatus,
   });
 
   final GuidanceController controller;
@@ -25,6 +28,7 @@ class LiveGuidanceScreen extends StatefulWidget {
   final Widget Function(ValueChanged<LiveCameraHealth> onHealthChanged) preview;
   final VoidCallback onStop;
   final VoidCallback? onVoice;
+  final String? voiceStatus;
 
   @override
   State<LiveGuidanceScreen> createState() => _LiveGuidanceScreenState();
@@ -33,6 +37,14 @@ class LiveGuidanceScreen extends StatefulWidget {
 class _LiveGuidanceScreenState extends State<LiveGuidanceScreen> {
   LiveCameraHealth? _health;
   bool _showDetails = false;
+  DeveloperSection _section = DeveloperSection.selection;
+  final _detailScroll = ScrollController();
+
+  @override
+  void dispose() {
+    _detailScroll.dispose();
+    super.dispose();
+  }
 
   LiveCameraHealth get _visibleHealth =>
       _health ??
@@ -63,49 +75,54 @@ class _LiveGuidanceScreenState extends State<LiveGuidanceScreen> {
           child: LayoutBuilder(
             builder: (_, constraints) {
               final height = constraints.maxHeight;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+              return Stack(
+                fit: StackFit.expand,
                 children: [
-                  ColoredBox(
-                    color: ListenVisionColors.navy,
-                    child: _bounded(
-                      height * (widget.developer ? .43 : .20),
-                      widget.developer
-                          ? DeveloperReadout(
-                              diagnostics: controller.diagnostics,
-                              health: health,
-                            )
-                          : CameraHealthLine(health: health),
-                    ),
-                  ),
-                  Expanded(
-                    child: ColoredBox(
-                      color: Colors.black,
-                      child: widget.preview(_healthChanged),
-                    ),
-                  ),
-                  if (widget.developer && _showDetails)
-                    ColoredBox(
-                      color: ListenVisionColors.navy,
-                      child: _bounded(
-                        height * .28,
-                        DeveloperDetails(
-                          diagnostics: controller.diagnostics,
-                          health: health,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ColoredBox(
+                        color: ListenVisionColors.navy,
+                        child: _bounded(
+                          height * (widget.developer ? .52 : .20),
+                          widget.developer
+                              ? DeveloperReadout(
+                                  diagnostics: controller.diagnostics,
+                                  health: health,
+                                )
+                              : CameraHealthLine(health: health),
                         ),
                       ),
-                    )
-                  else if (!widget.developer)
-                    _bounded(
-                      height * .28,
-                      ListenableBuilder(
-                        listenable: controller.diagnostics,
-                        builder: (_, _) => _ObstacleCard(
-                          health: health,
-                          obstacle: health.hasCurrentView
-                              ? controller.decision?.observation
-                              : null,
+                      Expanded(
+                        child: ColoredBox(
+                          color: Colors.black,
+                          child: widget.preview(_healthChanged),
                         ),
+                      ),
+                      if (!widget.developer)
+                        _bounded(
+                          height * .28,
+                          ListenableBuilder(
+                            listenable: controller.diagnostics,
+                            builder: (_, _) => _ObstacleCard(
+                              health: health,
+                              obstacle: health.hasCurrentView
+                                  ? controller.decision?.observation
+                                  : null,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (widget.developer && _showDetails)
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      height: math.min(176, height * .74),
+                      child: ColoredBox(
+                        color: ListenVisionColors.navy,
+                        child: _details(),
                       ),
                     ),
                 ],
@@ -116,6 +133,64 @@ class _LiveGuidanceScreenState extends State<LiveGuidanceScreen> {
       ),
     );
   }
+
+  Widget _details() => Column(
+    children: [
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.md),
+        child: Row(
+          spacing: Space.xs,
+          children: [
+            for (final section in DeveloperSection.values)
+              Expanded(
+                child: Semantics(
+                  selected: _section == section,
+                  child: TextButton(
+                    onPressed: () {
+                      if (_section == section) return;
+                      if (_detailScroll.hasClients) _detailScroll.jumpTo(0);
+                      setState(() => _section = section);
+                    },
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+                      textStyle: Theme.of(context).textTheme.labelMedium,
+                      foregroundColor: _section == section
+                          ? ListenVisionColors.background
+                          : ListenVisionColors.text,
+                      backgroundColor: _section == section
+                          ? ListenVisionColors.amber
+                          : ListenVisionColors.surface,
+                    ),
+                    child: Text(section.label, textAlign: TextAlign.center),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+      Expanded(
+        child: Scrollbar(
+          controller: _detailScroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _detailScroll,
+            padding: const EdgeInsets.fromLTRB(
+              Space.md,
+              Space.sm,
+              Space.xl,
+              Space.md,
+            ),
+            child: DeveloperDetails(
+              diagnostics: widget.controller.diagnostics,
+              health: _visibleHealth,
+              section: _section,
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 
   Widget _controls() {
     final voice = widget.onVoice;
@@ -137,6 +212,19 @@ class _LiveGuidanceScreenState extends State<LiveGuidanceScreen> {
                   ),
                   label: Text(
                     _showDetails ? 'Hide diagnostics' : 'Show diagnostics',
+                  ),
+                ),
+                const SizedBox(height: Space.sm),
+              ],
+              if (widget.voiceStatus case final message?) ...[
+                Semantics(
+                  liveRegion: true,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 120),
+                    child: SingleChildScrollView(
+                      primary: false,
+                      child: Text(message),
+                    ),
                   ),
                 ),
                 const SizedBox(height: Space.sm),
