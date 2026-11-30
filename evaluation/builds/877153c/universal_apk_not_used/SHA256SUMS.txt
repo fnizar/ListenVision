@@ -1,0 +1,2 @@
+7187f133e41371d70d3a9432dfc69eaa869f4aa92ebd8b5521639a3771072979 *listenvision-coco-arm64-release.apk
+86dafa3b768980084ddc6600a32d853e85bbec77bf7b3aad3839293936ea2f35 *listenvision-yoloe-arm64-release.apk

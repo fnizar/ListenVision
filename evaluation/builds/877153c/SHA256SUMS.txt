@@ -1,0 +1,2 @@
+3777cd3a25d5fe382e8120e38c639881cfd4009bbf8e3a8b2fd7d10325f76841 *listenvision-coco-arm64-release.apk
+c0976c4f1d49870e8ec2446d31d48bd4eae9bbffe2862d3ee8846283db352168 *listenvision-yoloe-arm64-release.apk

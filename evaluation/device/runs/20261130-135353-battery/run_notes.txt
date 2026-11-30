@@ -1,0 +1,5 @@
+﻿2026-11-30T13:53:53.4028698+08:00  Phase battery on 172.20.10.2:5555
+2026-11-30T13:54:08.5790113+08:00  Tapped 'Start Guidance' at [68,1119][1013,1299]
+2026-11-30T14:14:26.7911597+08:00  Tapped 'Stop Guidance' at [34,2051][844,2173]
+2026-11-30T14:14:36.3312372+08:00  Session complete: 96 samples
+2026-11-30T14:14:36.4941411+08:00  Output: C:\Users\nuhan\Documents\listenvision-final\evaluation\device\runs\20261130-135353-battery

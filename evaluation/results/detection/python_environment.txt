@@ -1,0 +1,5 @@
+ai-edge-litert             2.4.1
+matplotlib                 3.11.2
+numpy                      2.5.3
+pillow                     12.3.0
+Python 3.13.18

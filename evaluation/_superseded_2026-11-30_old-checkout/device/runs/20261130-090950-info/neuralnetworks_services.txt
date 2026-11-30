@@ -1,0 +1,9 @@
+﻿
+13	SemInputDeviceManagerService: [com.samsung.android.hardware.secinputdev.ISemInputDeviceManager]
+33	android.security.identity: [android.security.identity.ICredentialStoreFactory]
+128	input: [android.hardware.input.IInputManager]
+129	input_method: [com.android.internal.view.IInputMethodManager]
+130	inputflinger: [android.os.IInputFlinger]
+140	knox_ucsm_policy: [com.samsung.android.knox.ucm.configurator.IUniversalCredentialManager]
+
+

@@ -1,0 +1,11 @@
+Installed base.apk SHA256 (on phone): 94f7cadc3534141a1994af7c12a06ea93ac6bf08883d35fe0744d79063a042c6
+Pulled copy SHA256 (host):            94f7cadc3534141a1994af7c12a06ea93ac6bf08883d35fe0744d79063a042c6
+ListenVision-Review/8c98cd0/apks/SHA256SUMS.txt:
+  0b2ade4d9e1023e7b2afed51816a2fe726a2b60c7606a09b3aede0492a29754d  listenvision-coco-arm64-release.apk   -> no match
+  cd179a6fef780e04e93bcdb0970773230efc0a914f09cf1f5a7ff0769a2bcdf2  listenvision-yoloe-arm64-release.apk  -> no match
+Also no match with ListenVision-Review/7c576fe/apks (4 APKs) or Documents/apk-yoloe/app-release.apk (6428983e...).
+Installed: versionName 1.0.0, versionCode 2001, arm64-v8a, lastUpdateTime 2026-11-29 11:34:54.
+Model files inside the installed APK (sha256 prefix, bytes):
+  2b39cc22ac1591ab  40536502  listenvision_yoloe_320.tflite   (repo HEAD file: 5bbb8040315d5dd2, 10559546 bytes -> DIFFERENT)
+  2c25a546beb09c09  12865854  yolo_model.tflite               (repo HEAD file: same hash -> SAME)
+The active detector is a compile-time define (DETECTOR) and cannot be read from the asset list.

@@ -1,0 +1,956 @@
+Resolving dependencies...
+Downloading packages...
+  archive 4.3.0 (4.7.1 available)
+  camera 0.12.1 (0.12.2 available)
+  camera_android_camerax 0.7.4+7 (0.7.6+2 available)
+  camera_avfoundation 0.10.3 (0.11.1 available)
+  camera_platform_interface 2.13.1 (2.15.1 available)
+  camera_web 0.3.5+5 (0.3.6 available)
+  clock 1.1.2 (1.1.3 available)
+  cross_file 0.3.5+4 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  image 4.10.1 (4.13.1 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  permission_handler 11.4.0 (13.0.2 available)
+  permission_handler_android 12.1.0 (14.1.1 available)
+  permission_handler_apple 9.6.1 (9.6.5 available)
+  permission_handler_platform_interface 4.4.0 (4.4.1 available)
+  permission_handler_windows 0.2.2 (0.2.4 available)
+  posix 6.5.2 (6.5.4 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  test_api 0.7.11 (0.7.15 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.2.0 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+26 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":16460,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"suite","time":1}
+{"test":{"id":1,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":4}
+{"suite":{"id":2,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/detector_model_test.dart"},"type":"suite","time":23}
+{"test":{"id":3,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/detector_model_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":23}
+{"suite":{"id":4,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/detector_worker_test.dart"},"type":"suite","time":25}
+{"test":{"id":5,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/detector_worker_test.dart","suiteID":4,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":25}
+{"suite":{"id":6,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"suite","time":26}
+{"test":{"id":7,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart","suiteID":6,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":26}
+{"suite":{"id":8,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart"},"type":"suite","time":27}
+{"test":{"id":9,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart","suiteID":8,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":27}
+{"suite":{"id":10,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"suite","time":33}
+{"test":{"id":11,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart","suiteID":10,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":33}
+{"count":29,"time":39,"type":"allSuites"}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7401}
+{"group":{"id":12,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":9,"line":null,"column":null,"url":null},"type":"group","time":7416}
+{"test":{"id":13,"name":"canonical categories produce navigation focused messages","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":57,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7418}
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7437}
+{"group":{"id":14,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":7438}
+{"test":{"id":15,"name":"every open-vocabulary prompt maps to a guidance category","suiteID":2,"groupIDs":[14],"metadata":{"skip":false,"skipReason":null},"line":9,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/detector_model_test.dart"},"type":"testStart","time":7439}
+{"testID":13,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7524}
+{"test":{"id":16,"name":"concise ahead, left, right and unknown messages omit numeric distance","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":97,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7526}
+{"testID":15,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7538}
+{"test":{"id":17,"name":"model contracts derive tensor shapes from labels","suiteID":2,"groupIDs":[14],"metadata":{"skip":false,"skipReason":null},"line":31,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/detector_model_test.dart"},"type":"testStart","time":7543}
+{"testID":16,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7546}
+{"test":{"id":18,"name":"identical warnings suppressed until three seconds","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":125,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7548}
+{"testID":18,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7564}
+{"test":{"id":19,"name":"a more urgent warning interrupts immediately","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":137,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7567}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7570}
+{"test":{"id":20,"name":"decoder reads stairs from an open-vocabulary output","suiteID":2,"groupIDs":[14],"metadata":{"skip":false,"skipReason":null},"line":38,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/detector_model_test.dart"},"type":"testStart","time":7576}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7581}
+{"test":{"id":21,"name":"switching to a different, no-more-urgent obstacle waits for the minimum gap instead of bombarding the user","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":153,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7583}
+{"testID":21,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7596}
+{"test":{"id":22,"name":"null produces no request or fake message","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":178,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7597}
+{"testID":22,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7608}
+{"test":{"id":23,"name":"service speaks one selected warning and suppresses repeated frames","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":185,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7610}
+{"testID":23,"messageType":"print","message":"Audio Guidance:","type":"print","time":7651}
+{"testID":23,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":7652}
+{"testID":20,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7662}
+{"test":{"id":24,"name":"planar buffer holds the same pixels as the interleaved one","suiteID":2,"groupIDs":[14],"metadata":{"skip":false,"skipReason":null},"line":63,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/detector_model_test.dart"},"type":"testStart","time":7664}
+{"testID":23,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7669}
+{"test":{"id":25,"name":"initialization retains latest decision instead of a queue","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":201,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7674}
+{"testID":25,"messageType":"print","message":"Audio Guidance:","type":"print","time":7687}
+{"testID":25,"messageType":"print","message":"\"Chair ahead, nearby\"","type":"print","time":7691}
+{"testID":25,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7701}
+{"test":{"id":26,"name":"pause prevents pending speech; resume permits fresh warning","suiteID":0,"groupIDs":[12],"metadata":{"skip":false,"skipReason":null},"line":211,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/audio_guidance_service_test.dart"},"type":"testStart","time":7703}
+{"testID":26,"messageType":"print","message":"Audio Guidance:","type":"print","time":7721}
+{"testID":26,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":7722}
+{"testID":26,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7727}
+{"suite":{"id":27,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_coordinator_test.dart"},"type":"suite","time":7866}
+{"test":{"id":28,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_coordinator_test.dart","suiteID":27,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":7866}
+{"testID":24,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7889}
+{"suite":{"id":29,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_diagnostics_test.dart"},"type":"suite","time":7979}
+{"test":{"id":30,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_diagnostics_test.dart","suiteID":29,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":7979}
+{"testID":5,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":8353}
+{"group":{"id":31,"suiteID":4,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":8355}
+{"test":{"id":32,"name":"processor initialized once, snapshots transferred, overlap rejected, close waits","suiteID":4,"groupIDs":[31],"metadata":{"skip":false,"skipReason":null},"line":34,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/detector_worker_test.dart"},"type":"testStart","time":8355}
+{"testID":32,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8499}
+{"test":{"id":33,"name":"initialization and per-frame errors complete futures without hanging","suiteID":4,"groupIDs":[31],"metadata":{"skip":false,"skipReason":null},"line":51,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/detector_worker_test.dart"},"type":"testStart","time":8501}
+{"testID":33,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8530}
+{"suite":{"id":34,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/haptic_warning_service_test.dart"},"type":"suite","time":8610}
+{"test":{"id":35,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/haptic_warning_service_test.dart","suiteID":34,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":8611}
+{"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9157}
+{"group":{"id":36,"suiteID":6,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":8,"line":null,"column":null,"url":null},"type":"group","time":9158}
+{"test":{"id":37,"name":"pinhole formula uses physical height and pixels","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":32,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9159}
+{"testID":37,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9225}
+{"test":{"id":38,"name":"each distance input rejects invalid values","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":42,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9227}
+{"testID":38,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9241}
+{"test":{"id":39,"name":"coordinator uses upright height and sets estimated proximity","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":72,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9243}
+{"testID":39,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9272}
+{"test":{"id":40,"name":"unavailable states have null distance and unknown proximity","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":78,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9273}
+{"testID":40,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9288}
+{"test":{"id":41,"name":"box cut off by the frame edge gives a safe upper bound","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":100,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9290}
+{"testID":41,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9305}
+{"test":{"id":42,"name":"ground contact covers classes without a reference height","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":110,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9306}
+{"testID":42,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9322}
+{"test":{"id":43,"name":"proximity boundaries and invalid distances","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":140,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9323}
+{"testID":43,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9334}
+{"test":{"id":44,"name":"calibration defensively copies heights and rejects invalid inputs","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":149,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/distance_integration_test.dart"},"type":"testStart","time":9338}
+{"testID":44,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9354}
+{"suite":{"id":45,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart"},"type":"suite","time":9445}
+{"test":{"id":46,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart","suiteID":45,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":9446}
+{"testID":9,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9913}
+{"group":{"id":47,"suiteID":8,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":9913}
+{"test":{"id":48,"name":"outside vehicle cannot mask eligible chair; original scores retained","suiteID":8,"groupIDs":[47],"metadata":{"skip":false,"skipReason":null},"line":23,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart"},"type":"testStart","time":9914}
+{"testID":48,"messageType":"print","message":"Navigation Zone:","type":"print","time":10052}
+{"testID":48,"messageType":"print","message":"Object: chair","type":"print","time":10053}
+{"testID":48,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10057}
+{"testID":48,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10058}
+{"testID":48,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10059}
+{"testID":48,"messageType":"print","message":"","type":"print","time":10060}
+{"testID":48,"messageType":"print","message":"Object: vehicle","type":"print","time":10061}
+{"testID":48,"messageType":"print","message":"Horizontal position: left","type":"print","time":10062}
+{"testID":48,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":10063}
+{"testID":48,"messageType":"print","message":"Navigation relevance: low","type":"print","time":10066}
+{"testID":48,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10067}
+{"testID":48,"messageType":"print","message":"Obstacle: chair","type":"print","time":10067}
+{"testID":48,"messageType":"print","message":"History: unknown","type":"print","time":10068}
+{"testID":48,"messageType":"print","message":"State: unknown","type":"print","time":10079}
+{"testID":48,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10080}
+{"testID":48,"messageType":"print","message":"Audio: allowed","type":"print","time":10081}
+{"testID":48,"messageType":"print","message":"Audio Guidance:","type":"print","time":10084}
+{"testID":48,"messageType":"print","message":"\"Chair ahead\"","type":"print","time":10085}
+{"testID":48,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10085}
+{"test":{"id":49,"name":"multiple eligible candidates use existing weights and confidence tie break","suiteID":8,"groupIDs":[47],"metadata":{"skip":false,"skipReason":null},"line":50,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart"},"type":"testStart","time":10086}
+{"testID":49,"messageType":"print","message":"Navigation Zone:","type":"print","time":10102}
+{"testID":49,"messageType":"print","message":"Object: bicycle","type":"print","time":10102}
+{"testID":49,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10103}
+{"testID":49,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10104}
+{"testID":49,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10105}
+{"testID":49,"messageType":"print","message":"","type":"print","time":10110}
+{"testID":49,"messageType":"print","message":"Object: chair","type":"print","time":10111}
+{"testID":49,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10112}
+{"testID":49,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10112}
+{"testID":49,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10115}
+{"testID":49,"messageType":"print","message":"","type":"print","time":10115}
+{"testID":49,"messageType":"print","message":"Object: person","type":"print","time":10115}
+{"testID":49,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10116}
+{"testID":49,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10117}
+{"testID":49,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10118}
+{"testID":49,"messageType":"print","message":"","type":"print","time":10118}
+{"testID":49,"messageType":"print","message":"Object: vehicle","type":"print","time":10119}
+{"testID":49,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10119}
+{"testID":49,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10120}
+{"testID":49,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10124}
+{"testID":49,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10124}
+{"testID":49,"messageType":"print","message":"Obstacle: vehicle","type":"print","time":10125}
+{"testID":49,"messageType":"print","message":"History: unknown","type":"print","time":10125}
+{"testID":49,"messageType":"print","message":"State: unknown","type":"print","time":10125}
+{"testID":49,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10125}
+{"testID":49,"messageType":"print","message":"Audio: allowed","type":"print","time":10126}
+{"testID":49,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10126}
+{"test":{"id":50,"name":"no eligible candidate yields no decision or warning","suiteID":8,"groupIDs":[47],"metadata":{"skip":false,"skipReason":null},"line":75,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart"},"type":"testStart","time":10127}
+{"testID":50,"messageType":"print","message":"Navigation Zone:","type":"print","time":10141}
+{"testID":50,"messageType":"print","message":"none","type":"print","time":10142}
+{"testID":50,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10143}
+{"testID":50,"messageType":"print","message":"Obstacle: none","type":"print","time":10145}
+{"testID":50,"messageType":"print","message":"History: ","type":"print","time":10150}
+{"testID":50,"messageType":"print","message":"State: unknown","type":"print","time":10151}
+{"testID":50,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10152}
+{"testID":50,"messageType":"print","message":"Audio: suppressed","type":"print","time":10152}
+{"testID":50,"messageType":"print","message":"Navigation Zone:","type":"print","time":10153}
+{"testID":50,"messageType":"print","message":"Object: person","type":"print","time":10154}
+{"testID":50,"messageType":"print","message":"Horizontal position: right","type":"print","time":10156}
+{"testID":50,"messageType":"print","message":"Zone: right zone (outside corridor)","type":"print","time":10161}
+{"testID":50,"messageType":"print","message":"Navigation relevance: low","type":"print","time":10163}
+{"testID":50,"messageType":"print","message":"","type":"print","time":10163}
+{"testID":50,"messageType":"print","message":"Object: vehicle","type":"print","time":10167}
+{"testID":50,"messageType":"print","message":"Horizontal position: left","type":"print","time":10167}
+{"testID":50,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":10168}
+{"testID":50,"messageType":"print","message":"Navigation relevance: low","type":"print","time":10169}
+{"testID":50,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10173}
+{"test":{"id":51,"name":"unknown proximity remains valid across category switches","suiteID":8,"groupIDs":[47],"metadata":{"skip":false,"skipReason":null},"line":104,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart"},"type":"testStart","time":10177}
+{"testID":51,"messageType":"print","message":"Navigation Zone:","type":"print","time":10195}
+{"testID":51,"messageType":"print","message":"Object: chair","type":"print","time":10196}
+{"testID":51,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10196}
+{"testID":51,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10197}
+{"testID":51,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10199}
+{"testID":51,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10205}
+{"testID":51,"messageType":"print","message":"Obstacle: chair","type":"print","time":10206}
+{"testID":51,"messageType":"print","message":"History: unknown","type":"print","time":10207}
+{"testID":51,"messageType":"print","message":"State: unknown","type":"print","time":10208}
+{"testID":51,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10208}
+{"testID":51,"messageType":"print","message":"Audio: allowed","type":"print","time":10210}
+{"testID":51,"messageType":"print","message":"Audio Guidance:","type":"print","time":10220}
+{"testID":51,"messageType":"print","message":"\"Chair ahead\"","type":"print","time":10221}
+{"testID":51,"messageType":"print","message":"Navigation Zone:","type":"print","time":10221}
+{"testID":51,"messageType":"print","message":"Object: vehicle","type":"print","time":10222}
+{"testID":51,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10225}
+{"testID":51,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10225}
+{"testID":51,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10226}
+{"testID":51,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10227}
+{"testID":51,"messageType":"print","message":"Obstacle: vehicle","type":"print","time":10229}
+{"testID":51,"messageType":"print","message":"History: unknown","type":"print","time":10229}
+{"testID":51,"messageType":"print","message":"State: unknown","type":"print","time":10231}
+{"testID":51,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10232}
+{"testID":51,"messageType":"print","message":"Audio: allowed","type":"print","time":10233}
+{"testID":51,"messageType":"print","message":"Audio Guidance:","type":"print","time":10234}
+{"testID":51,"messageType":"print","message":"\"Vehicle ahead\"","type":"print","time":10235}
+{"testID":51,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10239}
+{"test":{"id":52,"name":"corridor boundaries are inclusive and adjacent outside centres rejected","suiteID":8,"groupIDs":[47],"metadata":{"skip":false,"skipReason":null},"line":127,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/eligible_guidance_selection_test.dart"},"type":"testStart","time":10240}
+{"testID":52,"messageType":"print","message":"Navigation Zone:","type":"print","time":10252}
+{"testID":52,"messageType":"print","message":"Object: chair","type":"print","time":10256}
+{"testID":52,"messageType":"print","message":"Horizontal position: left","type":"print","time":10256}
+{"testID":52,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":10257}
+{"testID":52,"messageType":"print","message":"Navigation relevance: low","type":"print","time":10257}
+{"testID":52,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10258}
+{"testID":52,"messageType":"print","message":"Obstacle: none","type":"print","time":10259}
+{"testID":52,"messageType":"print","message":"History: ","type":"print","time":10259}
+{"testID":52,"messageType":"print","message":"State: unknown","type":"print","time":10260}
+{"testID":52,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10262}
+{"testID":52,"messageType":"print","message":"Audio: suppressed","type":"print","time":10267}
+{"testID":52,"messageType":"print","message":"Navigation Zone:","type":"print","time":10268}
+{"testID":52,"messageType":"print","message":"Object: chair","type":"print","time":10269}
+{"testID":52,"messageType":"print","message":"Horizontal position: left","type":"print","time":10269}
+{"testID":52,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10271}
+{"testID":52,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10272}
+{"testID":52,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10273}
+{"testID":52,"messageType":"print","message":"Obstacle: chair","type":"print","time":10282}
+{"testID":52,"messageType":"print","message":"History: unknown","type":"print","time":10283}
+{"testID":52,"messageType":"print","message":"State: unknown","type":"print","time":10283}
+{"testID":52,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10283}
+{"testID":52,"messageType":"print","message":"Audio: allowed","type":"print","time":10285}
+{"testID":52,"messageType":"print","message":"Audio Guidance:","type":"print","time":10287}
+{"testID":52,"messageType":"print","message":"\"Chair left\"","type":"print","time":10287}
+{"testID":52,"messageType":"print","message":"Navigation Zone:","type":"print","time":10291}
+{"testID":52,"messageType":"print","message":"Object: chair","type":"print","time":10292}
+{"testID":52,"messageType":"print","message":"Horizontal position: right","type":"print","time":10294}
+{"testID":52,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10294}
+{"testID":52,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10295}
+{"testID":52,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10295}
+{"testID":52,"messageType":"print","message":"Obstacle: chair","type":"print","time":10296}
+{"testID":52,"messageType":"print","message":"History: unknown","type":"print","time":10297}
+{"testID":52,"messageType":"print","message":"State: unknown","type":"print","time":10297}
+{"testID":52,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10298}
+{"testID":52,"messageType":"print","message":"Audio: allowed","type":"print","time":10298}
+{"testID":52,"messageType":"print","message":"Audio Guidance:","type":"print","time":10299}
+{"testID":52,"messageType":"print","message":"\"Chair right\"","type":"print","time":10299}
+{"testID":52,"messageType":"print","message":"Navigation Zone:","type":"print","time":10300}
+{"testID":52,"messageType":"print","message":"Object: chair","type":"print","time":10302}
+{"testID":52,"messageType":"print","message":"Horizontal position: right","type":"print","time":10303}
+{"testID":52,"messageType":"print","message":"Zone: right zone (outside corridor)","type":"print","time":10304}
+{"testID":52,"messageType":"print","message":"Navigation relevance: low","type":"print","time":10306}
+{"testID":52,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10307}
+{"testID":52,"messageType":"print","message":"Obstacle: none","type":"print","time":10308}
+{"testID":52,"messageType":"print","message":"History: ","type":"print","time":10309}
+{"testID":52,"messageType":"print","message":"State: unknown","type":"print","time":10310}
+{"testID":52,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":10311}
+{"testID":52,"messageType":"print","message":"Audio: suppressed","type":"print","time":10311}
+{"testID":52,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10315}
+{"suite":{"id":53,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart"},"type":"suite","time":10395}
+{"test":{"id":54,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart","suiteID":53,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":10395}
+{"testID":11,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":10552}
+{"group":{"id":55,"suiteID":10,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":9,"line":null,"column":null,"url":null},"type":"group","time":10553}
+{"test":{"id":56,"name":"interrupted confirmation is not reported as unavailable audio","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":69,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10554}
+{"testID":56,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10663}
+{"test":{"id":57,"name":"voice service errors leave controls available without dispatching commands","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":87,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10664}
+{"testID":57,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10694}
+{"test":{"id":58,"name":"startup confirmation waits for microphone to finish","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":109,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10696}
+{"testID":58,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10727}
+{"test":{"id":59,"name":"start and stop expose truthful accessible states and release camera","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":127,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10728}
+{"testID":59,"messageType":"print","message":"Navigation Zone:","type":"print","time":10790}
+{"testID":59,"messageType":"print","message":"Object: person","type":"print","time":10791}
+{"testID":59,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10791}
+{"testID":59,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10792}
+{"testID":59,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10793}
+{"testID":59,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10793}
+{"testID":59,"messageType":"print","message":"Obstacle: person","type":"print","time":10797}
+{"testID":59,"messageType":"print","message":"History: nearby","type":"print","time":10799}
+{"testID":59,"messageType":"print","message":"State: unknown","type":"print","time":10800}
+{"testID":59,"messageType":"print","message":"Risk: YELLOW","type":"print","time":10800}
+{"testID":59,"messageType":"print","message":"Audio: allowed","type":"print","time":10804}
+{"testID":59,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10804}
+{"test":{"id":60,"name":"quick stop before mounting and camera errors remain recoverable","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":163,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10805}
+{"testID":60,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10818}
+{"test":{"id":61,"name":"audio preferences validate rates and mute warnings and confirmations","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":182,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10819}
+{"testID":61,"messageType":"print","message":"Audio Guidance:","type":"print","time":10843}
+{"testID":61,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":10844}
+{"testID":61,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10850}
+{"test":{"id":62,"name":"microphone use and background state suppress audio but keep manual stop","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":207,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10852}
+{"testID":62,"messageType":"print","message":"Navigation Zone:","type":"print","time":10863}
+{"testID":62,"messageType":"print","message":"Object: person","type":"print","time":10864}
+{"testID":62,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":10867}
+{"testID":62,"messageType":"print","message":"Zone: walking corridor","type":"print","time":10867}
+{"testID":62,"messageType":"print","message":"Navigation relevance: high","type":"print","time":10868}
+{"testID":62,"messageType":"print","message":"Temporal Guidance:","type":"print","time":10869}
+{"testID":62,"messageType":"print","message":"Obstacle: person","type":"print","time":10872}
+{"testID":62,"messageType":"print","message":"History: nearby","type":"print","time":10873}
+{"testID":62,"messageType":"print","message":"State: unknown","type":"print","time":10873}
+{"testID":62,"messageType":"print","message":"Risk: YELLOW","type":"print","time":10873}
+{"testID":62,"messageType":"print","message":"Audio: allowed","type":"print","time":10877}
+{"testID":62,"messageType":"print","message":"Audio Guidance:","type":"print","time":10883}
+{"testID":62,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":10884}
+{"testID":62,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10890}
+{"test":{"id":63,"name":"parses explicit voice commands and short aliases","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":234,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10891}
+{"testID":63,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10906}
+{"test":{"id":64,"name":"voice session releases audio before dispatch; late cancelled result ignored","suiteID":10,"groupIDs":[55],"metadata":{"skip":false,"skipReason":null},"line":251,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/frontend_controller_test.dart"},"type":"testStart","time":10909}
+{"testID":64,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":10931}
+{"suite":{"id":65,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"suite","time":11014}
+{"test":{"id":66,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart","suiteID":65,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":11014}
+{"testID":28,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":11248}
+{"group":{"id":67,"suiteID":27,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":11249}
+{"test":{"id":68,"name":"filters irrelevant classes without mutating detections","suiteID":27,"groupIDs":[67],"metadata":{"skip":false,"skipReason":null},"line":20,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_coordinator_test.dart"},"type":"testStart","time":11249}
+{"testID":68,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":11355}
+{"test":{"id":69,"name":"uses existing position boundaries","suiteID":27,"groupIDs":[67],"metadata":{"skip":false,"skipReason":null},"line":33,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_coordinator_test.dart"},"type":"testStart","time":11355}
+{"testID":69,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":11368}
+{"test":{"id":70,"name":"empty frame does not retain previous observations","suiteID":27,"groupIDs":[67],"metadata":{"skip":false,"skipReason":null},"line":59,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_coordinator_test.dart"},"type":"testStart","time":11369}
+{"testID":70,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":11383}
+{"test":{"id":71,"name":"distance remains explicitly unknown and uncalibrated","suiteID":27,"groupIDs":[67],"metadata":{"skip":false,"skipReason":null},"line":71,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_coordinator_test.dart"},"type":"testStart","time":11384}
+{"testID":71,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":11400}
+{"suite":{"id":72,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"suite","time":11466}
+{"test":{"id":73,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart","suiteID":72,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":11466}
+{"testID":30,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":11994}
+{"group":{"id":74,"suiteID":29,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":11995}
+{"test":{"id":75,"name":"complete cycle includes selected observation and actual audio message","suiteID":29,"groupIDs":[74],"metadata":{"skip":false,"skipReason":null},"line":35,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_diagnostics_test.dart"},"type":"testStart","time":11996}
+{"testID":75,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12066}
+{"test":{"id":76,"name":"identical suppressed frames produce no repeated cycle","suiteID":29,"groupIDs":[74],"metadata":{"skip":false,"skipReason":null},"line":57,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_diagnostics_test.dart"},"type":"testStart","time":12067}
+{"testID":76,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12082}
+{"test":{"id":77,"name":"class position and proximity changes produce diagnostics","suiteID":29,"groupIDs":[74],"metadata":{"skip":false,"skipReason":null},"line":69,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_diagnostics_test.dart"},"type":"testStart","time":12083}
+{"testID":77,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12094}
+{"test":{"id":78,"name":"none transition logs once without a fake message","suiteID":29,"groupIDs":[74],"metadata":{"skip":false,"skipReason":null},"line":91,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/guidance_diagnostics_test.dart"},"type":"testStart","time":12096}
+{"testID":78,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12110}
+{"suite":{"id":79,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"suite","time":12190}
+{"test":{"id":80,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart","suiteID":79,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":12191}
+{"testID":35,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":12672}
+{"group":{"id":81,"suiteID":34,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":12673}
+{"test":{"id":82,"name":"haptics opt in, urgent only, with duplicate suppression","suiteID":34,"groupIDs":[81],"metadata":{"skip":false,"skipReason":null},"line":7,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/haptic_warning_service_test.dart"},"type":"testStart","time":12674}
+{"testID":82,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12754}
+{"suite":{"id":83,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/samsung_person_calibration_test.dart"},"type":"suite","time":12825}
+{"test":{"id":84,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/samsung_person_calibration_test.dart","suiteID":83,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":12826}
+{"testID":46,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":13361}
+{"group":{"id":85,"suiteID":45,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":13362}
+{"test":{"id":86,"name":"multiple observations produce one higher-risk decision","suiteID":45,"groupIDs":[85],"metadata":{"skip":false,"skipReason":null},"line":40,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart"},"type":"testStart","time":13363}
+{"testID":86,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13446}
+{"test":{"id":87,"name":"empty current frame replaces previous decision with none","suiteID":45,"groupIDs":[85],"metadata":{"skip":false,"skipReason":null},"line":49,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart"},"type":"testStart","time":13447}
+{"testID":87,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13458}
+{"test":{"id":88,"name":"unsupported class remains rankable without fake distance","suiteID":45,"groupIDs":[85],"metadata":{"skip":false,"skipReason":null},"line":53,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart"},"type":"testStart","time":13461}
+{"testID":88,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13473}
+{"test":{"id":89,"name":"uncalibrated person uses object and position scores","suiteID":45,"groupIDs":[85],"metadata":{"skip":false,"skipReason":null},"line":63,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart"},"type":"testStart","time":13474}
+{"testID":89,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13488}
+{"test":{"id":90,"name":"calibrated person proximity contributes to score","suiteID":45,"groupIDs":[85],"metadata":{"skip":false,"skipReason":null},"line":71,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/live_priority_integration_test.dart"},"type":"testStart","time":13490}
+{"testID":90,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13504}
+{"suite":{"id":91,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"suite","time":13585}
+{"test":{"id":92,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart","suiteID":91,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":13585}
+{"testID":54,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":14069}
+{"group":{"id":93,"suiteID":53,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":14070}
+{"test":{"id":94,"name":"middle, far left and far right use upright image geometry","suiteID":53,"groupIDs":[93],"metadata":{"skip":false,"skipReason":null},"line":37,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart"},"type":"testStart","time":14070}
+{"testID":94,"messageType":"print","message":"Navigation Zone:","type":"print","time":14167}
+{"testID":94,"messageType":"print","message":"Object: person","type":"print","time":14167}
+{"testID":94,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":14168}
+{"testID":94,"messageType":"print","message":"Zone: walking corridor","type":"print","time":14170}
+{"testID":94,"messageType":"print","message":"Navigation relevance: high","type":"print","time":14174}
+{"testID":94,"messageType":"print","message":"Navigation Zone:","type":"print","time":14175}
+{"testID":94,"messageType":"print","message":"Object: person","type":"print","time":14175}
+{"testID":94,"messageType":"print","message":"Horizontal position: left","type":"print","time":14176}
+{"testID":94,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":14177}
+{"testID":94,"messageType":"print","message":"Navigation relevance: low","type":"print","time":14178}
+{"testID":94,"messageType":"print","message":"Navigation Zone:","type":"print","time":14178}
+{"testID":94,"messageType":"print","message":"Object: person","type":"print","time":14179}
+{"testID":94,"messageType":"print","message":"Horizontal position: right","type":"print","time":14182}
+{"testID":94,"messageType":"print","message":"Zone: right zone (outside corridor)","type":"print","time":14183}
+{"testID":94,"messageType":"print","message":"Navigation relevance: low","type":"print","time":14183}
+{"testID":94,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14184}
+{"test":{"id":95,"name":"corridor boundaries inclusive and image edges remain side zones","suiteID":53,"groupIDs":[93],"metadata":{"skip":false,"skipReason":null},"line":47,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart"},"type":"testStart","time":14185}
+{"testID":95,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14198}
+{"test":{"id":96,"name":"configured corridor and invalid configuration/geometry","suiteID":53,"groupIDs":[93],"metadata":{"skip":false,"skipReason":null},"line":77,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart"},"type":"testStart","time":14199}
+{"testID":96,"messageType":"print","message":"Navigation Zone:","type":"print","time":14215}
+{"testID":96,"messageType":"print","message":"Object: person","type":"print","time":14215}
+{"testID":96,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":14216}
+{"testID":96,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":14217}
+{"testID":96,"messageType":"print","message":"Navigation relevance: low","type":"print","time":14221}
+{"testID":96,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14221}
+{"test":{"id":97,"name":"side observations retained; corridor entry raises relevance","suiteID":53,"groupIDs":[93],"metadata":{"skip":false,"skipReason":null},"line":112,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart"},"type":"testStart","time":14223}
+{"testID":97,"messageType":"print","message":"Navigation Zone:","type":"print","time":14237}
+{"testID":97,"messageType":"print","message":"Object: person","type":"print","time":14238}
+{"testID":97,"messageType":"print","message":"Horizontal position: left","type":"print","time":14239}
+{"testID":97,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":14240}
+{"testID":97,"messageType":"print","message":"Navigation relevance: low","type":"print","time":14246}
+{"testID":97,"messageType":"print","message":"Navigation Zone:","type":"print","time":14246}
+{"testID":97,"messageType":"print","message":"Object: person","type":"print","time":14246}
+{"testID":97,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":14247}
+{"testID":97,"messageType":"print","message":"Zone: walking corridor","type":"print","time":14247}
+{"testID":97,"messageType":"print","message":"Navigation relevance: high","type":"print","time":14248}
+{"testID":97,"messageType":"print","message":"Navigation Zone:","type":"print","time":14248}
+{"testID":97,"messageType":"print","message":"none","type":"print","time":14248}
+{"testID":97,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14249}
+{"test":{"id":98,"name":"live audio suppressed on sides and eligible after corridor entry","suiteID":53,"groupIDs":[93],"metadata":{"skip":false,"skipReason":null},"line":136,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/navigation_zone_service_test.dart"},"type":"testStart","time":14250}
+{"testID":98,"messageType":"print","message":"Navigation Zone:","type":"print","time":14299}
+{"testID":98,"messageType":"print","message":"Object: person","type":"print","time":14303}
+{"testID":98,"messageType":"print","message":"Horizontal position: left","type":"print","time":14303}
+{"testID":98,"messageType":"print","message":"Zone: left zone (outside corridor)","type":"print","time":14304}
+{"testID":98,"messageType":"print","message":"Navigation relevance: low","type":"print","time":14305}
+{"testID":98,"messageType":"print","message":"Temporal Guidance:","type":"print","time":14309}
+{"testID":98,"messageType":"print","message":"Obstacle: none","type":"print","time":14309}
+{"testID":98,"messageType":"print","message":"History: ","type":"print","time":14310}
+{"testID":98,"messageType":"print","message":"State: unknown","type":"print","time":14312}
+{"testID":98,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":14315}
+{"testID":98,"messageType":"print","message":"Audio: suppressed","type":"print","time":14316}
+{"testID":98,"messageType":"print","message":"Navigation Zone:","type":"print","time":14327}
+{"testID":98,"messageType":"print","message":"Object: person","type":"print","time":14328}
+{"testID":98,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":14329}
+{"testID":98,"messageType":"print","message":"Zone: walking corridor","type":"print","time":14330}
+{"testID":98,"messageType":"print","message":"Navigation relevance: high","type":"print","time":14333}
+{"testID":98,"messageType":"print","message":"Temporal Guidance:","type":"print","time":14340}
+{"testID":98,"messageType":"print","message":"Obstacle: person","type":"print","time":14340}
+{"testID":98,"messageType":"print","message":"History: unknown","type":"print","time":14340}
+{"testID":98,"messageType":"print","message":"State: unknown","type":"print","time":14340}
+{"testID":98,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":14340}
+{"testID":98,"messageType":"print","message":"Audio: allowed","type":"print","time":14343}
+{"testID":98,"messageType":"print","message":"Audio Guidance:","type":"print","time":14344}
+{"testID":98,"messageType":"print","message":"\"Person ahead\"","type":"print","time":14346}
+{"testID":98,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14349}
+{"suite":{"id":99,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"suite","time":14423}
+{"test":{"id":100,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart","suiteID":99,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":14423}
+{"testID":66,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":14758}
+{"group":{"id":101,"suiteID":65,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":10,"line":null,"column":null,"url":null},"type":"group","time":14759}
+{"test":{"id":102,"name":"person flows into canonical person guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14759}
+{"testID":102,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14828}
+{"test":{"id":103,"name":"chair flows into canonical chair guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14861}
+{"testID":103,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14908}
+{"test":{"id":104,"name":"dining table flows into canonical table guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14910}
+{"testID":104,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14920}
+{"test":{"id":105,"name":"bicycle flows into canonical bicycle guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14922}
+{"testID":105,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14931}
+{"test":{"id":106,"name":"car flows into canonical vehicle guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14932}
+{"testID":106,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14943}
+{"test":{"id":107,"name":"bus flows into canonical vehicle guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14944}
+{"testID":107,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14953}
+{"test":{"id":108,"name":"truck flows into canonical vehicle guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14954}
+{"testID":108,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14963}
+{"test":{"id":109,"name":"motorcycle flows into canonical vehicle guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":36,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14965}
+{"testID":109,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14973}
+{"test":{"id":110,"name":"unrelated COCO and unvalidated proposal categories never enter guidance","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":66,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14975}
+{"testID":110,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14985}
+{"test":{"id":111,"name":"vehicle priority and canonical warning remain consistent","suiteID":65,"groupIDs":[101],"metadata":{"skip":false,"skipReason":null},"line":90,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_category_integration_test.dart"},"type":"testStart","time":14987}
+{"testID":111,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15000}
+{"suite":{"id":112,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/voice_application_controls_test.dart"},"type":"suite","time":15083}
+{"test":{"id":113,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/voice_application_controls_test.dart","suiteID":112,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":15083}
+{"testID":73,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":15345}
+{"group":{"id":114,"suiteID":72,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":7,"line":null,"column":null,"url":null},"type":"group","time":15346}
+{"test":{"id":115,"name":"higher additive risk wins over higher confidence","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":32,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15346}
+{"testID":115,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15407}
+{"test":{"id":116,"name":"empty list returns null","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":51,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15408}
+{"testID":116,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15446}
+{"test":{"id":117,"name":"unknown proximity contributes zero","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":54,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15447}
+{"testID":117,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15457}
+{"test":{"id":118,"name":"same score uses confidence as tie breaker","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":58,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15458}
+{"testID":118,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15468}
+{"test":{"id":119,"name":"invalid observations return null and are skipped","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":64,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15469}
+{"testID":119,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15476}
+{"test":{"id":120,"name":"supported COCO labels retain intended object weights","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":70,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15476}
+{"testID":120,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15487}
+{"test":{"id":121,"name":"exact score and confidence ties preserve first observation","suiteID":72,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":93,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/obstacle_priority_service_test.dart"},"type":"testStart","time":15488}
+{"testID":121,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":15496}
+{"suite":{"id":122,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"suite","time":15559}
+{"test":{"id":123,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart","suiteID":122,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":15560}
+{"testID":80,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":16507}
+{"group":{"id":124,"suiteID":79,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":7,"line":null,"column":null,"url":null},"type":"group","time":16508}
+{"test":{"id":125,"name":"completed frame records are emitted once; TTS and drops never replay them","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":23,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":16509}
+{"testID":84,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":16939}
+{"group":{"id":126,"suiteID":83,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":16940}
+{"test":{"id":127,"name":"Samsung profile estimates person distance from upright pixels","suiteID":83,"groupIDs":[126],"metadata":{"skip":false,"skipReason":null},"line":33,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/samsung_person_calibration_test.dart"},"type":"testStart","time":16940}
+{"testID":127,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":17001}
+{"test":{"id":128,"name":"unsupported chair remains unknown","suiteID":83,"groupIDs":[126],"metadata":{"skip":false,"skipReason":null},"line":43,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/samsung_person_calibration_test.dart"},"type":"testStart","time":17002}
+{"testID":128,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":17010}
+{"test":{"id":129,"name":"missing calibration remains unknown","suiteID":83,"groupIDs":[126],"metadata":{"skip":false,"skipReason":null},"line":49,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/samsung_person_calibration_test.dart"},"type":"testStart","time":17011}
+{"testID":129,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":17019}
+{"test":{"id":130,"name":"calibrated proximity boundaries remain unchanged","suiteID":83,"groupIDs":[126],"metadata":{"skip":false,"skipReason":null},"line":55,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/samsung_person_calibration_test.dart"},"type":"testStart","time":17019}
+{"testID":130,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":17027}
+{"suite":{"id":131,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/services/yolo_frame_processor_test.dart"},"type":"suite","time":17305}
+{"test":{"id":132,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/services/yolo_frame_processor_test.dart","suiteID":131,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":17305}
+{"testID":125,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19072}
+{"test":{"id":133,"name":"superseded audio retains its original frame and only latest request speaks","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":67,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":19073}
+{"testID":92,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":19149}
+{"group":{"id":134,"suiteID":91,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":12,"line":null,"column":null,"url":null},"type":"group","time":19150}
+{"test":{"id":135,"name":"stationary approvals retain the three-second audio cooldown","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":74,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19150}
+{"testID":135,"messageType":"print","message":"Navigation Zone:","type":"print","time":19260}
+{"testID":135,"messageType":"print","message":"Object: person","type":"print","time":19262}
+{"testID":135,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":19265}
+{"testID":135,"messageType":"print","message":"Zone: walking corridor","type":"print","time":19267}
+{"testID":135,"messageType":"print","message":"Navigation relevance: high","type":"print","time":19269}
+{"testID":135,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19270}
+{"testID":135,"messageType":"print","message":"Obstacle: person","type":"print","time":19271}
+{"testID":135,"messageType":"print","message":"History: nearby","type":"print","time":19272}
+{"testID":135,"messageType":"print","message":"State: unknown","type":"print","time":19273}
+{"testID":135,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19274}
+{"testID":135,"messageType":"print","message":"Audio: allowed","type":"print","time":19275}
+{"testID":135,"messageType":"print","message":"Audio Guidance:","type":"print","time":19276}
+{"testID":135,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":19282}
+{"testID":135,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19283}
+{"testID":135,"messageType":"print","message":"Obstacle: person","type":"print","time":19285}
+{"testID":135,"messageType":"print","message":"History: nearby → nearby → nearby","type":"print","time":19346}
+{"testID":135,"messageType":"print","message":"State: stationary","type":"print","time":19348}
+{"testID":135,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19348}
+{"testID":135,"messageType":"print","message":"Audio: allowed","type":"print","time":19349}
+{"testID":135,"messageType":"print","message":"Audio Guidance:","type":"print","time":19349}
+{"testID":135,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":19350}
+{"testID":135,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19351}
+{"test":{"id":136,"name":"far nearby very close is approaching and allowed red risk","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":101,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19353}
+{"testID":136,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19641}
+{"testID":136,"messageType":"print","message":"Obstacle: person","type":"print","time":19641}
+{"testID":136,"messageType":"print","message":"History: far","type":"print","time":19641}
+{"testID":136,"messageType":"print","message":"State: unknown","type":"print","time":19642}
+{"testID":136,"messageType":"print","message":"Risk: GREEN","type":"print","time":19642}
+{"testID":136,"messageType":"print","message":"Audio: allowed","type":"print","time":19642}
+{"testID":136,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19642}
+{"testID":136,"messageType":"print","message":"Obstacle: person","type":"print","time":19643}
+{"testID":136,"messageType":"print","message":"History: far → nearby","type":"print","time":19643}
+{"testID":136,"messageType":"print","message":"State: unknown","type":"print","time":19643}
+{"testID":136,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19644}
+{"testID":136,"messageType":"print","message":"Audio: allowed","type":"print","time":19645}
+{"testID":136,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19646}
+{"testID":136,"messageType":"print","message":"Obstacle: person","type":"print","time":19646}
+{"testID":136,"messageType":"print","message":"History: far → nearby → very close","type":"print","time":19646}
+{"testID":136,"messageType":"print","message":"State: approaching","type":"print","time":19646}
+{"testID":136,"messageType":"print","message":"Risk: RED","type":"print","time":19646}
+{"testID":136,"messageType":"print","message":"Audio: allowed","type":"print","time":19647}
+{"testID":136,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19648}
+{"testID":133,"messageType":"print","message":"Audio Guidance:\n\"Chair ahead, nearby\"","type":"print","time":19649}
+{"testID":133,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19650}
+{"test":{"id":137,"name":"very close nearby far is moving away and suppresses audio","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":110,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19651}
+{"test":{"id":138,"name":"failed and discarded frames are counted separately, stale sessions ignored","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":87,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":19653}
+{"testID":137,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19671}
+{"testID":137,"messageType":"print","message":"Obstacle: person","type":"print","time":19672}
+{"testID":138,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=failed received_us=29 completed_us=48 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=19 received=1 processed=0 dropped=0 failed=1 discarded=0 detections=null","type":"print","time":19673}
+{"testID":137,"messageType":"print","message":"History: very close","type":"print","time":19673}
+{"testID":137,"messageType":"print","message":"State: unknown","type":"print","time":19674}
+{"testID":137,"messageType":"print","message":"Risk: RED","type":"print","time":19674}
+{"testID":138,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=discarded received_us=328 completed_us=335 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=7 received=2 processed=0 dropped=0 failed=1 discarded=1 detections=null","type":"print","time":19678}
+{"testID":138,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19680}
+{"test":{"id":139,"name":"frame IDs, counters and monotonic receipt timings are honest","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":107,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":19681}
+{"testID":137,"messageType":"print","message":"Audio: allowed","type":"print","time":19686}
+{"testID":137,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19686}
+{"testID":137,"messageType":"print","message":"Obstacle: person","type":"print","time":19686}
+{"testID":137,"messageType":"print","message":"History: very close → nearby","type":"print","time":19689}
+{"testID":137,"messageType":"print","message":"State: unknown","type":"print","time":19690}
+{"testID":137,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19690}
+{"testID":137,"messageType":"print","message":"Audio: allowed","type":"print","time":19690}
+{"testID":137,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19690}
+{"testID":137,"messageType":"print","message":"Obstacle: person","type":"print","time":19690}
+{"testID":137,"messageType":"print","message":"History: very close → nearby → far","type":"print","time":19690}
+{"testID":137,"messageType":"print","message":"State: moving away","type":"print","time":19691}
+{"testID":137,"messageType":"print","message":"Risk: GREEN","type":"print","time":19691}
+{"testID":137,"messageType":"print","message":"Audio: suppressed","type":"print","time":19691}
+{"testID":137,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19691}
+{"test":{"id":140,"name":"repeated stable obstacle remains stationary and approved","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":120,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19698}
+{"testID":139,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=1000 completed_us=4500 prepare_us=1000 input_copy_us=null invoke_us=500 output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=3500 received=2 processed=1 dropped=1 failed=0 discarded=0 detections=null","type":"print","time":19701}
+{"testID":139,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19701}
+{"test":{"id":141,"name":"late audio and uncorrelated platform callbacks cannot relabel a newer frame","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":136,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":19707}
+{"testID":140,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19715}
+{"testID":140,"messageType":"print","message":"Obstacle: person","type":"print","time":19715}
+{"testID":140,"messageType":"print","message":"History: nearby","type":"print","time":19716}
+{"testID":140,"messageType":"print","message":"State: unknown","type":"print","time":19721}
+{"testID":140,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19722}
+{"testID":140,"messageType":"print","message":"Audio: allowed","type":"print","time":19722}
+{"testID":140,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19722}
+{"testID":140,"messageType":"print","message":"Obstacle: person","type":"print","time":19723}
+{"testID":140,"messageType":"print","message":"History: nearby → nearby → nearby","type":"print","time":19724}
+{"testID":140,"messageType":"print","message":"State: stationary","type":"print","time":19724}
+{"testID":141,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=0 completed_us=0 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null","type":"print","time":19725}
+{"testID":141,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=100 completed_us=100 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=2 processed=2 dropped=0 failed=0 discarded=0 detections=null","type":"print","time":19725}
+{"testID":140,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19726}
+{"testID":140,"messageType":"print","message":"Audio: allowed","type":"print","time":19726}
+{"testID":141,"messageType":"print","message":"ListenVisionTts event=speech_completed at_us=200 frame=unattributed","type":"print","time":19728}
+{"testID":141,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19729}
+{"testID":140,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19730}
+{"test":{"id":142,"name":"developer snapshots throttle updates and dispose pending timers","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":159,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":19731}
+{"test":{"id":143,"name":"category and position changes start fresh and allow immediate warning","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":128,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19737}
+{"testID":143,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19751}
+{"testID":143,"messageType":"print","message":"Obstacle: person","type":"print","time":19752}
+{"testID":143,"messageType":"print","message":"History: very close","type":"print","time":19754}
+{"testID":143,"messageType":"print","message":"State: unknown","type":"print","time":19759}
+{"testID":143,"messageType":"print","message":"Risk: RED","type":"print","time":19760}
+{"testID":143,"messageType":"print","message":"Audio: allowed","type":"print","time":19760}
+{"testID":143,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19760}
+{"testID":143,"messageType":"print","message":"Obstacle: person","type":"print","time":19761}
+{"testID":143,"messageType":"print","message":"History: very close → nearby","type":"print","time":19762}
+{"testID":143,"messageType":"print","message":"State: unknown","type":"print","time":19762}
+{"testID":143,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19763}
+{"testID":143,"messageType":"print","message":"Audio: allowed","type":"print","time":19764}
+{"testID":143,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19766}
+{"testID":143,"messageType":"print","message":"Obstacle: person","type":"print","time":19766}
+{"testID":143,"messageType":"print","message":"History: very close → nearby → far","type":"print","time":19766}
+{"testID":143,"messageType":"print","message":"State: moving away","type":"print","time":19767}
+{"testID":143,"messageType":"print","message":"Risk: GREEN","type":"print","time":19768}
+{"testID":143,"messageType":"print","message":"Audio: suppressed","type":"print","time":19768}
+{"testID":143,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19771}
+{"testID":143,"messageType":"print","message":"Obstacle: chair","type":"print","time":19771}
+{"testID":143,"messageType":"print","message":"History: unknown","type":"print","time":19771}
+{"testID":143,"messageType":"print","message":"State: unknown","type":"print","time":19772}
+{"testID":143,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":19772}
+{"testID":143,"messageType":"print","message":"Audio: allowed","type":"print","time":19773}
+{"testID":143,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19779}
+{"testID":143,"messageType":"print","message":"Obstacle: chair","type":"print","time":19779}
+{"testID":143,"messageType":"print","message":"History: unknown","type":"print","time":19779}
+{"testID":143,"messageType":"print","message":"State: unknown","type":"print","time":19780}
+{"testID":143,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":19780}
+{"testID":143,"messageType":"print","message":"Audio: allowed","type":"print","time":19782}
+{"testID":143,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19783}
+{"testID":142,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=0 completed_us=0 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null","type":"print","time":19784}
+{"test":{"id":144,"name":"one or two samples are unknown, without delaying urgent warnings","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":149,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19785}
+{"testID":142,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=10000 completed_us=10000 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=2 processed=2 dropped=0 failed=0 discarded=0 detections=7","type":"print","time":19788}
+{"testID":142,"messageType":"print","message":"ListenVisionTts event=speech_started at_us=260100 frame=unattributed","type":"print","time":19788}
+{"testID":142,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19789}
+{"test":{"id":145,"name":"request acceptance, cooldown and failure keep explicit per-frame statuses","suiteID":79,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":189,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/performance_telemetry_test.dart"},"type":"testStart","time":19790}
+{"testID":144,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19796}
+{"testID":144,"messageType":"print","message":"Obstacle: person","type":"print","time":19801}
+{"testID":144,"messageType":"print","message":"History: very close","type":"print","time":19801}
+{"testID":144,"messageType":"print","message":"State: unknown","type":"print","time":19801}
+{"testID":144,"messageType":"print","message":"Risk: RED","type":"print","time":19801}
+{"testID":144,"messageType":"print","message":"Audio: allowed","type":"print","time":19802}
+{"testID":144,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19804}
+{"testID":145,"messageType":"print","message":"Audio Guidance:\n\"Person ahead, nearby\"","type":"print","time":19804}
+{"test":{"id":146,"name":"risk classification includes explicit unavailable state","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":157,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19806}
+{"testID":146,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19818}
+{"testID":145,"messageType":"print","message":"Audio guidance unavailable: Bad state: rejected","type":"print","time":19821}
+{"test":{"id":147,"name":"unknown proximity and non-monotonic history do not claim movement","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":172,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19822}
+{"testID":145,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19825}
+{"testID":147,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19834}
+{"testID":147,"messageType":"print","message":"Obstacle: person","type":"print","time":19835}
+{"testID":147,"messageType":"print","message":"History: unknown","type":"print","time":19836}
+{"testID":147,"messageType":"print","message":"State: unknown","type":"print","time":19836}
+{"testID":147,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":19839}
+{"testID":147,"messageType":"print","message":"Audio: allowed","type":"print","time":19840}
+{"testID":147,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19840}
+{"testID":147,"messageType":"print","message":"Obstacle: person","type":"print","time":19841}
+{"testID":147,"messageType":"print","message":"History: far","type":"print","time":19844}
+{"testID":147,"messageType":"print","message":"State: unknown","type":"print","time":19845}
+{"testID":147,"messageType":"print","message":"Risk: GREEN","type":"print","time":19846}
+{"testID":147,"messageType":"print","message":"Audio: allowed","type":"print","time":19847}
+{"testID":147,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19848}
+{"testID":147,"messageType":"print","message":"Obstacle: person","type":"print","time":19849}
+{"testID":147,"messageType":"print","message":"History: far → very close","type":"print","time":19850}
+{"testID":147,"messageType":"print","message":"State: unknown","type":"print","time":19851}
+{"testID":147,"messageType":"print","message":"Risk: RED","type":"print","time":19854}
+{"testID":147,"messageType":"print","message":"Audio: allowed","type":"print","time":19854}
+{"testID":147,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19855}
+{"testID":147,"messageType":"print","message":"Obstacle: person","type":"print","time":19855}
+{"testID":147,"messageType":"print","message":"History: far → very close → nearby","type":"print","time":19856}
+{"testID":147,"messageType":"print","message":"State: unknown","type":"print","time":19857}
+{"testID":147,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19858}
+{"testID":147,"messageType":"print","message":"Audio: allowed","type":"print","time":19860}
+{"testID":147,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19861}
+{"test":{"id":148,"name":"empty frame resets history; result history is immutable and bounded","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":188,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19863}
+{"testID":148,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19881}
+{"testID":148,"messageType":"print","message":"Obstacle: person","type":"print","time":19885}
+{"testID":148,"messageType":"print","message":"History: far","type":"print","time":19886}
+{"testID":148,"messageType":"print","message":"State: unknown","type":"print","time":19887}
+{"testID":148,"messageType":"print","message":"Risk: GREEN","type":"print","time":19887}
+{"testID":148,"messageType":"print","message":"Audio: allowed","type":"print","time":19887}
+{"testID":148,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19889}
+{"testID":148,"messageType":"print","message":"Obstacle: person","type":"print","time":19890}
+{"testID":148,"messageType":"print","message":"History: far → nearby","type":"print","time":19890}
+{"testID":148,"messageType":"print","message":"State: unknown","type":"print","time":19890}
+{"testID":148,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19890}
+{"testID":148,"messageType":"print","message":"Audio: allowed","type":"print","time":19890}
+{"testID":148,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19891}
+{"testID":148,"messageType":"print","message":"Obstacle: person","type":"print","time":19896}
+{"testID":148,"messageType":"print","message":"History: far → nearby → nearby","type":"print","time":19897}
+{"testID":148,"messageType":"print","message":"State: approaching","type":"print","time":19897}
+{"testID":148,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19898}
+{"testID":148,"messageType":"print","message":"Audio: allowed","type":"print","time":19898}
+{"testID":148,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19899}
+{"testID":148,"messageType":"print","message":"Obstacle: person","type":"print","time":19901}
+{"testID":148,"messageType":"print","message":"History: nearby → nearby → nearby","type":"print","time":19902}
+{"testID":148,"messageType":"print","message":"State: stationary","type":"print","time":19902}
+{"testID":148,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19903}
+{"testID":148,"messageType":"print","message":"Audio: allowed","type":"print","time":19903}
+{"testID":148,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19904}
+{"testID":148,"messageType":"print","message":"Obstacle: none","type":"print","time":19904}
+{"suite":{"id":149,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/brief_guidance_notice_test.dart"},"type":"suite","time":19929}
+{"test":{"id":150,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/brief_guidance_notice_test.dart","suiteID":149,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":19929}
+{"testID":148,"messageType":"print","message":"History: ","type":"print","time":19930}
+{"testID":148,"messageType":"print","message":"State: unknown","type":"print","time":19931}
+{"testID":148,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":19931}
+{"testID":148,"messageType":"print","message":"Audio: suppressed","type":"print","time":19946}
+{"testID":148,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19946}
+{"testID":148,"messageType":"print","message":"Obstacle: person","type":"print","time":19946}
+{"testID":148,"messageType":"print","message":"History: far","type":"print","time":19946}
+{"testID":148,"messageType":"print","message":"State: unknown","type":"print","time":19946}
+{"testID":148,"messageType":"print","message":"Risk: GREEN","type":"print","time":19946}
+{"testID":148,"messageType":"print","message":"Audio: allowed","type":"print","time":19946}
+{"testID":148,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19946}
+{"test":{"id":151,"name":"mismatched selection and invalid confidence are not approved","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":203,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19947}
+{"testID":151,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19959}
+{"testID":151,"messageType":"print","message":"Obstacle: none","type":"print","time":19960}
+{"testID":151,"messageType":"print","message":"History: ","type":"print","time":19961}
+{"testID":151,"messageType":"print","message":"State: unknown","type":"print","time":19962}
+{"testID":151,"messageType":"print","message":"Risk: UNKNOWN","type":"print","time":19963}
+{"testID":151,"messageType":"print","message":"Audio: suppressed","type":"print","time":19967}
+{"testID":151,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19967}
+{"test":{"id":152,"name":"significant monotonic measured distance trends work within a band","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":227,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":19968}
+{"testID":152,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19984}
+{"testID":152,"messageType":"print","message":"Obstacle: person","type":"print","time":19985}
+{"testID":152,"messageType":"print","message":"History: nearby","type":"print","time":19986}
+{"testID":152,"messageType":"print","message":"State: unknown","type":"print","time":19987}
+{"testID":152,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19987}
+{"testID":152,"messageType":"print","message":"Audio: allowed","type":"print","time":19988}
+{"testID":152,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19989}
+{"testID":152,"messageType":"print","message":"Obstacle: person","type":"print","time":19990}
+{"testID":152,"messageType":"print","message":"History: nearby → nearby → nearby","type":"print","time":19990}
+{"testID":152,"messageType":"print","message":"State: approaching","type":"print","time":19991}
+{"testID":152,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19991}
+{"testID":152,"messageType":"print","message":"Audio: allowed","type":"print","time":19996}
+{"testID":152,"messageType":"print","message":"Temporal Guidance:","type":"print","time":19997}
+{"testID":152,"messageType":"print","message":"Obstacle: person","type":"print","time":19997}
+{"testID":152,"messageType":"print","message":"History: nearby","type":"print","time":19998}
+{"testID":152,"messageType":"print","message":"State: unknown","type":"print","time":19998}
+{"testID":152,"messageType":"print","message":"Risk: YELLOW","type":"print","time":19999}
+{"testID":152,"messageType":"print","message":"Audio: allowed","type":"print","time":20000}
+{"testID":152,"messageType":"print","message":"Temporal Guidance:","type":"print","time":20000}
+{"testID":152,"messageType":"print","message":"Obstacle: person","type":"print","time":20000}
+{"testID":152,"messageType":"print","message":"History: nearby → nearby → nearby","type":"print","time":20002}
+{"testID":152,"messageType":"print","message":"State: moving away","type":"print","time":20002}
+{"testID":152,"messageType":"print","message":"Risk: YELLOW","type":"print","time":20002}
+{"testID":152,"messageType":"print","message":"Audio: suppressed","type":"print","time":20003}
+{"testID":152,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20005}
+{"test":{"id":153,"name":"live controller gates audio, keeps summary, resets on background and stop","suiteID":91,"groupIDs":[134],"metadata":{"skip":false,"skipReason":null},"line":243,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/temporal_guidance_service_test.dart"},"type":"testStart","time":20007}
+{"testID":153,"messageType":"print","message":"Navigation Zone:","type":"print","time":20020}
+{"testID":153,"messageType":"print","message":"Object: person","type":"print","time":20023}
+{"testID":153,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":20024}
+{"testID":153,"messageType":"print","message":"Zone: walking corridor","type":"print","time":20025}
+{"testID":153,"messageType":"print","message":"Navigation relevance: high","type":"print","time":20025}
+{"testID":153,"messageType":"print","message":"Temporal Guidance:","type":"print","time":20027}
+{"testID":153,"messageType":"print","message":"Obstacle: person","type":"print","time":20029}
+{"testID":153,"messageType":"print","message":"History: very close","type":"print","time":20030}
+{"testID":153,"messageType":"print","message":"State: unknown","type":"print","time":20031}
+{"testID":153,"messageType":"print","message":"Risk: RED","type":"print","time":20036}
+{"testID":153,"messageType":"print","message":"Audio: allowed","type":"print","time":20039}
+{"testID":153,"messageType":"print","message":"Audio Guidance:","type":"print","time":20040}
+{"testID":153,"messageType":"print","message":"\"Person ahead, very close\"","type":"print","time":20045}
+{"testID":153,"messageType":"print","message":"Temporal Guidance:","type":"print","time":20047}
+{"testID":153,"messageType":"print","message":"Obstacle: person","type":"print","time":20052}
+{"testID":153,"messageType":"print","message":"History: very close → nearby","type":"print","time":20052}
+{"testID":153,"messageType":"print","message":"State: unknown","type":"print","time":20052}
+{"testID":153,"messageType":"print","message":"Risk: YELLOW","type":"print","time":20052}
+{"testID":153,"messageType":"print","message":"Audio: allowed","type":"print","time":20054}
+{"testID":153,"messageType":"print","message":"Audio Guidance:","type":"print","time":20054}
+{"testID":153,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":20054}
+{"testID":153,"messageType":"print","message":"Temporal Guidance:","type":"print","time":20059}
+{"testID":153,"messageType":"print","message":"Obstacle: person","type":"print","time":20060}
+{"testID":153,"messageType":"print","message":"History: very close → nearby → far","type":"print","time":20061}
+{"testID":153,"messageType":"print","message":"State: moving away","type":"print","time":20062}
+{"testID":153,"messageType":"print","message":"Risk: GREEN","type":"print","time":20063}
+{"testID":153,"messageType":"print","message":"Audio: suppressed","type":"print","time":20064}
+{"testID":153,"messageType":"print","message":"Temporal Guidance:","type":"print","time":20073}
+{"testID":153,"messageType":"print","message":"Obstacle: person","type":"print","time":20074}
+{"testID":153,"messageType":"print","message":"History: far","type":"print","time":20075}
+{"testID":153,"messageType":"print","message":"State: unknown","type":"print","time":20077}
+{"testID":153,"messageType":"print","message":"Risk: GREEN","type":"print","time":20082}
+{"testID":153,"messageType":"print","message":"Audio: allowed","type":"print","time":20082}
+{"testID":153,"messageType":"print","message":"Audio Guidance:","type":"print","time":20082}
+{"testID":153,"messageType":"print","message":"\"Person ahead, far\"","type":"print","time":20082}
+{"testID":153,"messageType":"print","message":"Audio Guidance:","type":"print","time":20091}
+{"testID":153,"messageType":"print","message":"\"Person ahead, far\"","type":"print","time":20091}
+{"testID":153,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20098}
+{"suite":{"id":154,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/developer_telemetry_test.dart"},"type":"suite","time":20327}
+{"test":{"id":155,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/developer_telemetry_test.dart","suiteID":154,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":20328}
+{"testID":100,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":21481}
+{"group":{"id":156,"suiteID":99,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":7,"line":null,"column":null,"url":null},"type":"group","time":21481}
+{"test":{"id":157,"name":"worked example 1: proximity dominates severity","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":36,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":21482}
+{"testID":157,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21623}
+{"test":{"id":158,"name":"worked example 2: severity breaks a same-band tie","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":48,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":21624}
+{"testID":158,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21697}
+{"test":{"id":159,"name":"larger area then confidence break remaining ties","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":56,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":21777}
+{"testID":159,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21799}
+{"test":{"id":160,"name":"unknown distance never outranks a measured obstacle","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":68,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":21942}
+{"testID":160,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21955}
+{"test":{"id":161,"name":"unsupported labels and empty input produce no decision","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":77,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":21986}
+{"testID":161,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":22000}
+{"test":{"id":162,"name":"message names category and direction","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":85,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":22001}
+{"testID":162,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":22191}
+{"test":{"id":163,"name":"additive policy still handles new categories","suiteID":99,"groupIDs":[156],"metadata":{"skip":false,"skipReason":null},"line":93,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/tiered_priority_policy_test.dart"},"type":"testStart","time":22192}
+{"testID":163,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":22207}
+{"suite":{"id":164,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"suite","time":22561}
+{"test":{"id":165,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart","suiteID":164,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":22561}
+{"testID":113,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":27221}
+{"group":{"id":166,"suiteID":112,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":27222}
+{"test":{"id":167,"name":"voice start confirms starting; stop closes guidance","suiteID":112,"groupIDs":[166],"metadata":{"skip":false,"skipReason":null},"line":9,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_application_controls_test.dart"},"type":"testStart","time":27222}
+{"testID":167,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":27365}
+{"test":{"id":168,"name":"repeat uses latest approved wording and handles no warning","suiteID":112,"groupIDs":[166],"metadata":{"skip":false,"skipReason":null},"line":22,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_application_controls_test.dart"},"type":"testStart","time":27367}
+{"testID":168,"messageType":"print","message":"Navigation Zone:","type":"print","time":27479}
+{"testID":168,"messageType":"print","message":"Object: person","type":"print","time":27482}
+{"testID":168,"messageType":"print","message":"Horizontal position: ahead","type":"print","time":27489}
+{"testID":168,"messageType":"print","message":"Zone: walking corridor","type":"print","time":27490}
+{"testID":168,"messageType":"print","message":"Navigation relevance: high","type":"print","time":27492}
+{"testID":168,"messageType":"print","message":"Temporal Guidance:","type":"print","time":27493}
+{"testID":168,"messageType":"print","message":"Obstacle: person","type":"print","time":27493}
+{"testID":168,"messageType":"print","message":"History: nearby","type":"print","time":27493}
+{"testID":168,"messageType":"print","message":"State: unknown","type":"print","time":27493}
+{"testID":168,"messageType":"print","message":"Risk: YELLOW","type":"print","time":27494}
+{"testID":168,"messageType":"print","message":"Audio: allowed","type":"print","time":27494}
+{"testID":168,"messageType":"print","message":"Audio Guidance:","type":"print","time":27494}
+{"testID":168,"messageType":"print","message":"\"Person ahead, nearby\"","type":"print","time":27494}
+{"testID":168,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":27500}
+{"suite":{"id":169,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/navigation_overlay_test.dart"},"type":"suite","time":27702}
+{"test":{"id":170,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/navigation_overlay_test.dart","suiteID":169,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":27703}
+{"testID":123,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":27770}
+{"group":{"id":171,"suiteID":122,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":13,"line":null,"column":null,"url":null},"type":"group","time":27771}
+{"test":{"id":172,"name":"activation prompt finishes before capture and cancellation prevents capture","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":22,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":27772}
+{"testID":172,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":27901}
+{"test":{"id":173,"name":"service failure is not retried until a new explicit activation","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":46,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":27902}
+{"testID":173,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":27923}
+{"test":{"id":174,"name":"unavailable releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":27924}
+{"testID":174,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":27952}
+{"test":{"id":175,"name":"client_error releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":27953}
+{"testID":175,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28063}
+{"test":{"id":176,"name":"busy releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28064}
+{"testID":176,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28084}
+{"test":{"id":177,"name":"no_match releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28086}
+{"testID":177,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28100}
+{"test":{"id":178,"name":"timeout releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28101}
+{"testID":178,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28116}
+{"test":{"id":179,"name":"microphone_denied releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28118}
+{"testID":179,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28136}
+{"test":{"id":180,"name":"server_error releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28138}
+{"testID":180,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28157}
+{"test":{"id":181,"name":"network_error releases microphone before accessible failure feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":76,"column":5,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28158}
+{"testID":181,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28169}
+{"test":{"id":182,"name":"overlapping taps do not create another recognition session","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":104,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28170}
+{"testID":182,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28180}
+{"test":{"id":183,"name":"cancelled error cannot announce stale feedback","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":125,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28268}
+{"testID":183,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28290}
+{"test":{"id":184,"name":"voice failure confirmation works while guidance is active","suiteID":122,"groupIDs":[171],"metadata":{"skip":false,"skipReason":null},"line":145,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/voice_recognition_state_test.dart"},"type":"testStart","time":28291}
+{"testID":184,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":28343}
+{"suite":{"id":185,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_navigation_test.dart"},"type":"suite","time":28451}
+{"test":{"id":186,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_navigation_test.dart","suiteID":185,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":28451}
+{"testID":132,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":29482}
+{"group":{"id":187,"suiteID":131,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":29483}
+{"test":{"id":188,"name":"reused input is byte-identical to Phase 1 across rotation/stride/letterboxing","suiteID":131,"groupIDs":[187],"metadata":{"skip":false,"skipReason":null},"line":205,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/yolo_frame_processor_test.dart"},"type":"testStart","time":29483}
+{"testID":188,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":32296}
+{"test":{"id":189,"name":"flat output preserves argmax, whitelist, confidence, restoration and class-aware NMS","suiteID":131,"groupIDs":[187],"metadata":{"skip":false,"skipReason":null},"line":248,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/yolo_frame_processor_test.dart"},"type":"testStart","time":32298}
+{"testID":189,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":32614}
+{"test":{"id":190,"name":"30-box cap, sorting and all eight allowed raw labels remain unchanged","suiteID":131,"groupIDs":[187],"metadata":{"skip":false,"skipReason":null},"line":286,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/services/yolo_frame_processor_test.dart"},"type":"testStart","time":32615}
+{"testID":190,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":32657}
+{"suite":{"id":191,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_settings_test.dart"},"type":"suite","time":32742}
+{"test":{"id":192,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_settings_test.dart","suiteID":191,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":32742}
+{"testID":150,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":33945}
+{"group":{"id":193,"suiteID":149,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":33947}
+{"test":{"id":194,"name":"cue expires after three seconds; identical frames do not extend it","suiteID":149,"groupIDs":[193],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":16,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/brief_guidance_notice_test.dart"},"type":"testStart","time":33947}
+{"testID":155,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":35707}
+{"group":{"id":195,"suiteID":154,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":35708}
+{"test":{"id":196,"name":"developer snapshot refreshes stable-object confidence without semantic speech","suiteID":154,"groupIDs":[195],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":11,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/developer_telemetry_test.dart"},"type":"testStart","time":35708}
+{"testID":194,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":38342}
+{"testID":165,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":38440}
+{"group":{"id":197,"suiteID":164,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":6,"line":null,"column":null,"url":null},"type":"group","time":38441}
+{"test":{"id":198,"name":"preview, box and calibrated corridor share a fitted image rect","suiteID":164,"groupIDs":[197],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":60,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"testStart","time":38592}
+{"test":{"id":199,"name":"unknown cue omits technical wording; null and sides hide it","suiteID":149,"groupIDs":[193],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":35,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/brief_guidance_notice_test.dart"},"type":"testStart","time":38618}
+{"testID":199,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":38831}
+{"suite":{"id":200,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart"},"type":"suite","time":38981}
+{"test":{"id":201,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart","suiteID":200,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":38982}
+{"testID":196,"messageType":"print","message":"Navigation Zone:\nObject: chair\nHorizontal position: ahead\nZone: walking corridor\nNavigation relevance: high","type":"print","time":39718}
+{"testID":196,"messageType":"print","message":"Temporal Guidance:\nObstacle: chair\nHistory: unknown\nState: unknown\nRisk: UNKNOWN\nAudio: allowed","type":"print","time":39733}
+{"testID":196,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=2207242 completed_us=2242057 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=17299 selection_us=17243 total_us=34815 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null","type":"print","time":39733}
+{"testID":196,"messageType":"print","message":"Audio Guidance:\n\"Chair ahead\"","type":"print","time":39735}
+{"testID":196,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=2378296 completed_us=2378983 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=263 selection_us=259 total_us=687 received=2 processed=2 dropped=0 failed=0 discarded=0 detections=null","type":"print","time":39738}
+{"testID":196,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":39744}
+{"suite":{"id":202,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"suite","time":39919}
+{"test":{"id":203,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart","suiteID":202,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":39920}
+{"testID":198,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":41484}
+{"test":{"id":204,"name":"normal view shows only current guidance and retains Stop across health changes","suiteID":164,"groupIDs":[197],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":113,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"testStart","time":41485}
+{"testID":170,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":41737}
+{"group":{"id":205,"suiteID":169,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":41738}
+{"test":{"id":206,"name":"corridor guides paint without intercepting controls","suiteID":169,"groupIDs":[205],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":30,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/navigation_overlay_test.dart"},"type":"testStart","time":41738}
+{"testID":206,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":45300}
+{"test":{"id":207,"name":"corridor observation colors reuse existing risk classification","suiteID":169,"groupIDs":[205],"metadata":{"skip":false,"skipReason":null},"line":54,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/navigation_overlay_test.dart"},"type":"testStart","time":45305}
+{"testID":207,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":45507}
+{"test":{"id":208,"name":"corridor boundaries reuse the navigation service","suiteID":169,"groupIDs":[205],"metadata":{"skip":false,"skipReason":null},"line":80,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/navigation_overlay_test.dart"},"type":"testStart","time":45591}
+{"testID":208,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":45633}
+{"test":{"id":209,"name":"banner describes corridor obstacle and hides side/no decisions","suiteID":169,"groupIDs":[205],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":90,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/navigation_overlay_test.dart"},"type":"testStart","time":45686}
+{"testID":209,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":47682}
+{"suite":{"id":210,"platform":"vm","path":"C:/Users/nuhan/Documents/listenvision-final/test/widget_test.dart"},"type":"suite","time":48599}
+{"test":{"id":211,"name":"loading C:/Users/nuhan/Documents/listenvision-final/test/widget_test.dart","suiteID":210,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":48600}
+{"testID":204,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":48921}
+{"test":{"id":212,"name":"developer metrics use measured fields and stop stays accessible with expanded details","suiteID":164,"groupIDs":[197],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":167,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"testStart","time":48922}
+{"testID":212,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=3939 completed_us=5748 prepare_us=null input_copy_us=null invoke_us=121000 output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=1809 received=2 processed=1 dropped=1 failed=0 discarded=0 detections=1","type":"print","time":50637}
+{"testID":212,"messageType":"print","message":"ListenVisionTts event=speech_started at_us=12945 frame=unattributed","type":"print","time":50638}
+{"testID":212,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":50642}
+{"test":{"id":213,"name":"four complete metric labels and a usable preview at 160%","suiteID":164,"groupIDs":[197],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":251,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"testStart","time":50644}
+{"testID":186,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":51344}
+{"group":{"id":214,"suiteID":185,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":51345}
+{"test":{"id":215,"name":"default Home composes the tiered policy for live guidance","suiteID":185,"groupIDs":[214],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":24,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_navigation_test.dart"},"type":"testStart","time":51345}
+{"testID":213,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":51410}
+{"test":{"id":216,"name":"live voice feedback follows readiness and terminal outcomes","suiteID":164,"groupIDs":[197],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":326,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"testStart","time":51411}
+{"testID":192,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":52569}
+{"group":{"id":217,"suiteID":191,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":52570}
+{"test":{"id":218,"name":"open settings command stops the camera and opens the Settings route","suiteID":191,"groupIDs":[217],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":13,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_settings_test.dart"},"type":"testStart","time":52571}
+{"testID":216,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":52840}
+{"test":{"id":219,"name":"new sessions clear stale model, luminance, FPS and frame values","suiteID":164,"groupIDs":[197],"metadata":{"skip":false,"skipReason":null},"line":397,"column":3,"url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/live_guidance_screen_test.dart"},"type":"testStart","time":52841}
+{"testID":219,"messageType":"print","message":"ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=45 completed_us=67 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=22 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null","type":"print","time":52856}
+{"testID":219,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":52858}
+{"testID":201,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":53926}
+{"group":{"id":220,"suiteID":200,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":53927}
+{"test":{"id":221,"name":"welcome once after frame; rebuild and resume do not repeat it","suiteID":200,"groupIDs":[220],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":34,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart"},"type":"testStart","time":53928}
+{"testID":203,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":55118}
+{"group":{"id":222,"suiteID":202,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":7,"line":null,"column":null,"url":null},"type":"group","time":55119}
+{"test":{"id":223,"name":"first launch offers four stages and completion survives reopening","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":19,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":55120}
+{"testID":215,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":55582}
+{"test":{"id":224,"name":"Help lists implemented commands and mobility limitations","suiteID":185,"groupIDs":[214],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":48,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_navigation_test.dart"},"type":"testStart","time":55584}
+{"testID":211,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":55979}
+{"group":{"id":225,"suiteID":210,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":55980}
+{"test":{"id":226,"name":"camera-first mode keeps accessible Stop and health visible at large text","suiteID":210,"groupIDs":[225],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":11,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widget_test.dart"},"type":"testStart","time":55981}
+{"testID":224,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":56869}
+{"test":{"id":227,"name":"Back from Settings cancels a pending voice command","suiteID":185,"groupIDs":[214],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":78,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_navigation_test.dart"},"type":"testStart","time":56871}
+{"testID":221,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":57406}
+{"test":{"id":228,"name":"background opening defers welcome until resumed","suiteID":200,"groupIDs":[220],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":66,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart"},"type":"testStart","time":57407}
+{"testID":228,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":57706}
+{"test":{"id":229,"name":"a new opening uses persistent returning message","suiteID":200,"groupIDs":[220],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":93,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart"},"type":"testStart","time":57707}
+{"testID":218,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":58054}
+{"test":{"id":230,"name":"voice selection opens Android TTS settings through the UI boundary","suiteID":191,"groupIDs":[217],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":52,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_settings_test.dart"},"type":"testStart","time":58055}
+{"testID":229,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":58193}
+{"test":{"id":231,"name":"double tap activates one voice session after spoken prompt","suiteID":200,"groupIDs":[220],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":117,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart"},"type":"testStart","time":58194}
+{"testID":227,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":58945}
+{"test":{"id":232,"name":"Android settings persist without opening camera or microphone","suiteID":185,"groupIDs":[214],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":111,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_navigation_test.dart"},"type":"testStart","time":58946}
+{"testID":231,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":59124}
+{"test":{"id":233,"name":"dispose while welcome history loads prevents speech","suiteID":200,"groupIDs":[220],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":177,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/startup_voice_accessibility_test.dart"},"type":"testStart","time":59125}
+{"testID":233,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":59376}
+{"testID":226,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":59561}
+{"test":{"id":234,"name":"start opens camera mode and stop returns to setup","suiteID":210,"groupIDs":[225],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":61,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widget_test.dart"},"type":"testStart","time":59562}
+{"testID":230,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":59584}
+{"test":{"id":235,"name":"normal mode defaults to clean camera; developer mode is explicit","suiteID":191,"groupIDs":[217],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":98,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_settings_test.dart"},"type":"testStart","time":59585}
+{"testID":234,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":60524}
+{"test":{"id":236,"name":"home has labelled, large manual and microphone controls","suiteID":210,"groupIDs":[225],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":102,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widget_test.dart"},"type":"testStart","time":60525}
+{"testID":236,"messageType":"print","message":"Welcome history is available on Android only.","type":"print","time":60905}
+{"testID":236,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61021}
+{"test":{"id":237,"name":"dedicated settings remain accessible with large system text","suiteID":210,"groupIDs":[225],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":128,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widget_test.dart"},"type":"testStart","time":61022}
+{"testID":223,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61392}
+{"test":{"id":238,"name":"manual Skip persists and bypasses microphone permission","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":52,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":61393}
+{"testID":235,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":61477}
+{"test":{"id":239,"name":"haptic setting uses existing controller and spoken confirmation","suiteID":191,"groupIDs":[217],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":142,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/product_settings_test.dart"},"type":"testStart","time":61479}
+{"testID":232,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62053}
+{"testID":239,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62274}
+{"testID":238,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62282}
+{"test":{"id":240,"name":"spoken Skip persists in one explicit turn","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":66,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":62284}
+{"testID":237,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":62556}
+{"testID":240,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":63037}
+{"test":{"id":241,"name":"voice starts after speech stops and releases capture before Continue or Replay","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":84,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":63038}
+{"testID":241,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":63707}
+{"test":{"id":242,"name":"permission denial and unavailable narration leave usable controls","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":130,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":63708}
+{"testID":242,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":64324}
+{"test":{"id":243,"name":"all tutorial controls are visible on step three at 160%","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":154,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":64325}
+{"testID":243,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":64828}
+{"test":{"id":244,"name":"large text, motion reduction and TalkBack labels match tutorial controls","suiteID":202,"groupIDs":[222],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":195,"root_column":3,"root_url":"file:///C:/Users/nuhan/Documents/listenvision-final/test/widgets/tutorial_screen_test.dart"},"type":"testStart","time":64829}
+{"testID":244,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":65258}
+{"success":true,"type":"done","time":65353}

@@ -1,0 +1,2 @@
+ui_dump,fps,inference_ms,total_latency_ms,dropped_pct,detector,executor
+ui_home.xml,,,,,,

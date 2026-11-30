@@ -1,0 +1,641 @@
+00:00 +0: loading C:/Users/nuhan/Documents/listenvision-cp2/evaluation/dart/cp2_evaluation_test.dart
+00:00 +0: D1 implementation check: exact reference inputs
+00:00 +1: D2 sensitivity to real object height differing from the reference
+00:00 +2: D3 sensitivity to detector box-height error
+00:00 +3: D4 ground-contact sensitivity to camera height and tilt
+00:00 +4: D5 frame-cut boxes are flagged as upper bounds
+00:00 +5: P1 prioritisation scenarios and P2 robustness to detector noise
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: vehicle
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: stairs
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+
+Object: table
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+
+Object: person
+Horizontal position: right
+Zone: right zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: door
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: pole
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: trash bin
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: vehicle
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: wall
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: bicycle
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+00:01 +6: All tests passed!

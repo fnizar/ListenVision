@@ -1,0 +1,641 @@
+00:00 +0: loading C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart
+00:00 +0: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: canonical categories produce navigation focused messages
+00:00 +1: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: concise ahead, left, right and unknown messages omit numeric distance
+00:00 +2: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: identical warnings suppressed until three seconds
+00:00 +3: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: urgent proximity and changed obstacle bypass cooldown
+00:00 +4: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: null produces no request or fake message
+00:00 +5: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: service speaks one selected warning and suppresses repeated frames
+Audio Guidance:
+"Person ahead, nearby"
+00:00 +6: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: initialization retains latest decision instead of a queue
+Audio Guidance:
+"Chair ahead, nearby"
+00:00 +7: C:/Users/nuhan/Documents/listenvision-cp2/test/services/audio_guidance_service_test.dart: pause prevents pending speech; resume permits fresh warning
+Audio Guidance:
+"Person ahead, nearby"
+00:00 +8: C:/Users/nuhan/Documents/listenvision-cp2/test/services/detector_model_test.dart: every open-vocabulary prompt maps to a guidance category
+00:00 +9: C:/Users/nuhan/Documents/listenvision-cp2/test/services/detector_model_test.dart: model contracts derive tensor shapes from labels
+00:00 +10: C:/Users/nuhan/Documents/listenvision-cp2/test/services/detector_model_test.dart: decoder reads stairs from an open-vocabulary output
+00:00 +11: C:/Users/nuhan/Documents/listenvision-cp2/test/services/detector_model_test.dart: planar buffer holds the same pixels as the interleaved one
+00:01 +12: C:/Users/nuhan/Documents/listenvision-cp2/test/services/detector_worker_test.dart: processor initialized once, snapshots transferred, overlap rejected, close waits
+00:01 +13: C:/Users/nuhan/Documents/listenvision-cp2/test/services/detector_worker_test.dart: initialization and per-frame errors complete futures without hanging
+00:02 +14: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: pinhole formula uses physical height and pixels
+00:02 +15: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: each distance input rejects invalid values
+00:02 +16: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: coordinator uses upright height and sets estimated proximity
+00:02 +17: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: unavailable states have null distance and unknown proximity
+00:02 +18: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: box cut off by the frame edge gives a safe upper bound
+00:02 +19: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: ground contact covers classes without a reference height
+00:02 +20: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: proximity boundaries and invalid distances
+00:02 +21: C:/Users/nuhan/Documents/listenvision-cp2/test/services/distance_integration_test.dart: calibration defensively copies heights and rejects invalid inputs
+00:02 +22: C:/Users/nuhan/Documents/listenvision-cp2/test/services/eligible_guidance_selection_test.dart: outside vehicle cannot mask eligible chair; original scores retained
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: vehicle
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Audio Guidance:
+"Chair ahead"
+00:02 +23: C:/Users/nuhan/Documents/listenvision-cp2/test/services/eligible_guidance_selection_test.dart: multiple eligible candidates use existing weights and confidence tie break
+Navigation Zone:
+Object: bicycle
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+
+Object: vehicle
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: vehicle
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+00:02 +24: C:/Users/nuhan/Documents/listenvision-cp2/test/services/eligible_guidance_selection_test.dart: no eligible candidate yields no decision or warning
+Navigation Zone:
+none
+Temporal Guidance:
+Obstacle: none
+History: 
+State: unknown
+Risk: UNKNOWN
+Audio: suppressed
+Navigation Zone:
+Object: person
+Horizontal position: right
+Zone: right zone (outside corridor)
+Navigation relevance: low
+
+Object: vehicle
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+00:02 +25: C:/Users/nuhan/Documents/listenvision-cp2/test/services/eligible_guidance_selection_test.dart: unknown proximity remains valid across category switches
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Audio Guidance:
+"Chair ahead"
+Navigation Zone:
+Object: vehicle
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: vehicle
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Audio Guidance:
+"Vehicle ahead"
+00:02 +26: C:/Users/nuhan/Documents/listenvision-cp2/test/services/eligible_guidance_selection_test.dart: corridor boundaries are inclusive and adjacent outside centres rejected
+Navigation Zone:
+Object: chair
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Temporal Guidance:
+Obstacle: none
+History: 
+State: unknown
+Risk: UNKNOWN
+Audio: suppressed
+Navigation Zone:
+Object: chair
+Horizontal position: left
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Audio Guidance:
+"Chair left"
+Navigation Zone:
+Object: chair
+Horizontal position: right
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Audio Guidance:
+"Chair right"
+Navigation Zone:
+Object: chair
+Horizontal position: right
+Zone: right zone (outside corridor)
+Navigation relevance: low
+Temporal Guidance:
+Obstacle: none
+History: 
+State: unknown
+Risk: UNKNOWN
+Audio: suppressed
+00:03 +27: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: interrupted confirmation is not reported as unavailable audio
+00:03 +28: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: voice service errors leave controls available without dispatching commands
+00:03 +29: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: startup confirmation waits for microphone to finish
+00:03 +30: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: start and stop expose truthful accessible states and release camera
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+00:03 +31: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: quick stop before mounting and camera errors remain recoverable
+00:03 +32: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: audio preferences validate rates and mute warnings and confirmations
+Audio Guidance:
+"Person ahead, nearby"
+00:03 +33: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: microphone use and background state suppress audio but keep manual stop
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Audio Guidance:
+"Person ahead, nearby"
+00:03 +34: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: parses explicit voice commands and short aliases
+00:03 +35: C:/Users/nuhan/Documents/listenvision-cp2/test/services/frontend_controller_test.dart: voice session releases audio before dispatch; late cancelled result ignored
+00:03 +36: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_coordinator_test.dart: filters irrelevant classes without mutating detections
+00:04 +37: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_coordinator_test.dart: uses existing position boundaries
+00:04 +38: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_coordinator_test.dart: empty frame does not retain previous observations
+00:04 +39: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_coordinator_test.dart: distance remains explicitly unknown and uncalibrated
+00:04 +40: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_diagnostics_test.dart: complete cycle includes selected observation and actual audio message
+00:04 +41: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_diagnostics_test.dart: identical suppressed frames produce no repeated cycle
+00:04 +42: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_diagnostics_test.dart: class position and proximity changes produce diagnostics
+00:04 +43: C:/Users/nuhan/Documents/listenvision-cp2/test/services/guidance_diagnostics_test.dart: none transition logs once without a fake message
+00:04 +44: C:/Users/nuhan/Documents/listenvision-cp2/test/services/haptic_warning_service_test.dart: haptics opt in, urgent only, with duplicate suppression
+00:05 +45: C:/Users/nuhan/Documents/listenvision-cp2/test/services/live_priority_integration_test.dart: multiple observations produce one higher-risk decision
+00:05 +46: C:/Users/nuhan/Documents/listenvision-cp2/test/services/live_priority_integration_test.dart: empty current frame replaces previous decision with none
+00:05 +47: C:/Users/nuhan/Documents/listenvision-cp2/test/services/live_priority_integration_test.dart: unsupported class remains rankable without fake distance
+00:05 +48: C:/Users/nuhan/Documents/listenvision-cp2/test/services/live_priority_integration_test.dart: uncalibrated person uses object and position scores
+00:05 +49: C:/Users/nuhan/Documents/listenvision-cp2/test/services/live_priority_integration_test.dart: calibrated person proximity contributes to score
+00:06 +50: C:/Users/nuhan/Documents/listenvision-cp2/test/services/navigation_zone_service_test.dart: middle, far left and far right use upright image geometry
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: person
+Horizontal position: right
+Zone: right zone (outside corridor)
+Navigation relevance: low
+00:06 +51: C:/Users/nuhan/Documents/listenvision-cp2/test/services/navigation_zone_service_test.dart: corridor boundaries inclusive and image edges remain side zones
+00:06 +52: C:/Users/nuhan/Documents/listenvision-cp2/test/services/navigation_zone_service_test.dart: configured corridor and invalid configuration/geometry
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: left zone (outside corridor)
+Navigation relevance: low
+00:06 +53: C:/Users/nuhan/Documents/listenvision-cp2/test/services/navigation_zone_service_test.dart: side observations retained; corridor entry raises relevance
+Navigation Zone:
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Navigation Zone:
+none
+00:06 +54: C:/Users/nuhan/Documents/listenvision-cp2/test/services/navigation_zone_service_test.dart: live audio suppressed on sides and eligible after corridor entry
+Navigation Zone:
+Object: person
+Horizontal position: left
+Zone: left zone (outside corridor)
+Navigation relevance: low
+Temporal Guidance:
+Obstacle: none
+History: 
+State: unknown
+Risk: UNKNOWN
+Audio: suppressed
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: person
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Audio Guidance:
+"Person ahead"
+00:06 +55: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: person flows into canonical person guidance
+00:06 +56: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: chair flows into canonical chair guidance
+00:06 +57: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: dining table flows into canonical table guidance
+00:06 +58: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: bicycle flows into canonical bicycle guidance
+00:06 +59: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: car flows into canonical vehicle guidance
+00:06 +60: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: bus flows into canonical vehicle guidance
+00:06 +61: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: truck flows into canonical vehicle guidance
+00:06 +62: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: motorcycle flows into canonical vehicle guidance
+00:06 +63: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: unrelated COCO and unvalidated proposal categories never enter guidance
+00:06 +64: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_category_integration_test.dart: vehicle priority and canonical warning remain consistent
+00:07 +65: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: higher additive risk wins over higher confidence
+00:07 +66: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: empty list returns null
+00:07 +67: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: unknown proximity contributes zero
+00:07 +68: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: same score uses confidence as tie breaker
+00:07 +69: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: invalid observations return null and are skipped
+00:07 +70: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: supported COCO labels retain intended object weights
+00:07 +71: C:/Users/nuhan/Documents/listenvision-cp2/test/services/obstacle_priority_service_test.dart: exact score and confidence ties preserve first observation
+00:08 +72: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: completed frame records are emitted once; TTS and drops never replay them
+00:08 +73: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: completed frame records are emitted once; TTS and drops never replay them
+00:08 +74: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: completed frame records are emitted once; TTS and drops never replay them
+00:08 +75: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: completed frame records are emitted once; TTS and drops never replay them
+00:08 +76: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: completed frame records are emitted once; TTS and drops never replay them
+00:09 +77: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: superseded audio retains its original frame and only latest request speaks
+Audio Guidance:
+"Chair ahead, nearby"
+00:09 +78: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: failed and discarded frames are counted separately, stale sessions ignored
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=failed received_us=33 completed_us=57 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=24 received=1 processed=0 dropped=0 failed=1 discarded=0 detections=null
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=discarded received_us=1633 completed_us=1655 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=22 received=2 processed=0 dropped=0 failed=1 discarded=1 detections=null
+00:09 +79: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: frame IDs, counters and monotonic receipt timings are honest
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=1000 completed_us=4500 prepare_us=1000 input_copy_us=null invoke_us=500 output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=3500 received=2 processed=1 dropped=1 failed=0 discarded=0 detections=null
+00:09 +80: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: late audio and uncorrelated platform callbacks cannot relabel a newer frame
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=0 completed_us=0 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=100 completed_us=100 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=2 processed=2 dropped=0 failed=0 discarded=0 detections=null
+ListenVisionTts event=speech_completed at_us=200 frame=unattributed
+00:09 +81: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: developer snapshots throttle updates and dispose pending timers
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=0 completed_us=0 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=10000 completed_us=10000 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=null selection_us=null total_us=0 received=2 processed=2 dropped=0 failed=0 discarded=0 detections=7
+ListenVisionTts event=speech_started at_us=260100 frame=unattributed
+00:09 +82: C:/Users/nuhan/Documents/listenvision-cp2/test/services/performance_telemetry_test.dart: request acceptance, cooldown and failure keep explicit per-frame statuses
+Audio Guidance:
+"Person ahead, nearby"
+Audio guidance unavailable: Bad state: rejected
+00:09 +83: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: stationary approvals retain the three-second audio cooldown
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Audio Guidance:
+"Person ahead, nearby"
+Temporal Guidance:
+Obstacle: person
+History: nearby → nearby → nearby
+State: stationary
+Risk: YELLOW
+Audio: allowed
+Audio Guidance:
+"Person ahead, nearby"
+00:09 +84: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: far nearby very close is approaching and allowed red risk
+Temporal Guidance:
+Obstacle: person
+History: far
+State: unknown
+Risk: GREEN
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far → nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far → nearby → very close
+State: approaching
+Risk: RED
+Audio: allowed
+00:09 +85: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: very close nearby far is moving away and suppresses audio
+Temporal Guidance:
+Obstacle: person
+History: very close
+State: unknown
+Risk: RED
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: very close → nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: very close → nearby → far
+State: moving away
+Risk: GREEN
+Audio: suppressed
+00:10 +86: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: repeated stable obstacle remains stationary and approved
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: nearby → nearby → nearby
+State: stationary
+Risk: YELLOW
+Audio: allowed
+00:10 +87: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: category and position changes start fresh and allow immediate warning
+Temporal Guidance:
+Obstacle: person
+History: very close
+State: unknown
+Risk: RED
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: very close → nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: very close → nearby → far
+State: moving away
+Risk: GREEN
+Audio: suppressed
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+00:10 +88: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: one or two samples are unknown, without delaying urgent warnings
+Temporal Guidance:
+Obstacle: person
+History: very close
+State: unknown
+Risk: RED
+Audio: allowed
+00:10 +89: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: risk classification includes explicit unavailable state
+00:10 +90: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: unknown proximity and non-monotonic history do not claim movement
+Temporal Guidance:
+Obstacle: person
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far
+State: unknown
+Risk: GREEN
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far → very close
+State: unknown
+Risk: RED
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far → very close → nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+00:10 +91: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: empty frame resets history; result history is immutable and bounded
+Temporal Guidance:
+Obstacle: person
+History: far
+State: unknown
+Risk: GREEN
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far → nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: far → nearby → nearby
+State: approaching
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: nearby → nearby → nearby
+State: stationary
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: none
+History: 
+State: unknown
+Risk: UNKNOWN
+Audio: suppressed
+Temporal Guidance:
+Obstacle: person
+History: far
+State: unknown
+Risk: GREEN
+Audio: allowed
+00:10 +92: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: mismatched selection and invalid confidence are not approved
+Temporal Guidance:
+Obstacle: none
+History: 
+State: unknown
+Risk: UNKNOWN
+Audio: suppressed
+00:10 +93: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: significant monotonic measured distance trends work within a band
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: nearby → nearby → nearby
+State: approaching
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Temporal Guidance:
+Obstacle: person
+History: nearby → nearby → nearby
+State: moving away
+Risk: YELLOW
+Audio: suppressed
+00:10 +94: C:/Users/nuhan/Documents/listenvision-cp2/test/services/temporal_guidance_service_test.dart: live controller gates audio, keeps summary, resets on background and stop
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: person
+History: very close
+State: unknown
+Risk: RED
+Audio: allowed
+Audio Guidance:
+"Person ahead, very close"
+Temporal Guidance:
+Obstacle: person
+History: very close → nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Audio Guidance:
+"Person ahead, nearby"
+Temporal Guidance:
+Obstacle: person
+History: very close → nearby → far
+State: moving away
+Risk: GREEN
+Audio: suppressed
+Temporal Guidance:
+Obstacle: person
+History: far
+State: unknown
+Risk: GREEN
+Audio: allowed
+Audio Guidance:
+"Person ahead, far"
+Audio Guidance:
+"Person ahead, far"
+00:10 +95: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: worked example 1: proximity dominates severity
+00:10 +96: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: worked example 2: severity breaks a same-band tie
+00:10 +97: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: larger area then confidence break remaining ties
+00:10 +98: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: unknown distance never outranks a measured obstacle
+00:10 +99: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: unsupported labels and empty input produce no decision
+00:10 +100: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: message names category and direction
+00:10 +101: C:/Users/nuhan/Documents/listenvision-cp2/test/services/tiered_priority_policy_test.dart: additive policy still handles new categories
+00:11 +102: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_application_controls_test.dart: voice start confirms starting; stop closes guidance
+00:11 +103: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_application_controls_test.dart: repeat uses latest approved wording and handles no warning
+Navigation Zone:
+Object: person
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: person
+History: nearby
+State: unknown
+Risk: YELLOW
+Audio: allowed
+Audio Guidance:
+"Person ahead, nearby"
+00:11 +104: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: activation prompt finishes before capture and cancellation prevents capture
+00:11 +105: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: service failure is not retried until a new explicit activation
+00:11 +106: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: unavailable releases microphone before accessible failure feedback
+00:11 +107: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: client_error releases microphone before accessible failure feedback
+00:11 +108: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: busy releases microphone before accessible failure feedback
+00:11 +109: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: no_match releases microphone before accessible failure feedback
+00:11 +110: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: timeout releases microphone before accessible failure feedback
+00:11 +111: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: microphone_denied releases microphone before accessible failure feedback
+00:11 +112: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: server_error releases microphone before accessible failure feedback
+00:11 +113: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: network_error releases microphone before accessible failure feedback
+00:11 +114: C:/Users/nuhan/Documents/listenvision-cp2/test/services/voice_recognition_state_test.dart: overlapping taps do not create another recognition session
+00:11 +115: C:/Users/nuhan/Documents/listenvision-cp2/test/services/yolo_frame_processor_test.dart: reused input is byte-identical to Phase 1 across rotation/stride/letterboxing
+00:11 +116: C:/Users/nuhan/Documents/listenvision-cp2/test/services/yolo_frame_processor_test.dart: reused input is byte-identical to Phase 1 across rotation/stride/letterboxing
+00:12 +117: C:/Users/nuhan/Documents/listenvision-cp2/test/services/yolo_frame_processor_test.dart: reused input is byte-identical to Phase 1 across rotation/stride/letterboxing
+00:14 +118: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/brief_guidance_notice_test.dart: cue expires after three seconds; identical frames do not extend it
+00:15 +119: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/brief_guidance_notice_test.dart: cue expires after three seconds; identical frames do not extend it
+00:15 +120: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/brief_guidance_notice_test.dart: cue expires after three seconds; identical frames do not extend it
+00:15 +121: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/developer_telemetry_test.dart: developer snapshot refreshes stable-object confidence without semantic speech
+00:15 +122: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/developer_telemetry_test.dart: developer snapshot refreshes stable-object confidence without semantic speech
+Navigation Zone:
+Object: chair
+Horizontal position: ahead
+Zone: walking corridor
+Navigation relevance: high
+Temporal Guidance:
+Obstacle: chair
+History: unknown
+State: unknown
+Risk: UNKNOWN
+Audio: allowed
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=1 outcome=processed received_us=1405686 completed_us=1445955 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=23000 selection_us=22900 total_us=40269 received=1 processed=1 dropped=0 failed=0 discarded=0 detections=null
+Audio Guidance:
+"Chair ahead"
+ListenVisionPerf record=completed_frame timing_schema=direct_tensor_v2 frame=2 outcome=processed received_us=1608847 completed_us=1610048 prepare_us=null input_copy_us=null invoke_us=null output_view_us=null decode_nms_us=null worker_total_us=null worker_roundtrip_us=null guidance_us=323 selection_us=317 total_us=1201 received=2 processed=2 dropped=0 failed=0 discarded=0 detections=null
+00:16 +123: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/navigation_overlay_test.dart: corridor guides paint without intercepting controls
+00:17 +124: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: open settings command returns from camera and scrolls to settings
+00:17 +125: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: open settings command returns from camera and scrolls to settings
+00:17 +126: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: open settings command returns from camera and scrolls to settings
+00:17 +127: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: open settings command returns from camera and scrolls to settings
+00:19 +128: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: open settings command returns from camera and scrolls to settings
+00:19 +129: C:/Users/nuhan/Documents/listenvision-cp2/test/widget_test.dart: camera-first mode has only an accessible stop control at large text
+00:20 +130: C:/Users/nuhan/Documents/listenvision-cp2/test/widget_test.dart: camera-first mode has only an accessible stop control at large text
+00:20 +131: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: voice selection opens Android TTS settings through the UI boundary
+00:20 +132: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: voice selection opens Android TTS settings through the UI boundary
+00:20 +133: C:/Users/nuhan/Documents/listenvision-cp2/test/widget_test.dart: start opens camera mode and stop returns to setup
+00:21 +134: C:/Users/nuhan/Documents/listenvision-cp2/test/widget_test.dart: start opens camera mode and stop returns to setup
+00:21 +135: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: normal mode defaults to clean camera; developer mode is explicit
+00:21 +136: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: normal mode defaults to clean camera; developer mode is explicit
+00:22 +137: C:/Users/nuhan/Documents/listenvision-cp2/test/widget_test.dart: home has labelled, large manual and microphone controls
+Welcome history is available on Android only.
+00:22 +138: C:/Users/nuhan/Documents/listenvision-cp2/test/widgets/product_settings_test.dart: haptic setting uses existing controller and spoken confirmation
+00:22 +139: C:/Users/nuhan/Documents/listenvision-cp2/test/widget_test.dart: home settings remain accessible with large text
+00:23 +140: All tests passed!

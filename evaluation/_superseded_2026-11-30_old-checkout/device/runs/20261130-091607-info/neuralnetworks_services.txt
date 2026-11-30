@@ -1,0 +1,5 @@
+﻿
+33	android.security.identity: [android.security.identity.ICredentialStoreFactory]
+140	knox_ucsm_policy: [com.samsung.android.knox.ucm.configurator.IUniversalCredentialManager]
+
+

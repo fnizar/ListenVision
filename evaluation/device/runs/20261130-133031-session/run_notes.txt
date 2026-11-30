@@ -1,0 +1,7 @@
+﻿2026-11-30T13:30:31.5229138+08:00  Phase session on RFCN80MA1ZX
+2026-11-30T13:30:33.9868283+08:00  Battery stats reset; system told the cable is unplugged (USB still charges physically)
+2026-11-30T13:30:46.3086299+08:00  Tapped 'Start Guidance' at [68,1119][1013,1299]
+2026-11-30T13:36:03.4962693+08:00  Tapped 'Stop Guidance' at [34,2051][844,2173]
+2026-11-30T13:36:03.8843710+08:00  Battery state reset to real
+2026-11-30T13:36:07.9297490+08:00  Session complete: 20 samples
+2026-11-30T13:36:07.9387486+08:00  Output: C:\Users\nuhan\Documents\listenvision-final\evaluation\device\runs\20261130-133031-session

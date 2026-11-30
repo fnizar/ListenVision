@@ -1,0 +1,2 @@
+assets/flutter_assets/assets/models/listenvision_yoloe_320.tflite 40536502
+assets/flutter_assets/assets/models/yolo_model.tflite 12865854

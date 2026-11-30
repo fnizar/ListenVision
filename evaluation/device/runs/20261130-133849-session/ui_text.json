@@ -1,0 +1,11 @@
+{
+  "ui_home.xml": [
+    "ListenVision",
+    "Spoken obstacle warnings from your rear camera.",
+    "System state: Stopped. Camera off.",
+    "Start Guidance",
+    "Activate voice commands",
+    "Settings",
+    "Help and commands"
+  ]
+}

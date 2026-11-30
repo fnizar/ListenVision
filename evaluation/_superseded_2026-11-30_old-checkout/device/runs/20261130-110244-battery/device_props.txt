@@ -1,0 +1,7 @@
+﻿ro.product.model=SM-N981B
+ro.product.device=c1s
+ro.build.version.release=13
+ro.build.version.sdk=33
+ro.build.fingerprint=samsung/c1sxxx/c1s:13/TP1A.220624.014/N981BXXSIHYH3:user/release-keys
+ro.soc.model=Exynos 990
+ro.hardware=exynos990

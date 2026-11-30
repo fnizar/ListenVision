@@ -1,0 +1,8 @@
+﻿2026-11-30T13:38:49.2851888+08:00  Phase session on RFCN80MA1ZX
+2026-11-30T13:38:51.2683985+08:00  Battery stats reset; system told the cable is unplugged (USB still charges physically)
+2026-11-30T13:39:03.7027921+08:00  Tapped 'Start Guidance' at [68,1119][1013,1299]
+2026-11-30T13:44:36.8564268+08:00  Could not find 'Stop Guidance' on screen
+2026-11-30T13:44:37.0785657+08:00  Battery state reset to real
+2026-11-30T13:44:40.0554462+08:00  Session complete: 17 samples
+2026-11-30T13:44:40.0634334+08:00  Output: C:\Users\nuhan\Documents\listenvision-final\evaluation\device\runs\20261130-133849-session
+2026-11-30T13:46:05+08:00  Guidance stopped by tapping Stop Guidance at (438,2142) after the script; script could not find it because UI dumps fail while the developer readout updates.

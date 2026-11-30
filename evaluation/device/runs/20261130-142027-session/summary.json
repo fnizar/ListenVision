@@ -1,0 +1,103 @@
+{
+  "samples": 16,
+  "battery_pct": {
+    "n": 16,
+    "first": 84,
+    "last": 84,
+    "min": 84,
+    "max": 84,
+    "mean": 84,
+    "median": 84.0
+  },
+  "battery_temp_c": {
+    "n": 16,
+    "first": 31.2,
+    "last": 31.2,
+    "min": 31.2,
+    "max": 31.2,
+    "mean": 31.2,
+    "median": 31.2
+  },
+  "current_now": {
+    "n": 16,
+    "first": -123,
+    "last": -103,
+    "min": -1380,
+    "max": 313,
+    "mean": -265.88,
+    "median": -148.5
+  },
+  "app_cpu_pct": {
+    "n": 16,
+    "first": 237.0,
+    "last": 243.0,
+    "min": 236.0,
+    "max": 310.0,
+    "mean": 265.5,
+    "median": 266.5
+  },
+  "thermal_c": {
+    "AP": {
+      "n": 16,
+      "first": 38.8,
+      "last": 50.2,
+      "min": 38.8,
+      "max": 51.8
+    },
+    "BAT": {
+      "n": 16,
+      "first": 30.8,
+      "last": 36.0,
+      "min": 30.8,
+      "max": 36.0
+    },
+    "SKIN": {
+      "n": 16,
+      "first": 32.6,
+      "last": 39.4,
+      "min": 32.6,
+      "max": 39.7
+    }
+  },
+  "thermal_status_changes": [
+    [
+      "2026-11-30T14:21:02.3504327+08:00",
+      0
+    ],
+    [
+      "2026-11-30T14:23:59.1084612+08:00",
+      1
+    ]
+  ],
+  "developer_panel": {
+    "fps": null,
+    "inference_ms": null,
+    "total_latency_ms": null,
+    "dropped_pct": null
+  },
+  "backend_log_lines": 22,
+  "backend_log_examples": [
+    "11-30 14:20:56.315 19320 19320 I tflite  : Initialized TensorFlow Lite runtime.",
+    "11-30 14:20:56.328 19320 19320 I tflite  : Created TensorFlow Lite delegate for NNAPI.",
+    "11-30 14:20:56.329 19320 19320 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 14:20:56.330 19320 19320 I TypeManager: Failed to read /vendor/etc/nnapi_extensions_app_allowlist ; No app allowlisted for vendor extensions use.",
+    "11-30 14:20:56.379 19320 19320 I flutter : ListenVisionExecution model=yolov8n-coco executor=nnapi threads=2 (NNAPI may still run part of the graph on CPU; not observable)",
+    "11-30 14:20:56.443 19861 19861 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 14:20:56.520   780 19894 I VPL_Library: Loading EDEN model file: /system/vendor/firmware/NPU_NFD_P4.7.tflite, HW: NPU, mode: NORMAL",
+    "11-30 14:20:56.536   780 19894 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName NCP",
+    "11-30 14:20:56.536   780 19894 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] ParseCompileInfo:1505: NPUC_VERSION : 1.4.3.h",
+    "11-30 14:20:56.536   780 19894 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 14:20:56.536   780 19894 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 14:20:56.536   780 19894 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 14:20:56.625   780 19894 I VPL_Library: EDEN library Initialized successfully.  modelname = /system/vendor/firmware/NPU_NFD_P4.7.tflite",
+    "11-30 14:21:04.876 32102 19373 I native  : I0000 00:00:1796019664.876065   19373 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" (as: MEMORY) ...",
+    "11-30 14:21:04.876 32102 19373 I native  : I0000 00:00:1796019664.876117   19373 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" of size 1790608",
+    "11-30 14:21:04.876 32102 19373 E tflite  : third_party/tensorflow/lite/core/subgraph.cc:1144 tensor.data.raw != nullptr was not true.",
+    "11-30 14:21:04.930 32102 19373 I native  : I0000 00:00:1796019664.930646   19373 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" (as: FILE) ...",
+    "11-30 14:21:04.930 32102 19373 I native  : I0000 00:00:1796019664.930677   19373 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" of size 2786320",
+    "11-30 14:21:05.003 32102 19373 I native  : I0000 00:00:1796019665.003169   19373 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" (as: FILE) ...",
+    "11-30 14:21:05.003 32102 19373 I native  : I0000 00:00:1796019665.003230   19373 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" of size 638952",
+    "11-30 14:21:05.145 32102 20281 I tflite  : Replacing 301 out of 301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).",
+    "11-30 14:26:21.690 20925 20925 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH"
+  ]
+}

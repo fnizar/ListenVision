@@ -1,0 +1,81 @@
+{
+  "ui_home.xml": [
+    "ListenVision",
+    "Spoken obstacle warnings from your rear camera.",
+    "System state: Ready. Camera off.",
+    "Start Guidance",
+    "Activate voice commands",
+    "Settings",
+    "Help and commands"
+  ],
+  "ui_live_000.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair ahead\nEstimated proximity: very close\nEstimated at most 0.5 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_002.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nPerson left\nEstimated proximity: nearby\nAbout 2.6 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_004.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair right\nEstimated proximity: very close\nAbout 0.9 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_006.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair right\nEstimated proximity: very close\nAbout 0.9 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_008.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair right\nEstimated proximity: very close\nAbout 0.9 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_010.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair right\nEstimated proximity: very close\nAbout 0.9 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_012.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair right\nEstimated proximity: very close\nAbout 0.9 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_014.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair ahead\nEstimated proximity: very close\nAbout 1.0 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_016.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair ahead\nEstimated proximity: very close\nAbout 1.0 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_018.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair ahead\nEstimated proximity: very close\nAbout 0.9 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ]
+}

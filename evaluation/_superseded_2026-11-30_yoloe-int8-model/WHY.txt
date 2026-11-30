@@ -1,0 +1,1 @@
+Offline YOLOE results produced with the 10 MB weight-only int8 export (SHA256 5bbb8040...), which is not the model in the 877153c APKs. Superseded by results/detection/yoloe_* using the float32 model (2b39cc22...). COCO results unaffected.

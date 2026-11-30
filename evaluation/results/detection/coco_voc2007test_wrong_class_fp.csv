@@ -1,0 +1,13 @@
+predicted_category,overlapped_ground_truth_class,count
+chair,sofa,6
+vehicle,bicycle,4
+vehicle,boat,3
+person,cat,3
+person,bird,3
+person,dog,2
+person,chair,2
+person,motorbike,2
+bicycle,motorbike,1
+person,sofa,1
+chair,person,1
+bicycle,car,1

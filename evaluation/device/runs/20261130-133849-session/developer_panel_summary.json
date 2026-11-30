@@ -1,0 +1,31 @@
+{
+  "source": "developer_panel_transcribed.csv (values read from screenshots; method: manual transcription of on-screen readout)",
+  "processed_fps": {
+    "n": 9,
+    "min": 2.6,
+    "max": 3.3,
+    "mean": 2.89,
+    "median": 2.8
+  },
+  "inference_ms": {
+    "n": 9,
+    "min": 254,
+    "max": 340,
+    "mean": 296.33,
+    "median": 300
+  },
+  "total_latency_ms": {
+    "n": 9,
+    "min": 266,
+    "max": 354,
+    "mean": 308.56,
+    "median": 310
+  },
+  "dropped_frames_pct": {
+    "n": 9,
+    "min": 88,
+    "max": 90,
+    "mean": 89.78,
+    "median": 90
+  }
+}

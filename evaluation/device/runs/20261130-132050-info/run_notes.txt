@@ -1,0 +1,3 @@
+﻿2026-11-30T13:20:50.8525038+08:00  Phase info on RFCN80MA1ZX
+2026-11-30T13:20:54.0435319+08:00  Info phase complete
+2026-11-30T13:20:54.0525239+08:00  Output: C:\Users\nuhan\Documents\listenvision-final\evaluation\device\runs\20261130-132050-info

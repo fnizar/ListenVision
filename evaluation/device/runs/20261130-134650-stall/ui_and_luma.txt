@@ -1,0 +1,9 @@
+ui_after_restore.xml ['Guidance active\nRear camera live', 'Live rear camera preview', 'Selected obstacle\nChair ahead\nEstimated proximity: very close\nAbout 0.8 m', 'Stop Guidance', 'Activate voice commands']
+ui_before_block.xml ['Guidance active\nRear camera live', 'Live rear camera preview', 'No current obstacle warning.', 'Stop Guidance', 'Activate voice commands']
+ui_blocked.xml ['Low light\nRear camera live. Detection may be unreliable.', 'Live rear camera preview', 'No current obstacle warning.', 'Stop Guidance', 'Activate voice commands']
+after_restore.png 128.5
+before_block.png 118.2
+blocked_12.png 0.4
+blocked_3.png 0.4
+blocked_6.png 0.4
+blocked_9.png 0.4

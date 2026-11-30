@@ -1,0 +1,11 @@
+Analyzing listenvision-cp2...                                   
+
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\screens\splash_screen.dart:19:9 - use_build_context_synchronously
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\services\model_service.dart:46:7 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\services\model_service.dart:50:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\services\model_service.dart:51:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\services\model_service.dart:52:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\services\model_service.dart:53:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\services\model_service.dart:54:5 - avoid_print
+
+7 issues found. (ran in 17.0s)

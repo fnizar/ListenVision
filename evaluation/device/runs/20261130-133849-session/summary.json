@@ -1,0 +1,98 @@
+{
+  "samples": 17,
+  "battery_pct": {
+    "n": 17,
+    "first": 100,
+    "last": 100,
+    "min": 100,
+    "max": 100,
+    "mean": 100,
+    "median": 100
+  },
+  "battery_temp_c": {
+    "n": 17,
+    "first": 32.8,
+    "last": 32.8,
+    "min": 32.8,
+    "max": 32.8,
+    "mean": 32.8,
+    "median": 32.8
+  },
+  "current_now": {
+    "n": 17,
+    "first": -1567,
+    "last": -331,
+    "min": -1567,
+    "max": 205,
+    "mean": -238.35,
+    "median": -158
+  },
+  "app_cpu_pct": {
+    "n": 17,
+    "first": 289.0,
+    "last": 367.0,
+    "min": 241.0,
+    "max": 367.0,
+    "mean": 282.94,
+    "median": 282.0
+  },
+  "thermal_c": {
+    "AP": {
+      "n": 17,
+      "first": 34.6,
+      "last": 52.1,
+      "min": 34.6,
+      "max": 52.5
+    },
+    "BAT": {
+      "n": 17,
+      "first": 32.7,
+      "last": 38.6,
+      "min": 32.7,
+      "max": 38.6
+    },
+    "SKIN": {
+      "n": 17,
+      "first": 32.9,
+      "last": 41.4,
+      "min": 32.9,
+      "max": 41.4
+    }
+  },
+  "thermal_status_changes": [
+    [
+      "2026-11-30T13:39:08.7712023+08:00",
+      0
+    ],
+    [
+      "2026-11-30T13:40:45.2091032+08:00",
+      1
+    ],
+    [
+      "2026-11-30T13:41:31.9545174+08:00",
+      2
+    ]
+  ],
+  "developer_panel": {
+    "fps": null,
+    "inference_ms": null,
+    "total_latency_ms": null,
+    "dropped_pct": null
+  },
+  "backend_log_lines": 13,
+  "backend_log_examples": [
+    "11-30 13:38:51.538  9147  9147 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 13:38:51.547  9147  9147 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 13:39:03.954  7345  7345 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 13:39:03.982  7345  7345 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 13:39:03.983  7345  7345 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 13:39:04.020  7345  7345 I flutter : ListenVisionExecution model=yoloe-11s-listenvision-320 executor=nnapi threads=2 (NNAPI may still run part of the graph on CPU; not observable)",
+    "11-30 13:39:04.057   780  9254 I VPL_Library: Loading EDEN model file: /system/vendor/firmware/NPU_NFD_P4.7.tflite, HW: NPU, mode: NORMAL",
+    "11-30 13:39:04.072   780  9254 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName NCP",
+    "11-30 13:39:04.072   780  9254 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] ParseCompileInfo:1505: NPUC_VERSION : 1.4.3.h",
+    "11-30 13:39:04.072   780  9254 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 13:39:04.072   780  9254 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 13:39:04.072   780  9254 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 13:39:04.158   780  9254 I VPL_Library: EDEN library Initialized successfully.  modelname = /system/vendor/firmware/NPU_NFD_P4.7.tflite"
+  ]
+}

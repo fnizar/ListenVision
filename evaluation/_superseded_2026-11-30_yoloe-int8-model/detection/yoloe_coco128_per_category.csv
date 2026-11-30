@@ -1,0 +1,6 @@
+category,gt_objects,tp,fn,fp,precision,recall,f1,ap50,fp_duplicate,fp_wrong_class,fp_mislocalised,fp_background
+person,254,116,138,19,0.8593,0.4567,0.5964,0.5321,0,2,8,9
+vehicle,70,18,52,6,0.75,0.2571,0.383,0.2728,2,1,2,1
+bicycle,6,1,5,1,0.5,0.1667,0.25,0.1667,0,1,0,0
+chair,35,17,18,14,0.5484,0.4857,0.5152,0.4418,0,3,2,9
+table,13,4,9,3,0.5714,0.3077,0.4,0.4162,0,0,0,3

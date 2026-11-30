@@ -1,0 +1,74 @@
+{
+  "note": "Reference expectations were written before any run. basis=safety: what a sighted guide would warn about first. basis=specification: what the proposal requires (only walking-path obstacles; a measured hazard outranks an unmeasured one). 'accept' lists every acceptable object id; an empty list means no warning is expected. Distances are the intended true distances; boxes are generated so the default calibration recovers them exactly.",
+  "image": {"width": 480, "height": 720},
+  "scenarios": [
+    {"id": "S01", "title": "Near person vs distant car", "basis": "safety", "objects": [
+      {"id": "a", "label": "person", "distance": 1.2, "x": 0.5},
+      {"id": "b", "label": "car", "distance": 6.0, "x": 0.5}], "accept": ["a"]},
+    {"id": "S02", "title": "Car and person both nearby", "basis": "safety", "objects": [
+      {"id": "a", "label": "car", "distance": 2.5, "x": 0.5},
+      {"id": "b", "label": "person", "distance": 2.0, "x": 0.45}], "accept": ["a"]},
+    {"id": "S03", "title": "Stairs vs chair, both nearby", "basis": "safety", "objects": [
+      {"id": "a", "label": "stairs", "distance": 2.0, "x": 0.5},
+      {"id": "b", "label": "chair", "distance": 2.5, "x": 0.55}], "accept": ["a"]},
+    {"id": "S04", "title": "Very close chair vs nearby stairs", "basis": "safety", "objects": [
+      {"id": "a", "label": "chair", "distance": 1.0, "x": 0.5},
+      {"id": "b", "label": "stairs", "distance": 2.5, "x": 0.5}], "accept": ["a"]},
+    {"id": "S05", "title": "Close person outside corridor vs table ahead", "basis": "specification", "objects": [
+      {"id": "a", "label": "person", "distance": 1.0, "x": 0.1},
+      {"id": "b", "label": "dining table", "distance": 2.5, "x": 0.5}], "accept": ["b"]},
+    {"id": "S06", "title": "Only side obstacles", "basis": "specification", "objects": [
+      {"id": "a", "label": "person", "distance": 1.0, "x": 0.85},
+      {"id": "b", "label": "chair", "distance": 1.2, "x": 0.1}], "accept": []},
+    {"id": "S07", "title": "Door and pole equally close", "basis": "safety", "objects": [
+      {"id": "a", "label": "door", "distance": 1.4, "x": 0.45},
+      {"id": "b", "label": "pole", "distance": 1.4, "x": 0.6}], "accept": ["a", "b"]},
+    {"id": "S08", "title": "Very close bin vs far vehicle", "basis": "safety", "objects": [
+      {"id": "a", "label": "trash bin", "distance": 0.8, "x": 0.5},
+      {"id": "b", "label": "car", "distance": 8.0, "x": 0.5}], "accept": ["a"]},
+    {"id": "S09", "title": "Wall at 1.5 m vs person at 1.6 m", "basis": "safety", "objects": [
+      {"id": "a", "label": "wall", "distance": 1.5, "x": 0.5},
+      {"id": "b", "label": "person", "distance": 1.6, "x": 0.5}], "accept": ["a"]},
+    {"id": "S10", "title": "Bicycle nearby vs person far", "basis": "safety", "objects": [
+      {"id": "a", "label": "bicycle", "distance": 2.9, "x": 0.5},
+      {"id": "b", "label": "person", "distance": 3.1, "x": 0.5}], "accept": ["a"]},
+    {"id": "S11", "title": "Person at corridor edge vs chair centre, same distance", "basis": "safety", "objects": [
+      {"id": "a", "label": "person", "distance": 2.0, "x": 0.31},
+      {"id": "b", "label": "chair", "distance": 2.0, "x": 0.5}], "accept": ["a", "b"]},
+    {"id": "S12", "title": "Empty frame", "basis": "specification", "objects": [], "accept": []},
+    {"id": "S13", "title": "Cluttered chairs with a close person", "basis": "safety", "objects": [
+      {"id": "a", "label": "chair", "distance": 1.2, "x": 0.4},
+      {"id": "b", "label": "chair", "distance": 2.0, "x": 0.55},
+      {"id": "c", "label": "chair", "distance": 3.0, "x": 0.65},
+      {"id": "d", "label": "chair", "distance": 4.0, "x": 0.35},
+      {"id": "e", "label": "chair", "distance": 5.0, "x": 0.5},
+      {"id": "f", "label": "person", "distance": 1.3, "x": 0.6}], "accept": ["a", "f"]},
+    {"id": "S14", "title": "Very close car outside corridor vs far person ahead", "basis": "specification", "objects": [
+      {"id": "a", "label": "car", "distance": 1.4, "x": 0.2},
+      {"id": "b", "label": "person", "distance": 4.0, "x": 0.5}], "accept": ["b"]},
+    {"id": "S15", "title": "Glass door vs table, both very close", "basis": "safety", "objects": [
+      {"id": "a", "label": "glass door", "distance": 1.0, "x": 0.5},
+      {"id": "b", "label": "table", "distance": 1.2, "x": 0.45}], "accept": ["a"]},
+    {"id": "S16", "title": "Pole vs chair, both far", "basis": "safety", "objects": [
+      {"id": "a", "label": "pole", "distance": 3.5, "x": 0.5},
+      {"id": "b", "label": "chair", "distance": 3.2, "x": 0.5}], "accept": ["a", "b"]},
+    {"id": "S17", "title": "Low-confidence very close table vs confident person", "basis": "safety", "objects": [
+      {"id": "a", "label": "dining table", "distance": 0.9, "x": 0.5, "confidence": 0.35},
+      {"id": "b", "label": "person", "distance": 1.4, "x": 0.55}], "accept": ["a", "b"]},
+    {"id": "S18", "title": "Stairs vs car, both very close", "basis": "safety", "objects": [
+      {"id": "a", "label": "stairs", "distance": 1.0, "x": 0.5},
+      {"id": "b", "label": "car", "distance": 1.2, "x": 0.5}], "accept": ["a", "b"]},
+    {"id": "S19", "title": "Pole with no measurable distance vs far chair", "basis": "specification", "objects": [
+      {"id": "a", "label": "pole", "unmeasured": true, "x": 0.5},
+      {"id": "b", "label": "chair", "distance": 4.0, "x": 0.5}], "accept": ["b"]},
+    {"id": "S20", "title": "Person at 0.6 m vs car at 1.0 m", "basis": "safety", "objects": [
+      {"id": "a", "label": "person", "distance": 0.6, "x": 0.5},
+      {"id": "b", "label": "car", "distance": 1.0, "x": 0.5}], "accept": ["a", "b"]},
+    {"id": "S21", "title": "Truck nearby vs motorcycle very close", "basis": "safety", "objects": [
+      {"id": "a", "label": "truck", "distance": 2.5, "x": 0.5},
+      {"id": "b", "label": "motorcycle", "distance": 1.4, "x": 0.5}], "accept": ["b"]},
+    {"id": "S22", "title": "Wall far vs bin nearby", "basis": "safety", "objects": [
+      {"id": "a", "label": "wall", "distance": 4.0, "x": 0.5},
+      {"id": "b", "label": "trash bin", "distance": 2.0, "x": 0.5}], "accept": ["b"]}
+  ]
+}

@@ -1,0 +1,4 @@
+listenvision-coco-arm64-release.apk 2b39cc22ac1591ab models/listenvision_yoloe_320.tflite
+listenvision-coco-arm64-release.apk 2c25a546beb09c09 models/yolo_model.tflite
+listenvision-yoloe-arm64-release.apk 2b39cc22ac1591ab models/listenvision_yoloe_320.tflite
+listenvision-yoloe-arm64-release.apk 2c25a546beb09c09 models/yolo_model.tflite

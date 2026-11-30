@@ -1,0 +1,6 @@
+From batterystats_full.txt history (reset 2026-11-30 13:53:55):
++0            level 100  charge counter 3920 mAh
++20m04.956s   level 83   charge counter 3296 mAh
+No plug-in event in the history for this run.
+Thermal status timeline: thermal_status_changes.csv (reached 3 at 13:57:52; 78 of 96 samples at status 3).
+Developer mode was off (app restarted before the stall phase; the setting resets on restart).

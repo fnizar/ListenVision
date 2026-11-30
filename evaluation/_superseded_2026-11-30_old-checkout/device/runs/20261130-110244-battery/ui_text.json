@@ -1,0 +1,130 @@
+{
+  "ui_home.xml": [
+    "ListenVision",
+    "Spoken obstacle warnings from your rear camera.",
+    "System state: Stopped. Camera off.",
+    "Start Guidance",
+    "Activate voice commands",
+    "Settings",
+    "Help and commands"
+  ],
+  "ui_live_000.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nTable ahead\nEstimated proximity: very close\nEstimated at most 0.3 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_006.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nTable ahead\nEstimated proximity: very close\nEstimated at most 0.3 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_012.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nTable ahead\nEstimated proximity: very close\nEstimated at most 0.3 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_018.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nTable ahead\nEstimated proximity: very close\nEstimated at most 0.2 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_024.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nWall ahead\nEstimated proximity: very close\nEstimated at most 0.7 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_030.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nWall ahead\nEstimated proximity: very close\nEstimated at most 0.7 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_036.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nWall ahead\nEstimated proximity: very close\nEstimated at most 0.7 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_042.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_048.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nWall ahead\nEstimated proximity: very close\nEstimated at most 0.7 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_054.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nWall ahead\nEstimated proximity: very close\nEstimated at most 0.7 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_060.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nWall ahead\nEstimated proximity: very close\nEstimated at most 0.7 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_066.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_072.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_078.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_084.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_090.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_096.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nChair ahead\nEstimated proximity: very close\nAbout 0.8 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ]
+}

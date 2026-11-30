@@ -1,0 +1,283 @@
+﻿Statistics since last charge:
+  System starts: 0, currently on battery: true
+  Estimated battery capacity: 3920 mAh
+  Last learned battery capacity: 4300 mAh
+  Min learned battery capacity: 4300 mAh
+  Max learned battery capacity: 4300 mAh
+  Time on battery: 5m 19s 248ms (100.0%) realtime, 5m 19s 248ms (100.0%) uptime
+  Time on battery screen off: 0ms (0.0%) realtime, 0ms (0.0%) uptime
+  Time on battery screen doze: 0ms (0.0%)
+  Total run time: 5m 19s 248ms realtime, 5m 19s 248ms uptime
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Start clock time: 2026-11-30-13-30-34
+  Screen on: 5m 19s 248ms (100.0%) 0x, Interactive: 5m 19s 248ms (100.0%)
+  Screen brightnesses:
+    dim 5m 19s 248ms (100.0%) -- auto 5m 19s 248ms 
+  Screen refresh rate:
+    NORMAL 5m 19s 248ms 
+  Total full wakelock time: 5m 19s 248ms
+
+  Mobile active info
+     Mobile active time: 0ms 
+     Mobile active 5G time: 0ms 
+
+  CONNECTIVITY POWER SUMMARY START
+  Logging duration for connectivity statistics: 5m 19s 248ms 
+  Cellular Statistics:
+     Cellular kernel active time: 0ms (0.0%)
+     Cellular Sleep time:  4m 52s 390ms (91.6%)
+     Cellular Idle time:   0ms (0.0%)
+     Cellular Rx time:     0ms (0.0%)
+     Cellular Tx time:     
+       less than 0dBm:  0ms (0.0%)
+       0dBm to 8dBm:  0ms (0.0%)
+       8dBm to 15dBm:  0ms (0.0%)
+       15dBm to 20dBm:  0ms (0.0%)
+       above 20dBm:  0ms (0.0%)
+     Cellular Battery drain: 0.929mAh
+     Active Cellular Radio Access Technology Breakdown:
+       (no activity)
+     Cellular data received: 0B
+     Cellular data sent: 0B
+     Cellular packets received: 0
+     Cellular packets sent: 0
+     Cellular Radio Access Technology: (no activity)
+     Cellular Rx signal strength (RSRP):
+       good (-108dBm to -98dBm):  5m 15s 396ms (98.8%) 
+       great (greater than -98dBm):  3s 852ms (1.2%) 
+  Wifi Statistics:
+     Wifi kernel active time: 0ms (0.0%)
+     WiFi Scan time:  4s 376ms (1.4%)
+     WiFi Sleep time:  3m 46s 769ms (71.0%)
+     WiFi Idle time:   1m 32s 390ms (28.9%)
+     WiFi Rx time:     82ms (0.0%)
+     WiFi Tx time:     12ms (0.0%)
+     WiFi Battery drain: 0.0302mAh
+     Wifi data received: 0B
+     Wifi data sent: 0B
+     Wifi packets received: 0
+     Wifi packets sent: 0
+     Wifi states:
+       disconn 5m 19s 248ms (100.0%) 
+     Wifi supplicant states:
+       disconn 5m 19s 248ms (100.0%) 
+     Wifi Rx signal strength (RSSI):
+         great (greater than -55dBm): 5m 19s 248ms (100.0%) 
+  GPS Statistics:
+     GPS signal quality (Top 4 Average CN0):
+      poor (less than 20 dBHz): 0ms (0.0%) 
+      good (greater than 20 dBHz): 0ms (0.0%) 
+  CONNECTIVITY POWER SUMMARY END
+
+  Bluetooth total received: 0B, sent: 0B
+  Bluetooth scan time: 5m 19s 248ms 
+     Bluetooth Idle time:   0ms (0.0%)
+     Bluetooth Rx time:     0ms (0.0%)
+     Bluetooth Tx time:     0ms (0.0%)
+
+  Speaker Statistics:
+    level(media) 2: 9s 603ms 
+    level(media) 3: 2s 700ms 
+
+  Device battery use since last full charge
+    Amount discharged (lower bound): 0
+    Amount discharged (upper bound): 0
+    Amount discharged while screen on: 0
+    Amount discharged permil while screen on: 8
+    Amount discharged while screen off: 0
+    Amount discharged permil while screen off: 0
+    Amount discharged while screen doze: 0
+
+  Estimated power use (mAh):
+    Capacity: 4300, Rated: 4170, Typical: 4300, Computed drain: 0, actual drain: 0
+    Global
+      screen: 15.0 apps: 15.0 duration: 5m 19s 256ms 
+      camera: 34.5 apps: 34.5 duration: 5m 6s 842ms 
+      audio: 3.05 apps: 3.05 duration: 3m 30s 987ms 
+      system_services: 0.297 apps: 0.297
+      mobile_radio: 0.0887 apps: 0
+      sensors: 0.319 apps: 0.319
+      wifi: 0.0302 apps: 0.00236 duration: 1m 32s 390ms 
+      idle: 3.26 apps: 0 duration: 5m 19s 256ms 
+    UID u0a347: 34.5 ( cpu=0 (13m 14s 579ms) camera=34.5 (5m 6s 842ms) system_services=0.0180 sensors=0.00854 (2m 33s 700ms) ) 
+    UID u0a244: 3.13 ( cpu=0 (6s 615ms) audio=3.05 (3m 30s 987ms) system_services=0.0838 ) 
+    UID u0a108: 0.0722 ( cpu=0 (1s 492ms) system_services=0.0722 ) 
+    UID u0a131: 0.0387 ( cpu=0 (484ms) system_services=0.0387 ) 
+    UID u0a44: 0.0346 ( cpu=0 (1s 592ms) system_services=0.0346 sensors=0.0000443 (2m 39s 628ms) ) 
+    UID u0a237: 0.0306 ( cpu=0 (1s 309ms) system_services=0.0173 sensors=0.0133 (2m 39s 628ms) ) 
+    UID u0a265: 0.00943 ( cpu=0 (930ms) system_services=0.00943 ) 
+    UID u0a102: 0.00461 ( cpu=0 (344ms) system_services=0.00461 ) 
+    UID u0a48: 0.00356 ( cpu=0 (58ms) system_services=0.00356 ) 
+    UID 1010: 0.00236 fg: 0.00236 ( cpu=0 (59ms) wifi=0.00236 (94ms) wifi:fg=0.00236 ) 
+    UID u0a224: 0.00187 ( cpu=0 (126ms) system_services=0.00187 ) 
+    UID u0a58: 0.00168 ( cpu=0 (24ms) system_services=0.00168 ) 
+    UID u0a69: 0.00168 ( cpu=0 (98ms) system_services=0.00168 ) 
+    UID u0a72: 0.00168 ( cpu=0 (32ms) system_services=0.00168 ) 
+    UID u0a91: 0.00168 ( cpu=0 (23ms) system_services=0.00168 ) 
+    UID u0a120: 0.00168 ( cpu=0 (29ms) system_services=0.00168 ) 
+    UID u0a139: 0.00168 ( cpu=0 (39ms) system_services=0.00168 ) 
+    UID u0a153: 0.00168 ( cpu=0 (28ms) system_services=0.00168 ) 
+    UID u0a113: 0.000629 ( cpu=0 (10ms) system_services=0.000629 ) 
+    UID u0a278: 0.000279 ( cpu=0 (6ms) system_services=0.000279 ) 
+    UID u0a59: 0.000140 ( cpu=0 (73ms) system_services=0.000140 ) 
+    UID u0a114: 0.000140 ( cpu=0 (493ms) system_services=0.000140 ) 
+    UID u0a227: 0.0000698 ( system_services=0.0000698 ) 
+
+  All screen wake reasons:
+  1000:android.server.power:PLUGGED:true: 0 times
+  1000:android.server.power:PLUGGED:false: 0 times
+  1000:android.policy:POWER: 8 times
+  1000:android.policy:KEY: 11 times
+  1000:android.server.am:TURN_ON:handleTurnScreenOn::com.google.android.cellbroadcastreceiver: 1 times
+  1000:android.server.am:TURN_ON:handleTurnScreenOn::com.samsung.android.app.notes: 2 times
+
+  CPU freqs: 442000 546000 650000 806000 949000 1053000 1157000 1300000 1456000 1586000 1742000 1846000 1950000 2002000 507000 650000 754000 845000 962000 1066000 1222000 1404000 1508000 1586000 1690000 1794000 1898000 2002000 2106000 2210000 2314000 2400000 2504000 546000 650000 754000 858000 962000 1066000 1170000 1274000 1378000 1482000 1586000 1690000 1794000 1898000 2002000 2106000 2210000 2314000 2418000 2522000 2626000 2730000
+
+  1000:
+    User activity: 2 button, 1 touch
+    Wake lock *alarm* realtime
+    Wake lock *telephony-radio* realtime
+    Wake lock com.android.server.stats.StatsCompanionService$PullingAlarmListener realtime
+    Sensor 1: 2m 33s 233ms blamed realtime, 5m 6s 465ms realtime (1 times), 5m 6s 465ms background (1 times)
+    Sensor 2: 5m 6s 452ms realtime (1 times), 5m 6s 452ms background (1 times)
+    Sensor 10: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 15: 2m 39s 624ms blamed realtime, 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 33: 5s 872ms realtime (31 times), 5s 872ms background (31 times)
+    Sensor 35: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 41: 1s 132ms realtime (5 times), 1s 132ms background (5 times)
+    Sensor 42: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 49: 2m 39s 624ms blamed realtime, 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 51: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 52: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 56: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 16777238: 5m 19s 248ms realtime (0 times), 5m 19s 248ms background (0 times)
+    Sensor 33554433: 5m 6s 448ms realtime (1 times), 5m 6s 448ms background (1 times)
+    Total cpu time: u=45s 721ms s=31s 770ms 
+    Total cpu time per freq: 110 25 36 47 3027 4379 4739 10934 9309 6547 8498 5411 5160 9257 207 146 118 155 225 247 474 642 508 408 514 567 650 532 608 439 450 673 312 21 7 16 8 19 27 33 50 35 38 48 67 33 21 30 44 38 27 34 35 38 132
+    Proc android.hardware.health@2.1-service-samsung:
+      CPU: 30ms usr + 130ms krn ; 0ms fg
+    Proc android.hardware.memtrack@1.0-service:
+      CPU: 280ms usr + 60ms krn ; 0ms fg
+    Proc ss_conn_daemon2:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+    Proc android.hardware.neuralnetworks@1.3-service.eden-drv:
+      CPU: 20ms usr + 0ms krn ; 0ms fg
+    Proc servicemanager:
+      CPU: 340ms usr + 190ms krn ; 0ms fg
+    Proc android:drmService:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+    Proc com.sec.android.sdhms:
+      CPU: 530ms usr + 440ms krn ; 0ms fg
+    Proc com.android.settings:
+      CPU: 240ms usr + 70ms krn ; 0ms fg
+    Proc android.hardware.graphics.composer@2.3-service:
+      CPU: 5s 280ms usr + 3s 810ms krn ; 0ms fg
+    Proc com.samsung.android.fmm:
+      CPU: 20ms usr + 10ms krn ; 0ms fg
+    Proc android.system.suspend@1.0-service:
+      CPU: 80ms usr + 150ms krn ; 0ms fg
+    Proc com.samsung.sec.android.teegris.tui_service:
+      CPU: 130ms usr + 190ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.thermal@1.0-service:
+      CPU: 10ms usr + 140ms krn ; 0ms fg
+    Proc com.sec.android.app.dexonpc:
+      CPU: 90ms usr + 30ms krn ; 0ms fg
+    Proc perfsdkserver:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc perfmond:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc com.sec.android.diagmonagent:
+      CPU: 20ms usr + 0ms krn ; 0ms fg
+    Proc mcpsd:
+      CPU: 40ms usr + 50ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.biometrics.fingerprint@3.0-service:
+      CPU: 30ms usr + 40ms krn ; 0ms fg
+    Proc android.hardware.sensors@2.0-service.multihal:
+      CPU: 770ms usr + 2s 600ms krn ; 0ms fg
+    Proc android.hardware.graphics.allocator@2.0-service:
+      CPU: 10ms usr + 60ms krn ; 0ms fg
+    Proc com.sec.imsservice:
+      CPU: 100ms usr + 60ms krn ; 0ms fg
+    Proc surfaceflinger:
+      CPU: 24s 550ms usr + 12s 420ms krn ; 0ms fg
+    Proc system:
+      CPU: 9s 740ms usr + 8s 160ms krn ; 0ms fg
+    Proc smdexe:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc hwservicemanager:
+      CPU: 30ms usr + 20ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.light-service:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.hyper-service:
+      CPU: 20ms usr + 50ms krn ; 0ms fg
+    Proc android.hardware.power.samsung-service:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc argosd:
+      CPU: 200ms usr + 230ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.vibrator@2.2-service:
+      CPU: 10ms usr + 180ms krn ; 0ms fg
+    Proc com.samsung.android.vtcamerasettings:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+    Proc vndservicemanager:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+    Apk com.samsung.android.fmm:
+      Wakeup alarm *walarm*:pidShufflingTimer: 0 times
+    Apk com.sec.android.diagmonagent:
+      Service com.sec.android.diagmonagent.sa.receiver.CFLogIntentService:
+        Created for: 0ms uptime
+        Starts: 3, launches: 3
+    Apk android:
+      Service com.android.server.DrmEventService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+    Apk com.samsung.android.vtcamerasettings:
+      Service com.samsung.android.vtcamerasettings.ObserveCameraStateService:
+        Created for: 30ms uptime
+        Starts: 1, launches: 1
+  u0a347:
+    Wake lock *vibrator* realtime
+    Wake lock WindowManager: 5m 19s 248ms full (0 times) (running) realtime
+    TOTAL wake: 5m 19s 248ms full realtime
+    Camera: 5m 6s 834ms realtime (1 times) (running)
+    Sensor 1: 2m 33s 697ms blamed realtime, 5m 6s 929ms realtime (1 times)
+    Vibrator: 11m 10s 0ms realtime (134 times)
+    Foreground activities: 5m 19s 248ms realtime (0 times) (running)
+    Top for: 5m 19s 248ms 
+    Total running: 5m 19s 248ms 
+    Total cpu time: u=11m 19s 605ms s=1m 54s 974ms 
+    Total cpu time per freq: 0 1 1 2 4393 8150 10784 26314 29194 22963 33929 20875 16743 26314 685 1236 1786 2779 5382 7123 13701 23088 18724 16733 22649 26518 30594 24428 27458 23467 22097 38544 17959 451 513 1396 3449 7196 10523 14165 17406 15086 14738 13125 15353 18005 11700 17655 17008 18817 19832 16689 15640 11927 3107
+    Cpu times per freq at state Top: 0 1 1 2 4393 8150 10784 26314 29188 22965 33951 20875 16743 26312 685 1236 1786 2779 5382 7123 13701 23088 18724 16733 22649 26518 30594 24429 27461 23467 22102 38545 17957 451 513 1396 3449 7196 10523 14165 17406 15086 14738 13125 15375 18005 11700 17655 17008 18817 19832 16689 15640 11927 3107
+    Proc com.example.listenvision:
+      CPU: 9m 46s 210ms usr + 1m 39s 490ms krn ; 0ms fg
+
+Per process state tracking available: true
+Total cpu time reads: 22596
+Batching Duration (min): 1266
+All UID cpu time reads since the later of device start or stats reset: 8
+UIDs removed since the later of device start or stats reset: 0
+Currently mapped isolated uids:
+  1037->1000 (ref count = 1)
+
+BatteryStats constants:
+    track_cpu_active_cluster_time=true
+    kernel_uid_readers_throttle_time=1000
+    external_stats_collection_rate_limit_ms=600000
+    battery_level_collection_delay_ms=300000
+    procstate_change_collection_delay_ms=60000
+    max_history_files=32
+    max_history_buffer_kb=128
+    battery_charged_delay_ms=900000
+
+On battery measured charge stats (microcoulombs) 
+    Not supported on this device.
+
+Companion Device Baterry Infos: 
+    [ 000000_0, 2, 100, -1, -1, -1, 5 ]
+

@@ -1,0 +1,11 @@
+﻿
+DM,FC Y android.hardware.neuralnetworks@1.0::IDevice/eden-drv                                         N/A        N/A   
+ 
+DM,FC Y android.hardware.neuralnetworks@1.1::IDevice/eden-drv                                         N/A        N/A   
+ 
+DM,FC Y android.hardware.neuralnetworks@1.2::IDevice/eden-drv                                         N/A        N/A   
+ 
+DM,FC Y android.hardware.neuralnetworks@1.3::IDevice/eden-drv                                         N/A        N/A   
+ 
+
+

@@ -1,0 +1,4 @@
+﻿List of devices attached
+RFCN80MA1ZX            device product:c1sxxx model:SM_N981B device:c1s transport_id:12
+172.20.10.2:5555       offline product:c1sxxx model:SM_N981B device:c1s transport_id:11
+

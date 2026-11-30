@@ -1,0 +1,125 @@
+{
+  "samples": 26,
+  "battery_pct": {
+    "n": 26,
+    "first": 61,
+    "last": 61,
+    "min": 61,
+    "max": 61,
+    "mean": 61,
+    "median": 61.0
+  },
+  "battery_temp_c": {
+    "n": 26,
+    "first": 26.4,
+    "last": 26.4,
+    "min": 26.4,
+    "max": 26.4,
+    "mean": 26.4,
+    "median": 26.4
+  },
+  "current_now": {
+    "n": 26,
+    "first": -288,
+    "last": -17,
+    "min": -1562,
+    "max": 245,
+    "mean": -316.92,
+    "median": -147.5
+  },
+  "app_cpu_pct": null,
+  "thermal_c": {
+    "AP": {
+      "n": 26,
+      "first": 33.0,
+      "last": 48.2,
+      "min": 33.0,
+      "max": 48.2
+    },
+    "BAT": {
+      "n": 26,
+      "first": 26.8,
+      "last": 34.4,
+      "min": 26.8,
+      "max": 34.4
+    },
+    "SKIN": {
+      "n": 26,
+      "first": 28.3,
+      "last": 37.8,
+      "min": 28.3,
+      "max": 37.8
+    }
+  },
+  "developer_panel": {
+    "ui_home.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_000.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_006.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_012.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_018.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_024.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    }
+  },
+  "backend_log_lines": 30,
+  "backend_log_examples": [
+    "11-30 09:18:51.209 32102 32126 I native  : I0000 00:00:1796001531.209162   32126 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" (as: MEMORY) ...",
+    "11-30 09:18:51.209 32102 32126 I native  : I0000 00:00:1796001531.209404   32126 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" of size 1790608",
+    "11-30 09:18:51.219 32102 32126 E tflite  : third_party/tensorflow/lite/core/subgraph.cc:1144 tensor.data.raw != nullptr was not true.",
+    "11-30 09:18:51.268 32102 32126 I native  : I0000 00:00:1796001531.268649   32126 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" (as: FILE) ...",
+    "11-30 09:18:51.268 32102 32126 I native  : I0000 00:00:1796001531.268904   32126 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" of size 2786320",
+    "11-30 09:18:51.348 32102 32126 I native  : I0000 00:00:1796001531.348381   32126 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" (as: FILE) ...",
+    "11-30 09:18:51.348 32102 32126 I native  : I0000 00:00:1796001531.348603   32126 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" of size 638952",
+    "11-30 09:18:51.539 32102 16617 I tflite  : Replacing 301 out of 301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).",
+    "11-30 09:19:02.470 16546 16546 I tflite  : Initialized TensorFlow Lite runtime.",
+    "11-30 09:19:02.500 16546 16546 I tflite  : Created TensorFlow Lite delegate for NNAPI.",
+    "11-30 09:19:02.501 16546 16546 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 09:19:02.504 16546 16546 I TypeManager: Failed to read /vendor/etc/nnapi_extensions_app_allowlist ; No app allowlisted for vendor extensions use.",
+    "11-30 09:19:02.560 16546 16546 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 09:19:02.562 16546 16546 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 09:19:02.616 16546 16546 I flutter : ListenVisionExecution model=yoloe-11s-listenvision-320 executor=nnapi threads=2 (NNAPI may still run part of the graph on CPU; not observable)",
+    "11-30 09:19:02.802   780 16831 I VPL_Library: Loading EDEN model file: /system/vendor/firmware/NPU_NFD_P4.7.tflite, HW: NPU, mode: NORMAL",
+    "11-30 09:19:02.852   780 16831 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName NCP",
+    "11-30 09:19:02.853   780 16831 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] ParseCompileInfo:1505: NPUC_VERSION : 1.4.3.h",
+    "11-30 09:19:02.854   780 16831 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 09:19:02.854   780 16831 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 09:19:02.854   780 16831 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 09:19:02.985   780 16831 I VPL_Library: EDEN library Initialized successfully.  modelname = /system/vendor/firmware/NPU_NFD_P4.7.tflite",
+    "11-30 09:19:05.159 32102 16595 I native  : I0000 00:00:1796001545.159770   16595 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" (as: MEMORY) ...",
+    "11-30 09:19:05.159 32102 16595 I native  : I0000 00:00:1796001545.159810   16595 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" of size 1790608",
+    "11-30 09:19:05.160 32102 16595 E tflite  : third_party/tensorflow/lite/core/subgraph.cc:1144 tensor.data.raw != nullptr was not true.",
+    "11-30 09:19:05.205 32102 16595 I native  : I0000 00:00:1796001545.205901   16595 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" (as: FILE) ...",
+    "11-30 09:19:05.205 32102 16595 I native  : I0000 00:00:1796001545.205920   16595 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" of size 2786320",
+    "11-30 09:19:05.267 32102 16595 I native  : I0000 00:00:1796001545.267892   16595 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" (as: FILE) ...",
+    "11-30 09:19:05.267 32102 16595 I native  : I0000 00:00:1796001545.267916   16595 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" of size 638952",
+    "11-30 09:19:05.340 32102 16986 I tflite  : Replacing 301 out of 301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main)."
+  ]
+}

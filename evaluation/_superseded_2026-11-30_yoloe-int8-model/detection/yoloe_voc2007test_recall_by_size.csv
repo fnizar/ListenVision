@@ -1,0 +1,16 @@
+category,size_bin,gt_objects,detected,recall
+person,small(<1% of image),536,236,0.4403
+person,medium(1-10%),1830,1452,0.7934
+person,large(>10%),2162,2028,0.9380
+vehicle,small(<1% of image),178,64,0.3596
+vehicle,medium(1-10%),658,415,0.6307
+vehicle,large(>10%),903,823,0.9114
+bicycle,small(<1% of image),2,1,0.5000
+bicycle,medium(1-10%),126,81,0.6429
+bicycle,large(>10%),209,176,0.8421
+chair,small(<1% of image),16,4,0.2500
+chair,medium(1-10%),484,299,0.6178
+chair,large(>10%),256,180,0.7031
+table,small(<1% of image),1,0,0.0000
+table,medium(1-10%),33,6,0.1818
+table,large(>10%),172,112,0.6512

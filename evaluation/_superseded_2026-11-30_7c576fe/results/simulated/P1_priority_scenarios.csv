@@ -1,0 +1,45 @@
+scenario,title,basis,policy,acceptable,selected,matches_reference,order_invariant,estimated_distances
+S01,"Near person vs distant car",safety,tiered,a,a,true,true,person:1.20 vehicle:6.00
+S01,"Near person vs distant car",safety,additive,a,a,true,true,person:1.20 vehicle:6.00
+S02,"Car and person both nearby",safety,tiered,a,a,true,true,vehicle:2.50 person:2.00
+S02,"Car and person both nearby",safety,additive,a,a,true,false,vehicle:2.50 person:2.00
+S03,"Stairs vs chair, both nearby",safety,tiered,a,a,true,true,stairs:2.00 chair:2.50
+S03,"Stairs vs chair, both nearby",safety,additive,a,a,true,true,stairs:2.00 chair:2.50
+S04,"Very close chair vs nearby stairs",safety,tiered,a,a,true,true,chair:1.00 stairs:2.50
+S04,"Very close chair vs nearby stairs",safety,additive,a,b,false,true,chair:1.00 stairs:2.50
+S05,"Close person outside corridor vs table ahead",specification,tiered,b,b,true,true,person:1.00 table:2.50
+S05,"Close person outside corridor vs table ahead",specification,additive,b,b,true,true,person:1.00 table:2.50
+S06,"Only side obstacles",specification,tiered,none,none,true,true,person:1.00 chair:1.20
+S06,"Only side obstacles",specification,additive,none,none,true,true,person:1.00 chair:1.20
+S07,"Door and pole equally close",safety,tiered,a|b,a,true,true,door:1.40 pole:1.40
+S07,"Door and pole equally close",safety,additive,a|b,a,true,false,door:1.40 pole:1.40
+S08,"Very close bin vs far vehicle",safety,tiered,a,a,true,true,trash bin:0.80 vehicle:8.00
+S08,"Very close bin vs far vehicle",safety,additive,a,a,true,true,trash bin:0.80 vehicle:8.00
+S09,"Wall at 1.5 m vs person at 1.6 m",safety,tiered,a,a,true,true,wall:1.50 person:1.60
+S09,"Wall at 1.5 m vs person at 1.6 m",safety,additive,a,b,false,true,wall:1.50 person:1.60
+S10,"Bicycle nearby vs person far",safety,tiered,a,a,true,true,bicycle:2.90 person:3.10
+S10,"Bicycle nearby vs person far",safety,additive,a,a,true,true,bicycle:2.90 person:3.10
+S11,"Person at corridor edge vs chair centre, same distance",safety,tiered,a|b,a,true,true,person:2.00 chair:2.00
+S11,"Person at corridor edge vs chair centre, same distance",safety,additive,a|b,a,true,true,person:2.00 chair:2.00
+S12,"Empty frame",specification,tiered,none,none,true,true,
+S12,"Empty frame",specification,additive,none,none,true,true,
+S13,"Cluttered chairs with a close person",safety,tiered,a|f,f,true,true,chair:1.20 chair:2.00 chair:3.00 chair:4.00 chair:5.00 person:1.30
+S13,"Cluttered chairs with a close person",safety,additive,a|f,f,true,true,chair:1.20 chair:2.00 chair:3.00 chair:4.00 chair:5.00 person:1.30
+S14,"Very close car outside corridor vs far person ahead",specification,tiered,b,b,true,true,vehicle:1.40 person:4.00
+S14,"Very close car outside corridor vs far person ahead",specification,additive,b,b,true,true,vehicle:1.40 person:4.00
+S15,"Glass door vs table, both very close",safety,tiered,a,a,true,true,door:1.00 table:1.20
+S15,"Glass door vs table, both very close",safety,additive,a,a,true,true,door:1.00 table:1.20
+S16,"Pole vs chair, both far",safety,tiered,a|b,a,true,true,pole:3.50 chair:3.20
+S16,"Pole vs chair, both far",safety,additive,a|b,a,true,true,pole:3.50 chair:3.20
+S17,"Low-confidence very close table vs confident person",safety,tiered,a|b,b,true,true,table:0.90 person:1.40
+S17,"Low-confidence very close table vs confident person",safety,additive,a|b,b,true,true,table:0.90 person:1.40
+S18,"Stairs vs car, both very close",safety,tiered,a|b,b,true,true,stairs:1.00 vehicle:1.20
+S18,"Stairs vs car, both very close",safety,additive,a|b,a,true,false,stairs:1.00 vehicle:1.20
+S19,"Pole with no measurable distance vs far chair",specification,tiered,b,b,true,true,pole:na chair:4.00
+S19,"Pole with no measurable distance vs far chair",specification,additive,b,a,false,false,pole:na chair:4.00
+S20,"Person at 0.6 m vs car at 1.0 m",safety,tiered,a|b,b,true,true,person:0.60 vehicle:1.00
+S20,"Person at 0.6 m vs car at 1.0 m",safety,additive,a|b,a,true,false,person:0.60 vehicle:1.00
+S21,"Truck nearby vs motorcycle very close",safety,tiered,b,b,true,true,vehicle:2.50 vehicle:1.40
+S21,"Truck nearby vs motorcycle very close",safety,additive,b,b,true,true,vehicle:2.50 vehicle:1.40
+S22,"Wall far vs bin nearby",safety,tiered,b,b,true,true,wall:4.00 trash bin:2.00
+S22,"Wall far vs bin nearby",safety,additive,b,b,true,true,wall:4.00 trash bin:2.00

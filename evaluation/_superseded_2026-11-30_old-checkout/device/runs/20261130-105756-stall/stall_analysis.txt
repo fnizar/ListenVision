@@ -1,0 +1,12 @@
+Stall phase rerun 2026-11-30 10:57:56-10:59:01 (+08:00), physical-device measurement. Supersedes 20261130-092553-stall (scene was dark before the block there).
+Guidance was already running when the script started ("Could not find 'Start Guidance'"); the UI confirms "Guidance active" before the block.
+Facts (source in brackets):
+- Camera privacy on 10:58:23.754, off 10:58:40.519 (16.8 s); Camera3-Device setCameraMute enabled=true/false [logcat_full.txt]
+- Mean preview luma (0-255): before_block 86.1, blocked_3/6/9/12 0.2, after_restore 88.3 [ui_and_luma.txt]
+- UI before: "Guidance active / Selected obstacle Table ahead, very close, at most 0.3 m"
+- UI during block: "Low light / Rear camera live. Detection may be unreliable." and "No current obstacle warning."
+- UI after restore: back to "Guidance active", Table ahead. No "Guidance interrupted"/"Guidance resumed" text at any point [ui_*.xml]
+- TTS synthesis requests: every ~2-3 s before the block (10:57:59-10:58:23.48); ONE during the block at 10:58:25.180 (+1.4 s after mute); none 10:58:25.18-10:58:42.06; resume every ~2-3 s from 10:58:42.064 (+1.5 s after unmute) [tts_synthesis_times.txt]
+- Release build does not log utterance text, so the wording of each request is not recorded.
+- STREAM_MUSIC volume 1/15 throughout [audio_*.txt]; speech audibility was not verified.
+Conclusion: low light was shown (UI) and one speech request fits the low-light alert timing; the camera-stalled alert was NOT shown, because Samsung camera privacy delivers black frames rather than stopping them, so the 5 s frame watchdog never trips. A true frame stall was not produced by this test.

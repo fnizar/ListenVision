@@ -1,0 +1,672 @@
+﻿== 2026-11-30T13:54:13.6323129+08:00
+Thermal Status: 0
+	Temperature{mValue=38.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=34.4, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=38.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:54:29.8740591+08:00
+Thermal Status: 0
+	Temperature{mValue=43.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=35.7, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=43.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:54:41.0930229+08:00
+Thermal Status: 0
+	Temperature{mValue=45.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=36.4, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=45.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:54:52.2745837+08:00
+Thermal Status: 1
+	Temperature{mValue=47.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=38.1, mType=3, mName=SKIN, mStatus=1}
+	Temperature{mValue=47.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:55:03.4652744+08:00
+Thermal Status: 1
+	Temperature{mValue=48.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=38.6, mType=3, mName=SKIN, mStatus=1}
+	Temperature{mValue=48.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:55:14.5924366+08:00
+Thermal Status: 1
+	Temperature{mValue=50.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=39.2, mType=3, mName=SKIN, mStatus=1}
+	Temperature{mValue=50.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:55:25.8861127+08:00
+Thermal Status: 1
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=39.9, mType=3, mName=SKIN, mStatus=1}
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:55:43.3742900+08:00
+Thermal Status: 2
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=40.4, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:55:54.4775333+08:00
+Thermal Status: 2
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=40.6, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:56:05.5644731+08:00
+Thermal Status: 2
+	Temperature{mValue=50.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=40.7, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=50.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:56:16.8071291+08:00
+Thermal Status: 2
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=40.9, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:56:28.0197719+08:00
+Thermal Status: 2
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.1, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:56:39.2262697+08:00
+Thermal Status: 2
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:56:55.9009201+08:00
+Thermal Status: 2
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.6, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:57:07.1326513+08:00
+Thermal Status: 2
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:57:18.3766949+08:00
+Thermal Status: 2
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:57:29.5213924+08:00
+Thermal Status: 2
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.9, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:57:40.8422090+08:00
+Thermal Status: 2
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.0, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:57:52.4020870+08:00
+Thermal Status: 3
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:58:10.3565993+08:00
+Thermal Status: 3
+	Temperature{mValue=53.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=53.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:58:21.7304755+08:00
+Thermal Status: 3
+	Temperature{mValue=52.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:58:33.2297204+08:00
+Thermal Status: 3
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:58:45.7404622+08:00
+Thermal Status: 3
+	Temperature{mValue=52.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.0, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:58:57.2675967+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:59:08.7643393+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:59:26.7451857+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:59:38.2671696+08:00
+Thermal Status: 3
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.6, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T13:59:49.7683302+08:00
+Thermal Status: 3
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:00:01.2382105+08:00
+Thermal Status: 3
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:00:13.0149359+08:00
+Thermal Status: 3
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:00:24.3614351+08:00
+Thermal Status: 3
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:00:42.0700549+08:00
+Thermal Status: 3
+	Temperature{mValue=50.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:00:53.9859247+08:00
+Thermal Status: 3
+	Temperature{mValue=50.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:01:05.3327448+08:00
+Thermal Status: 3
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:01:16.5854004+08:00
+Thermal Status: 3
+	Temperature{mValue=50.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:01:28.1617511+08:00
+Thermal Status: 3
+	Temperature{mValue=50.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.0, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:01:39.5951339+08:00
+Thermal Status: 3
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:01:58.0472898+08:00
+Thermal Status: 3
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:02:09.5969282+08:00
+Thermal Status: 3
+	Temperature{mValue=52.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:02:21.1674448+08:00
+Thermal Status: 3
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.6, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:02:32.4392162+08:00
+Thermal Status: 3
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:02:44.0417973+08:00
+Thermal Status: 3
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.4, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:02:56.5354543+08:00
+Thermal Status: 3
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.4, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:03:13.7343086+08:00
+Thermal Status: 3
+	Temperature{mValue=50.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:03:24.9107085+08:00
+Thermal Status: 3
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:03:36.1581911+08:00
+Thermal Status: 3
+	Temperature{mValue=50.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:03:47.3616889+08:00
+Thermal Status: 3
+	Temperature{mValue=50.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:03:58.5572616+08:00
+Thermal Status: 3
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:04:09.8849327+08:00
+Thermal Status: 3
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:04:26.9773011+08:00
+Thermal Status: 3
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:04:38.3225839+08:00
+Thermal Status: 3
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:04:49.5900494+08:00
+Thermal Status: 3
+	Temperature{mValue=50.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:05:00.6679316+08:00
+Thermal Status: 3
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:05:11.8997614+08:00
+Thermal Status: 3
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:05:23.0774441+08:00
+Thermal Status: 3
+	Temperature{mValue=50.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=50.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:05:40.2331948+08:00
+Thermal Status: 3
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:05:51.4908642+08:00
+Thermal Status: 3
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.4, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:06:02.7367371+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:06:13.9609727+08:00
+Thermal Status: 3
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:06:25.2940848+08:00
+Thermal Status: 3
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.1, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:06:36.6291245+08:00
+Thermal Status: 3
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.6, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:06:54.2155378+08:00
+Thermal Status: 3
+	Temperature{mValue=51.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.2, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:07:05.4905428+08:00
+Thermal Status: 3
+	Temperature{mValue=51.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:07:16.7670837+08:00
+Thermal Status: 3
+	Temperature{mValue=52.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:07:28.2461889+08:00
+Thermal Status: 3
+	Temperature{mValue=52.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.0, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:07:39.7979680+08:00
+Thermal Status: 3
+	Temperature{mValue=51.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.0, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:07:51.2442120+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.9, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:08:08.9979042+08:00
+Thermal Status: 3
+	Temperature{mValue=51.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.9, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:08:20.3597513+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:08:31.7344691+08:00
+Thermal Status: 3
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:08:43.4629342+08:00
+Thermal Status: 3
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:08:56.6212123+08:00
+Thermal Status: 3
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:09:08.1824761+08:00
+Thermal Status: 3
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.7, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:09:26.1507487+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:09:37.7204724+08:00
+Thermal Status: 3
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:09:48.9977611+08:00
+Thermal Status: 3
+	Temperature{mValue=51.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.8, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:10:00.4034466+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.9, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:10:11.8573994+08:00
+Thermal Status: 3
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=41.9, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:10:23.1668293+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.0, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.4, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:10:40.7949204+08:00
+Thermal Status: 3
+	Temperature{mValue=52.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:10:52.3270988+08:00
+Thermal Status: 3
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.0, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:11:03.5726431+08:00
+Thermal Status: 3
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:11:15.1327343+08:00
+Thermal Status: 3
+	Temperature{mValue=51.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=51.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:11:26.4756484+08:00
+Thermal Status: 3
+	Temperature{mValue=52.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.1, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:11:38.9799727+08:00
+Thermal Status: 3
+	Temperature{mValue=52.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.2, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:12:07.8854420+08:00
+Thermal Status: 3
+	Temperature{mValue=52.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.7, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.4, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.7, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:12:19.6825822+08:00
+Thermal Status: 3
+	Temperature{mValue=52.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.7, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.4, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.7, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:12:31.1543190+08:00
+Thermal Status: 3
+	Temperature{mValue=52.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.7, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.7, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:12:42.4108612+08:00
+Thermal Status: 3
+	Temperature{mValue=52.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:12:53.8675092+08:00
+Thermal Status: 3
+	Temperature{mValue=52.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.3, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:13:05.3504073+08:00
+Thermal Status: 3
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.4, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:13:23.0277611+08:00
+Thermal Status: 3
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:13:34.6452975+08:00
+Thermal Status: 3
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:13:45.9835967+08:00
+Thermal Status: 3
+	Temperature{mValue=52.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:13:57.4787176+08:00
+Thermal Status: 3
+	Temperature{mValue=52.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.9, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.5, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.9, mType=2, mName=BAT, mStatus=0}
+== 2026-11-30T14:14:08.9315904+08:00
+Thermal Status: 3
+	Temperature{mValue=52.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=39.0, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=42.6, mType=3, mName=SKIN, mStatus=3}
+	Temperature{mValue=52.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=39.0, mType=2, mName=BAT, mStatus=0}

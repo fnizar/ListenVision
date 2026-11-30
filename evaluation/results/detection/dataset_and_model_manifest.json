@@ -1,0 +1,18 @@
+{
+ "voc2007test": {
+  "source": "https://github.com/ultralytics/assets/releases/download/v0.0.0/VOCtest_06-Nov-2007.zip (official PASCAL VOC 2007 test set mirror)",
+  "images": 4952,
+  "annotations_sha256": "07fa559eae0bc3fb9278c5c9bb1d0104426130cf358cbe99acfc99ab4a775a31"
+ },
+ "coco128": {
+  "source": "https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip",
+  "images": 128,
+  "labels_sha256": "f9aa52c9c724c852adbcff06c019d47e575feae599646e7aa33d63b8f7d6032f",
+  "caution": "COCO train2017 images: the COCO detector was trained on these, so results are optimistic and secondary only"
+ },
+ "models": {
+  "yolo_model.tflite": "2c25a546beb09c090bbc00aa80759e7ce927093a6943d821d0b1f0a44b25fa4c (same file at db1cf69 and 877153c)",
+  "listenvision_yoloe_320.tflite": "2b39cc22ac1591ab19a23576171eb62ffa9ad5dbdaa22dcfe4b63a4a98b557eb (float32, commit 877153c; rerun 30 Nov 2026)"
+ },
+ "runtime": "LiteRT (ai-edge-litert) Python interpreter on a Linux x86-64 CPU, 2 threads. Timings from this machine are NOT phone measurements and are not reported."
+}

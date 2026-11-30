@@ -1,0 +1,45 @@
+<!-- Simulated-input evaluation. Source: results/simulated/P2_priority_noise_robustness.csv -->
+| Scenario | Policy | Trials | Same selection % | Acceptable % |
+|---|---|---|---|---|
+| S01 | tiered | 500 | 100.0 | 100.0 |
+| S01 | additive | 500 | 100.0 | 100.0 |
+| S02 | tiered | 500 | 100.0 | 100.0 |
+| S02 | additive | 500 | 50.4 | 50.4 |
+| S03 | tiered | 500 | 100.0 | 100.0 |
+| S03 | additive | 500 | 100.0 | 100.0 |
+| S04 | tiered | 500 | 100.0 | 100.0 |
+| S04 | additive | 500 | 100.0 | 0.0 |
+| S05 | tiered | 500 | 100.0 | 100.0 |
+| S05 | additive | 500 | 100.0 | 100.0 |
+| S06 | tiered | 500 | 100.0 | 100.0 |
+| S06 | additive | 500 | 100.0 | 100.0 |
+| S07 | tiered | 500 | 83.4 | 100.0 |
+| S07 | additive | 500 | 41.6 | 100.0 |
+| S08 | tiered | 500 | 100.0 | 100.0 |
+| S08 | additive | 500 | 100.0 | 100.0 |
+| S09 | tiered | 500 | 75.0 | 75.0 |
+| S09 | additive | 500 | 100.0 | 0.0 |
+| S10 | tiered | 500 | 44.4 | 44.4 |
+| S10 | additive | 500 | 47.6 | 47.6 |
+| S11 | tiered | 500 | 66.4 | 100.0 |
+| S11 | additive | 500 | 69.0 | 100.0 |
+| S13 | tiered | 500 | 100.0 | 100.0 |
+| S13 | additive | 500 | 100.0 | 100.0 |
+| S14 | tiered | 500 | 100.0 | 100.0 |
+| S14 | additive | 500 | 100.0 | 100.0 |
+| S15 | tiered | 500 | 100.0 | 100.0 |
+| S15 | additive | 500 | 100.0 | 100.0 |
+| S16 | tiered | 500 | 83.2 | 100.0 |
+| S16 | additive | 500 | 84.6 | 100.0 |
+| S17 | tiered | 500 | 84.4 | 100.0 |
+| S17 | additive | 500 | 100.0 | 100.0 |
+| S18 | tiered | 500 | 100.0 | 100.0 |
+| S18 | additive | 500 | 46.6 | 100.0 |
+| S19 | tiered | 500 | 100.0 | 100.0 |
+| S19 | additive | 500 | 52.0 | 48.0 |
+| S20 | tiered | 500 | 100.0 | 100.0 |
+| S20 | additive | 500 | 50.8 | 100.0 |
+| S21 | tiered | 500 | 81.0 | 81.0 |
+| S21 | additive | 500 | 82.4 | 82.4 |
+| S22 | tiered | 500 | 100.0 | 100.0 |
+| S22 | additive | 500 | 100.0 | 100.0 |

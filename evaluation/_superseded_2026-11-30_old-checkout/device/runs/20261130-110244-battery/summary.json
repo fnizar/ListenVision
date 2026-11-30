@@ -1,0 +1,200 @@
+{
+  "samples": 97,
+  "battery_pct": {
+    "n": 97,
+    "first": 67,
+    "last": 49,
+    "min": 49,
+    "max": 67,
+    "mean": 57.76,
+    "median": 58
+  },
+  "battery_temp_c": {
+    "n": 97,
+    "first": 33.4,
+    "last": 44.4,
+    "min": 33.4,
+    "max": 44.4,
+    "mean": 41.14,
+    "median": 41.5
+  },
+  "current_now": {
+    "n": 97,
+    "first": -1666,
+    "last": -58,
+    "min": -2707,
+    "max": -58,
+    "mean": -1511.33,
+    "median": -1519
+  },
+  "app_cpu_pct": {
+    "n": 97,
+    "first": 270.0,
+    "last": 328.0,
+    "min": 171.0,
+    "max": 351.0,
+    "mean": 281.03,
+    "median": 281.0
+  },
+  "thermal_c": {
+    "AP": {
+      "n": 97,
+      "first": 37.9,
+      "last": 59.4,
+      "min": 37.9,
+      "max": 59.4
+    },
+    "BAT": {
+      "n": 97,
+      "first": 33.4,
+      "last": 44.4,
+      "min": 33.4,
+      "max": 44.4
+    },
+    "SKIN": {
+      "n": 97,
+      "first": 34.0,
+      "last": 48.1,
+      "min": 34.0,
+      "max": 48.1
+    }
+  },
+  "developer_panel": {
+    "ui_home.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_000.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_006.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_012.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_018.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_024.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_030.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_036.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_042.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_048.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_054.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_060.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_066.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_072.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_078.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_084.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_090.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    },
+    "ui_live_096.xml": {
+      "frames": null,
+      "invoke_ms": null,
+      "total_ms": null,
+      "object": null
+    }
+  },
+  "backend_log_lines": 25,
+  "backend_log_examples": [
+    "11-30 11:02:57.915 16546 16546 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 11:02:57.943 16546 16546 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 11:02:57.944 16546 16546 W tflite  : NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!",
+    "11-30 11:02:57.975 16546 16546 I flutter : ListenVisionExecution model=yoloe-11s-listenvision-320 executor=nnapi threads=2 (NNAPI may still run part of the graph on CPU; not observable)",
+    "11-30 11:02:58.024   780 26315 I VPL_Library: Loading EDEN model file: /system/vendor/firmware/NPU_NFD_P4.7.tflite, HW: NPU, mode: NORMAL",
+    "11-30 11:02:58.030   780 26315 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName NCP",
+    "11-30 11:02:58.030   780 26315 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] ParseCompileInfo:1505: NPUC_VERSION : 1.4.3.h",
+    "11-30 11:02:58.030   780 26315 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 11:02:58.030   780 26315 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 11:02:58.030   780 26315 I EDEN    : [Exynos][EDEN][v1.6.23][NN::TfLiteConverter] CreateEdenOperation:399: builtinOpName Dequantization",
+    "11-30 11:02:58.119   780 26315 I VPL_Library: EDEN library Initialized successfully.  modelname = /system/vendor/firmware/NPU_NFD_P4.7.tflite",
+    "11-30 11:07:52.439 32102 16595 I native  : I0000 00:00:1796008072.439841   16595 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" (as: MEMORY) ...",
+    "11-30 11:07:52.439 32102 16595 I native  : I0000 00:00:1796008072.439930   16595 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/burdock_valerian_model.tflite\" of size 1790608",
+    "11-30 11:07:52.440 32102 16595 E tflite  : third_party/tensorflow/lite/core/subgraph.cc:1144 tensor.data.raw != nullptr was not true.",
+    "11-30 11:07:52.526 32102 16595 I native  : I0000 00:00:1796008072.526504   16595 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" (as: FILE) ...",
+    "11-30 11:07:52.526 32102 16595 I native  : I0000 00:00:1796008072.526553   16595 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/seanet_model.tflite\" of size 2786320",
+    "11-30 11:07:52.647 32102 16595 I native  : I0000 00:00:1796008072.647190   16595 data_source.cc:95] Opening data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" (as: FILE) ...",
+    "11-30 11:07:52.647 32102 16595 I native  : I0000 00:00:1796008072.647278   16595 data_source.cc:99] ... Opened data source \"/data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-seanet-r85/universal_carrier_pigeon_model.tflite\" of size 638952",
+    "11-30 11:07:53.805 32102 27102 I tflite  : Replacing 301 out of 301 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).",
+    "11-30 11:21:25.379 28807 28807 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 11:21:26.583 28807 28905 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 11:21:26.598 28807 28905 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 11:21:26.607 28807 28905 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 11:21:26.616 28807 28905 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH",
+    "11-30 11:21:26.629 28807 28905 D nativeloader: Extending system_exposed_libraries: libhumantracking.arcsoft.so:libPortraitDistortionCorrection.arcsoft.so:libPortraitDistortionCorrectionCali.arcsoft.so:libface_landmark.arcsoft.so:libFacialStickerEngine.arcsoft.so:libveengine.arcsoft.so:lib_pet_detection.arcsoft.so:libhigh_res.arcsoft.so:libimage_enhancement.arcsoft.so:libsuperresolution.arcsoft.so:libobjectcapture_jni.arcsoft.so:libobjectcapture.arcsoft.so:libobjectcapture_jni.arcsoft.so:libFacialAttributeDetection.arcsoft.so:libBeauty_v4.camera.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libVideoClassifier.camera.samsung.so:libtensorflowLite.dynamic_viewing.camera.samsung.so:libImageScreener.camera.samsung.so:libMyFilter.camera.samsung.so:libtflite2.myfilters.camera.samsung.so:libHIDTSnapJNI.camera.samsung.so:libSmartScan.camera.samsung.so:libRectify.camera.samsung.so:libDocRectifyWrapper.camera.samsung.so:libUltraWideDistortionCorrection.camera.samsung.so:libWideDistortionCorrection.camera.samsung.so:libH"
+  ]
+}

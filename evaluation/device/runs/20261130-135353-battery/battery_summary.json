@@ -1,0 +1,19 @@
+{
+  "window_start_sample": "2026-11-30T13:54:13.6323129+08:00",
+  "window_end_sample": "2026-11-30T14:14:08.9315904+08:00",
+  "window_minutes": 19.92,
+  "samples": 96,
+  "battery_pct_first": 100,
+  "battery_pct_last": 83,
+  "battery_pct_drop": 17,
+  "current_now_mA_mean": -1456.7,
+  "current_now_mA_median": -1439.5,
+  "current_now_mA_min": -2233,
+  "current_now_mA_max": -760,
+  "app_cpu_pct_of_one_core_mean": 278.1,
+  "app_cpu_pct_of_one_core_median": 278.0,
+  "history_charge_mAh_at_reset": 3920,
+  "history_plug_in_offset": null,
+  "history_charge_mAh_at_plug_in": null,
+  "note": "current_now sign: negative = discharging (mA, as reported by this phone). Samples after any plug-in excluded."
+}

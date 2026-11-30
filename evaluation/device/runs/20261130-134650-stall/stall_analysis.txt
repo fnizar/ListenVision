@@ -1,0 +1,15 @@
+Stall phase 2026-11-30 13:46:50-13:47:58 (+08:00). Physical-device measurement. Build: 877153c YOLOE APK c0976c4f...
+Note: Android camera privacy MUTES the camera (black frames keep arriving), so this tests the low-light path, not a true frame stall.
+App force-stopped before the run, so Developer mode was off (it resets on restart) and UI dumps worked.
+Facts (source in brackets):
+- Camera privacy on 13:47:18.471, off 13:47:35.712 (17.2 s); Camera3-Device setCameraMute enabled=true/false [logcat_full.txt]
+- Camera privacy was off when guidance started (13:47:03.555 isCameraPrivacyEnabled = false) [logcat_full.txt]
+- Mean preview luma (0-255, rows 400-1600): before_block 118.2, blocked_3/6/9/12 0.4, after_restore 128.5 [ui_and_luma.txt]
+- UI before: "Guidance active / No current obstacle warning."
+- UI during block: "Low light / Rear camera live. Detection may be unreliable." and "No current obstacle warning."
+- UI after restore: "Guidance active", "Chair ahead, very close, about 0.8 m"
+- No "Guidance interrupted" or "Guidance resumed" text in any dump [ui_*.xml]
+- TTS synthesis requests: regular before the block (last 13:47:15.682); ONE during the block at 13:47:20.181 (+1.7 s after mute); none 13:47:20.18-13:47:37.28; resume 13:47:37.281 (+1.6 s after unmute) [tts_synthesis_times.txt]
+- Utterance text is not logged by the release build, so the wording of each request is not recorded.
+- Media volume 1/15 before, during and after [audio_*.txt]; audibility not verified.
+Result: low-light warning shown on screen; one speech request at a time consistent with the low-light alert; camera-stalled alert did not fire (expected, frames never stop).

@@ -1,0 +1,2557 @@
+﻿Battery History (0% used, 6708 used of 4096KB, 10 strings using 307):
+                    0 (19) RESET:TIME: 2026-11-30-09-18-49
+                    0 (1) 061 status=charging health=good plug=usb temp=262 volt=4065 current=1195 ap_temp=26 pa_temp=-77 skin_temp=27 -wifi_ap -otg -high_speaker_volume -sub_screen -sub_screen_doze txshare_event=0x0 online=19 current_event=0x0 misc_event=0x30000 charge=2391 modemRailChargemAh=0 wifiRailChargemAh=0 +running +wake_lock +sensor +screen +plugged phone_signal_strength=good brightness=dim +video +wifi +charging +usb_data wifi_signal_strength=2 wifi_suppl=disconn +ble_scan
+                    0 (2) 061 top=1000:"com.android.settings"
+                    0 (2) 061 user=0:"0"
+                    0 (2) 061 userfg=0:"0"
+               +168ms (1) 061 -video
+               +224ms (2) 061 stats=0:"reset"
+               +481ms (2) 061 stats=0:"battery-state"
+               +490ms (3) 061 plug=none temp=264 volt=4080 -plugged -charging
+               +601ms (2) 061 -top=1000:"com.android.settings"
+               +669ms (2) 061 +top=u0a347:"com.example.listenvision"
+               +678ms (2) 061 pkgactive=u0a347:"com.example.listenvision"
+             +1s919ms (2) 061 +audio
+             +4s048ms (2) 061 +tmpwhitelist=1000:"broadcast:1002:android.bluetooth.device.action.NAME_CHANGED,reason:"
+             +4s049ms (2) 061 +tmpwhitelist=u0a44:"broadcast:1002:android.bluetooth.device.action.NAME_CHANGED,reason:"
+             +5s955ms (1) 061 +wifi_scan
+             +7s059ms (2) 061 -audio
+             +8s176ms (1) 061 -wifi_scan
+             +8s405ms (3) 061 current=976 ap_temp=29 pa_temp=-77 skin_temp=27
+             +9s382ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+             +9s895ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +10s470ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +10s529ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +10s561ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +10s590ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +11s860ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +11s919ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +12s936ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +12s985ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +13s141ms (1) 061 +camera
+            +13s146ms (2) 061 +audio
+            +14s496ms (2) 061 -audio
+            +15s700ms (2) 061 +audio
+            +19s035ms (2) 061 -audio
+            +22s541ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +22s626ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +23s708ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +23s793ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+            +24s081ms (2) 061 -tmpwhitelist=1000:"broadcast:1002:android.bluetooth.device.action.NAME_CHANGED,reason:"
+            +24s082ms (2) 061 -tmpwhitelist=u0a44:"broadcast:1002:android.bluetooth.device.action.NAME_CHANGED,reason:"
+            +25s946ms (1) 061 +wifi_scan
+            +28s177ms (1) 061 -wifi_scan
+            +33s042ms (2) 061 +audio
+            +35s680ms (2) 061 -audio
+            +36s683ms (2) 061 +audio
+            +38s395ms (3) 061 current=106 ap_temp=37 pa_temp=-77 skin_temp=30
+            +38s659ms (2) 061 -audio
+            +39s955ms (2) 061 +audio
+            +40s335ms (2) 061 -audio
+            +44s537ms (2) 061 +audio
+            +44s723ms (2) 061 -audio
+            +47s624ms (2) 061 +audio
+            +48s356ms (2) 061 -audio
+            +49s039ms (2) 061 +audio
+            +50s797ms (2) 061 -audio
+            +51s178ms (2) 061 +audio
+            +51s914ms (2) 061 -audio
+            +54s734ms (2) 061 +audio
+            +56s494ms (2) 061 -audio
+            +57s778ms (2) 061 +audio
+            +59s814ms (2) 061 -audio
+          +1m00s682ms (2) 061 stats=0:"procstate-change"
+          +1m00s682ms (1) 061
+          +1m01s176ms (2) 061 +audio
+          +1m02s016ms (2) 061 -audio
+          +1m02s414ms (2) 061 +audio
+          +1m02s734ms (2) 061 -audio
+          +1m03s313ms (2) 061 +audio
+          +1m04s695ms (2) 061 -audio
+          +1m05s433ms (2) 061 +audio
+          +1m05s958ms (1) 061 +wifi_scan
+          +1m08s221ms (1) 061 -wifi_scan
+          +1m08s410ms (3) 061 current=24 ap_temp=39 pa_temp=-77 skin_temp=31
+          +1m10s015ms (2) 061 -audio
+          +1m11s101ms (2) 061 +audio
+          +1m11s978ms (2) 061 -audio
+          +1m17s823ms (2) 061 +audio
+          +1m19s521ms (2) 061 -audio
+          +1m19s922ms (2) 061 +audio
+          +1m20s701ms (2) 061 -audio
+          +1m22s452ms (2) 061 +audio
+          +1m23s284ms (2) 061 -audio
+          +1m24s083ms (2) 061 +audio
+          +1m24s763ms (2) 061 -audio
+          +1m27s710ms (2) 061 +audio
+          +1m28s361ms (2) 061 -audio
+          +1m28s940ms (2) 061 +audio
+          +1m29s224ms (2) 061 -audio
+          +1m31s930ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +1m32s032ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +1m33s109ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +1m33s197ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +1m35s231ms (2) 061 +audio
+          +1m36s890ms (2) 061 -audio
+          +1m37s111ms (2) 061 +audio
+          +1m38s253ms (2) 061 -audio
+          +1m38s419ms (3) 061 current=-129 ap_temp=42 pa_temp=-77 skin_temp=33
+          +1m39s652ms (2) 061 +audio
+          +1m40s157ms (2) 061 -audio
+          +1m42s886ms (2) 061 +audio
+          +1m43s552ms (2) 061 -audio
+          +1m45s957ms (2) 061 +audio
+          +1m46s470ms (2) 061 -audio
+          +1m49s551ms (2) 061 +audio
+          +1m50s430ms (2) 061 -audio
+          +1m52s290ms (2) 061 +audio
+          +1m53s360ms (2) 061 -audio
+          +1m53s395ms (2) 061 +audio
+          +1m55s032ms (2) 061 -audio
+          +1m56s433ms (2) 061 +audio
+          +1m56s731ms (2) 061 -audio
+          +1m58s511ms (2) 061 +audio
+          +2m00s170ms (2) 061 -audio
+          +2m01s650ms (2) 061 +audio
+          +2m02s111ms (2) 061 -audio
+          +2m04s910ms (2) 061 +audio
+          +2m06s570ms (2) 061 -audio
+          +2m08s402ms (3) 061 current=-60 ap_temp=43 pa_temp=-77 skin_temp=33
+          +2m10s195ms (2) 061 +audio
+          +2m10s658ms (2) 061 -audio
+          +2m14s633ms (2) 061 +audio
+          +2m15s302ms (2) 061 -audio
+          +2m19s459ms (2) 061 +audio
+          +2m20s843ms (2) 061 -audio
+          +2m24s573ms (2) 061 +audio
+          +2m24s911ms (2) 061 -audio
+          +2m26s027ms (1) 061 +wifi_scan
+          +2m27s394ms (2) 061 +audio
+          +2m28s136ms (2) 061 -audio
+          +2m28s204ms (1) 061 -wifi_scan
+          +2m28s354ms (2) 061 +audio
+          +2m29s612ms (2) 061 -audio
+          +2m30s797ms (2) 061 +audio
+          +2m32s470ms (2) 061 -audio
+          +2m35s481ms (2) 061 +audio
+          +2m37s319ms (2) 061 -audio
+          +2m38s411ms (3) 061 current=-62 ap_temp=44 pa_temp=-77 skin_temp=34
+          +2m38s832ms (2) 061 +audio
+          +2m40s015ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +2m40s106ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +2m40s470ms (2) 061 -audio
+          +2m41s143ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +2m41s224ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +2m41s954ms (2) 061 +audio
+          +2m42s692ms (2) 061 -audio
+          +2m45s128ms (2) 061 +audio
+          +2m46s291ms (2) 061 -audio
+          +2m49s402ms (2) 061 +audio
+          +2m50s777ms (2) 061 -audio
+          +2m53s229ms (2) 061 +audio
+          +2m53s511ms (2) 061 -audio
+          +2m57s430ms (2) 061 +audio
+          +2m57s743ms (2) 061 -audio
+          +3m01s608ms (2) 061 +audio
+          +3m02s606ms (2) 061 -audio
+          +3m04s820ms (2) 061 +audio
+          +3m07s484ms (2) 061 -audio
+          +3m08s183ms (2) 061 +audio
+          +3m08s411ms (3) 061 current=-62 ap_temp=45 pa_temp=-77 skin_temp=35
+          +3m10s023ms (2) 061 -audio
+          +3m10s321ms (2) 061 +audio
+          +3m12s125ms (2) 061 -audio
+          +3m13s538ms (2) 061 +audio
+          +3m14s324ms (2) 061 -audio
+          +3m15s281ms (2) 061 +audio
+          +3m16s125ms (2) 061 -audio
+          +3m17s882ms (2) 061 +audio
+          +3m18s420ms (3) 061 current=-33 ap_temp=45 pa_temp=-77 skin_temp=35
+          +3m18s761ms (2) 061 -audio
+          +3m24s878ms (2) 061 +audio
+          +3m26s549ms (2) 061 -audio
+          +3m28s412ms (3) 061 current=-27 ap_temp=45 pa_temp=-77 skin_temp=35
+          +3m28s580ms (2) 061 +audio
+          +3m29s810ms (2) 061 -audio
+          +3m31s430ms (2) 061 +audio
+          +3m32s832ms (2) 061 -audio
+          +3m33s429ms (2) 061 +audio
+          +3m34s213ms (2) 061 -audio
+          +3m36s001ms (2) 061 +audio
+          +3m36s469ms (2) 061 -audio
+          +3m38s410ms (3) 061 current=-2 ap_temp=45 pa_temp=-77 skin_temp=35
+          +3m39s408ms (2) 061 +audio
+          +3m40s493ms (2) 061 -audio
+          +3m41s975ms (2) 061 +audio
+          +3m45s470ms (2) 061 -audio
+          +3m47s120ms (2) 061 +audio
+          +3m47s549ms (2) 061 -audio
+          +3m48s436ms (3) 061 current=-15 ap_temp=46 pa_temp=-77 skin_temp=36
+          +3m48s970ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +3m49s073ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +3m49s148ms (2) 061 +audio
+          +3m49s890ms (2) 061 -audio
+          +3m50s086ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +3m50s173ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +3m58s408ms (3) 061 current=-137 ap_temp=46 pa_temp=-77 skin_temp=36
+          +4m05s453ms (2) 061 +audio
+          +4m05s979ms (2) 061 -audio
+          +4m08s422ms (3) 061 current=-26 ap_temp=46 pa_temp=-77 skin_temp=36
+          +4m15s682ms (2) 061 +audio
+          +4m16s522ms (2) 061 -audio
+          +4m18s400ms (2) 061 +audio
+          +4m18s426ms (3) 061 current=-17 ap_temp=46 pa_temp=-77 skin_temp=36
+          +4m19s568ms (2) 061 -audio
+          +4m21s250ms (2) 061 +audio
+          +4m21s658ms (2) 061 -audio
+          +4m26s690ms (2) 061 +audio
+          +4m28s428ms (3) 061 current=-15 ap_temp=46 pa_temp=-77 skin_temp=36
+          +4m28s429ms (2) 061 -audio
+          +4m29s893ms (2) 061 +audio
+          +4m31s544ms (2) 061 -audio
+          +4m33s264ms (2) 061 +audio
+          +4m33s790ms (2) 061 -audio
+          +4m38s430ms (3) 061 current=-24 ap_temp=47 pa_temp=-77 skin_temp=36
+          +4m39s085ms (2) 061 +audio
+          +4m39s565ms (2) 061 -audio
+          +4m48s427ms (3) 061 current=-12 ap_temp=47 pa_temp=-77 skin_temp=36
+          +4m54s269ms (2) 061 +audio
+          +4m54s691ms (2) 061 -audio
+          +4m57s699ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +4m57s836ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +4m58s410ms (3) 061 current=18 ap_temp=48 pa_temp=-77 skin_temp=37
+          +4m58s841ms (2) 061 +job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +4m58s913ms (2) 061 -job=u0a108:"com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService"
+          +5m01s468ms (2) 061 +audio
+          +5m01s922ms (2) 061 -audio
+          +5m02s166ms (2) 061 +audio
+          +5m02s642ms (2) 061 -audio
+          +5m03s441ms (2) 061 +audio
+          +5m04s262ms (2) 061 -audio
+          +5m06s021ms (1) 061 +wifi_scan
+          +5m06s840ms (2) 061 +audio
+          +5m08s224ms (1) 061 -wifi_scan
+          +5m08s535ms (3) 061 current=-102 ap_temp=48 pa_temp=46 skin_temp=37
+          +5m11s106ms (2) 061 -audio
+          +5m11s676ms (2) 061 +audio
+          +5m12s202ms (2) 061 -audio
+          +5m13s880ms (2) 061 +audio
+          +5m17s940ms (2) 061 -audio
+          +5m18s529ms (3) 061 current=-129 ap_temp=48 pa_temp=46 skin_temp=37
+          +5m19s484ms (2) 061 +audio
+          +5m19s575ms (2) 061 stats=0:"dump"
+          +5m19s575ms (1) 061
+          +5m19s575ms (1) 061
+          +5m19s926ms (2) 061 -audio
+          +5m20s017ms (2) 061 stats=0:"dump"
+          +5m20s017ms (1) 061
+          +5m20s017ms (1) 061
+
+Per-PID Stats:
+  PID 1175 wake time: +5s114ms
+  PID 1652 wake time: +474ms
+  PID 1652 wake time: +178ms
+  PID 0 wake time: +3m52s772ms
+  PID 1175 wake time: +544ms
+  PID 1175 wake time: +1s907ms
+  PID 1175 wake time: +22ms
+  PID 25635 wake time: +468ms
+  PID 0 wake time: +1m40s997ms
+  PID 1175 wake time: +5s384ms
+
+Daily stats:
+  Current start time: 2026-11-30-04-05-28
+  Next min deadline: 2026-12-01-01-00-00
+  Next max deadline: 2026-12-01-03-00-00
+  Current daily discharge step durations:
+    #0: +1h10m36s619ms to 42 (power-save-off)
+    #1: +1h19m18s970ms to 43 (screen-off, power-save-off)
+    #2: +1h20m39s716ms to 44 (screen-off, power-save-off)
+      Discharge total time: 5d 8h 6m 16s 800ms  (from 3 steps)
+      Discharge screen off time: 5d 13h 18m 54s 300ms  (from 2 steps)
+  Current daily charge step durations:
+    #0: +1m32s42ms to 61 (power-save-off, device-idle-off)
+    #1: +1m31s996ms to 60 (power-save-off, device-idle-off)
+    #2: +1m31s765ms to 59 (screen-on, power-save-off, device-idle-off)
+    #3: +1m42s10ms to 58 (screen-on, power-save-off, device-idle-off)
+    #4: +1m31s828ms to 57 (screen-on, power-save-off, device-idle-off)
+    #5: +1m41s977ms to 56 (screen-on, power-save-off, device-idle-off)
+    #6: +1m42s13ms to 55 (power-save-off, device-idle-off)
+    #7: +1m41s989ms to 54 (screen-on, power-save-off, device-idle-off)
+    #8: +1m31s776ms to 53 (screen-on, power-save-off, device-idle-off)
+    #9: +1m41s52ms to 52 (screen-on, power-save-off, device-idle-off)
+    #10: +13m27s128ms to 51 (power-save-off, device-idle-off)
+    #11: +1m32s61ms to 50 (power-save-off, device-idle-off)
+    #12: +1m42s239ms to 49 (power-save-off, device-idle-off)
+    #13: +1m42s281ms to 48 (power-save-off, device-idle-off)
+    #14: +1m52s398ms to 47 (power-save-off, device-idle-off)
+    #15: +1m41s997ms to 46 (screen-on, power-save-off, device-idle-off)
+    #16: +1m52s195ms to 45 (screen-on, power-save-off, device-idle-off)
+    #17: +1m41s297ms to 44 (screen-on, power-save-off, device-idle-off)
+      Charge total time: 3h 51m 29s 100ms  (from 18 steps)
+      Charge screen on time: 2h 46m 18s 800ms  (from 10 steps)
+  Daily from 2026-11-29-03-06-18 to 2026-11-30-04-05-28:
+    Discharge step durations:
+      #0: +1h19m49s22ms to 46 (screen-off, power-save-off)
+      #1: +1h19m53s77ms to 47 (power-save-off)
+      #2: +1h23m50s684ms to 48 (screen-off, power-save-off)
+      #3: +1h20m13s195ms to 49 (screen-off, power-save-off)
+      #4: +1h5m43s987ms to 50 (power-save-off, device-idle-off)
+      #5: +1h21m36s978ms to 51 (power-save-off, device-idle-off)
+      #6: +26m39s259ms to 52 (power-save-off, device-idle-off)
+      #7: +57m45s611ms to 53 (power-save-off, device-idle-off)
+      #8: +46m31s975ms to 54 (screen-off, power-save-off, device-idle-off)
+      #9: +59m29s12ms to 55 (screen-off, power-save-off, device-idle-off)
+      #10: +52m45s886ms to 56 (screen-off, power-save-off, device-idle-off)
+      #11: +41m17s95ms to 57 (screen-off, power-save-off, device-idle-off)
+      #12: +55m3s17ms to 58 (screen-off, power-save-off, device-idle-off)
+      #13: +56m22s338ms to 59 (screen-off, power-save-off, device-idle-off)
+      #14: +25m57s695ms to 60 (power-save-off, device-idle-off)
+      #15: +2m0s794ms to 61 (screen-on, power-save-off, device-idle-off)
+      #16: +1m0s560ms to 62 (screen-on, power-save-off, device-idle-off)
+      #17: +1m0s451ms to 63 (screen-on, power-save-off, device-idle-off)
+      #18: +1m0s586ms to 64 (screen-on, power-save-off, device-idle-off)
+      #19: +1m0s710ms to 65 (screen-on, power-save-off, device-idle-off)
+      #20: +41m44s139ms to 64 (power-save-off)
+      #21: +33m40s517ms to 65 (power-save-off, device-idle-off)
+      #22: +29m13s121ms to 66 (power-save-off, device-idle-off)
+      #23: +36m53s464ms to 67 (screen-off, power-save-off, device-idle-off)
+      #24: +12m50s400ms to 68 (screen-off, power-save-off, device-idle-off)
+      #25: +1h33m35s371ms to 69 (screen-off, power-save-off)
+      #26: +2h22m32s322ms to 70 (screen-off, power-save-off)
+      #27: +1h51m17s757ms to 71 (screen-off, power-save-off)
+        Discharge total time: 3d 11h 22m 55s 0ms  (from 28 steps)
+        Discharge screen off time: 4d 17h 23m 45s 200ms  (from 14 steps)
+        Discharge screen on time: 2h 1m 2s 0ms  (from 5 steps)
+    Charge step durations:
+      #0: +2m22s375ms to 67 (screen-on, power-save-off, device-idle-off)
+      #1: +2m11s481ms to 66 (screen-on, power-save-off, device-idle-off)
+        Charge total time: 3h 48m 12s 800ms  (from 2 steps)
+        Charge screen on time: 3h 48m 12s 800ms  (from 2 steps)
+    Package changes:
+      Update com.example.listenvision vers=2001
+      Update com.example.listenvision vers=2001
+  Daily from 2026-11-28-03-58-24 to 2026-11-29-03-06-18:
+    Discharge step durations:
+      #0: +2h11m2s873ms to 73 (screen-off, power-save-off)
+      #1: +2h18m18s360ms to 74 (screen-off, power-save-off)
+      #2: +1h18m56s137ms to 75 (screen-off, power-save-off, device-idle-off)
+      #3: +56m52s474ms to 76 (screen-off, power-save-off)
+      #4: +1h11m5s41ms to 77 (screen-off, power-save-off, device-idle-off)
+      #5: +1h4m25s456ms to 78 (screen-off, power-save-off)
+      #6: +1h22m49s164ms to 79 (screen-off, power-save-off)
+      #7: +1h16m24s481ms to 80 (screen-off, power-save-off)
+      #8: +1h9m49s214ms to 81 (screen-off, power-save-off)
+      #9: +1h20m31s153ms to 82 (screen-off, power-save-off)
+      #10: +1h26m59s410ms to 83 (screen-off, power-save-off)
+      #11: +1h18m45s290ms to 84 (screen-off, power-save-off)
+      #12: +1h33m24s563ms to 85 (screen-off, power-save-off)
+      #13: +1h26m10s426ms to 86 (screen-off, power-save-off)
+      #14: +1h15m25s744ms to 87 (screen-off, power-save-off)
+        Discharge total time: 5d 21h 13m 18s 500ms  (from 15 steps)
+        Discharge screen off time: 5d 21h 13m 18s 500ms  (from 15 steps)
+  Daily from 2026-11-27-03-30-54 to 2026-11-28-03-58-24:
+    Discharge step durations:
+      #0: +1h28m38s529ms to 89 (screen-off, power-save-off, device-idle-on)
+      #1: +1h13m1s931ms to 90 (screen-off, power-save-off)
+      #2: +57m34s899ms to 91 (screen-off, power-save-off, device-idle-off)
+      #3: +1h11m19s592ms to 92 (screen-off, power-save-off, device-idle-off)
+      #4: +2h6m29s829ms to 93 (screen-off, power-save-off, device-idle-off)
+      #5: +2h5m37s252ms to 94 (screen-off, power-save-off, device-idle-off)
+      #6: +51m9s266ms to 95 (power-save-off, device-idle-off)
+      #7: +25m52s857ms to 96 (power-save-off, device-idle-off)
+      #8: +1h1m50s701ms to 97 (screen-off, power-save-off)
+      #9: +50m38s137ms to 98 (screen-off, power-save-off)
+      #10: +1h11m59s70ms to 84 (screen-off, power-save-off)
+      #11: +1h8m39s967ms to 85 (screen-off, power-save-off, device-idle-off)
+      #12: +35m44s89ms to 86 (screen-off, power-save-off)
+      #13: +1h26m26s246ms to 87 (screen-off, power-save-off)
+      #14: +1h26m9s258ms to 88 (screen-off, power-save-off)
+      #15: +1h4m19s257ms to 89 (screen-off, power-save-off)
+      #16: +1h17m15s408ms to 90 (screen-off, power-save-off, device-idle-on)
+        Discharge total time: 4d 23h 52m 46s 400ms  (from 17 steps)
+        Discharge screen off time: 5d 7h 18m 14s 400ms  (from 15 steps)
+        Discharge screen off device idle time: 5d 18h 14m 56s 800ms  (from 2 steps)
+    Charge step durations:
+      #0: +1h0m15s917ms to 100 (power-save-off, device-idle-off)
+      #1: +30s616ms to 100 (screen-on, power-save-off, device-idle-off)
+      #2: +30s527ms to 99 (screen-on, power-save-off, device-idle-off)
+      #3: +50s914ms to 98 (screen-on, power-save-off, device-idle-off)
+      #4: +40s786ms to 97 (screen-on, power-save-off, device-idle-off)
+      #5: +1m31s719ms to 96 (screen-on, power-save-off, device-idle-off)
+      #6: +40s791ms to 95 (screen-on, power-save-off, device-idle-off)
+      #7: +2m12s680ms to 94 (power-save-off, device-idle-off)
+      #8: +2m2s696ms to 93 (power-save-off, device-idle-off)
+      #9: +2m53s721ms to 92 (power-save-off, device-idle-off)
+      #10: +2m2s606ms to 91 (screen-on, power-save-off, device-idle-off)
+      #11: +1m52s357ms to 90 (screen-on, power-save-off, device-idle-off)
+      #12: +1m52s282ms to 89 (screen-on, power-save-off, device-idle-off)
+      #13: +1m52s210ms to 88 (screen-on, power-save-off, device-idle-off)
+      #14: +4m5s443ms to 87 (screen-on, power-save-off, device-idle-off)
+      #15: +2m2s376ms to 86 (screen-on, power-save-off, device-idle-off)
+        Charge total time: 8h 57m 15s 200ms  (from 16 steps)
+        Charge screen on time: 2h 34m 31s 800ms  (from 12 steps)
+  Daily from 2026-11-26-03-25-38 to 2026-11-27-03-30-54:
+    Discharge step durations:
+      #0: +1h3m0s398ms to 92 (screen-off, power-save-off)
+      #1: +1h0m54s620ms to 93 (screen-off, power-save-off)
+      #2: +1h5m55s592ms to 94 (screen-off, power-save-off)
+      #3: +54m29s942ms to 95 (screen-off, power-save-off)
+      #4: +52m50s194ms to 96 (screen-off, power-save-off, device-idle-off)
+      #5: +41m58s528ms to 97 (power-save-off, device-idle-off)
+      #6: +31m44s865ms to 98 (screen-off, power-save-off, device-idle-off)
+      #7: +57m21s967ms to 97 (screen-off, power-save-off, device-idle-off)
+      #8: +18m1s17ms to 98 (screen-off, power-save-off, device-idle-off)
+      #9: +35m51s340ms to 98 (screen-off, power-save-off, device-idle-off)
+      #10: +46m33s21ms to 91 (power-save-off)
+      #11: +49m56s494ms to 92 (screen-off, power-save-off, device-idle-off)
+      #12: +1h0m49s883ms to 85 (power-save-off)
+      #13: +59m0s242ms to 86 (screen-off, power-save-off)
+      #14: +57m5s18ms to 87 (screen-off, power-save-off, device-idle-off)
+      #15: +1h4m15s977ms to 88 (screen-off, power-save-off)
+      #16: +1h4m9s382ms to 89 (screen-off, power-save-off, device-idle-off)
+      #17: +1h3m39s802ms to 90 (screen-off, power-save-off)
+      #18: +30m25s625ms to 91 (screen-off, power-save-off)
+        Discharge total time: 3d 13h 47m 42s 600ms  (from 19 steps)
+        Discharge screen off time: 3d 14h 19m 25s 400ms  (from 16 steps)
+    Charge step durations:
+      #0: +59s322ms to 100 (screen-on, power-save-off, device-idle-off)
+      #1: +30s514ms to 99 (screen-on, power-save-off, device-idle-off)
+      #2: +2h23m49s272ms to 98 (power-save-off, device-idle-off)
+      #3: +30s529ms to 100 (power-save-off, device-idle-off)
+      #4: +2h38m35s704ms to 99 (power-save-off, device-idle-off)
+      #5: +30s594ms to 100 (screen-on, power-save-off, device-idle-off)
+      #6: +30s611ms to 99 (screen-on, power-save-off, device-idle-off)
+      #7: +50s934ms to 98 (screen-on, power-save-off, device-idle-off)
+      #8: +51s14ms to 97 (power-save-off, device-idle-off)
+      #9: +1m32s65ms to 96 (power-save-off, device-idle-off)
+      #10: +2m12s950ms to 95 (power-save-off, device-idle-off)
+      #11: +5m6s849ms to 94 (power-save-off, device-idle-off)
+      #12: +2m20s308ms to 93 (screen-on, power-save-off, device-idle-off)
+      #13: +2h15m21s944ms to 92 (screen-on, power-save-off, device-idle-off)
+      #14: +1m52s207ms to 94 (screen-on, power-save-off, device-idle-off)
+      #15: +1m52s157ms to 93 (screen-on, power-save-off, device-idle-off)
+      #16: +1m42s15ms to 92 (screen-on, power-save-off, device-idle-off)
+      #17: +2m2s327ms to 91 (screen-on, power-save-off, device-idle-off)
+      #18: +2m2s306ms to 90 (screen-on, power-save-off, device-idle-off)
+      #19: +2m43s351ms to 89 (screen-on, power-save-off, device-idle-off)
+      #20: +3m53s547ms to 88 (screen-on, power-save-off, device-idle-off)
+      #21: +2m21s348ms to 87 (screen-on, power-save-off, device-idle-off)
+        Charge total time: 1d 11h 46m 21s 200ms  (from 22 steps)
+        Charge screen on time: 17h 43m 43s 200ms  (from 15 steps)
+    Package changes:
+      Update com.google.android.tts vers=210698265
+      Update com.google.android.tts vers=210698265
+      Update com.facebook.katana vers=707615136
+      Update com.facebook.katana vers=707615136
+      Update com.example.listenvision vers=1
+      Update com.example.listenvision vers=1
+      Update com.example.listenvision vers=2001
+      Update com.example.listenvision vers=2001
+      Update com.google.android.webview vers=810305003
+      Update com.google.android.webview vers=810305003
+      Update com.google.android.gms vers=264531029
+      Update com.google.android.gms vers=264531029
+      Update com.google.android.contactkeys vers=23555
+      Update com.google.android.contactkeys vers=23555
+      Update com.android.chrome vers=812709204
+      Update com.android.chrome vers=812709204
+      Update com.google.android.apps.photos vers=52721946
+      Update com.google.android.apps.photos vers=52721946
+      Update com.example.listenvision vers=2001
+      Update com.example.listenvision vers=2001
+      Update com.samsung.android.oneconnect vers=185423010
+      Update com.samsung.android.oneconnect vers=185423010
+      Update com.google.android.gm vers=66177385
+      Update com.google.android.gm vers=66177385
+      Update com.google.android.apps.carrier.carrierwifi vers=199
+      Update com.google.android.apps.carrier.carrierwifi vers=199
+  Daily from 2026-11-25-14-15-34 to 2026-11-26-03-25-38:
+    Discharge step durations:
+      #0: +57m50s185ms to 93 (screen-off, power-save-off)
+      #1: +5m36s994ms to 94 (screen-off, power-save-off, device-idle-off)
+      #2: +36m12s636ms to 95 (screen-off, power-save-off, device-idle-off)
+      #3: +1h2m55s825ms to 96 (screen-off, power-save-off)
+      #4: +51m34s437ms to 97 (screen-off, power-save-off, device-idle-off)
+      #5: +10m39s75ms to 98 (power-save-off, device-idle-off)
+      #6: +16m26s100ms to 95 (screen-off, power-save-off, device-idle-off)
+      #7: +7m7s284ms to 96 (screen-off, power-save-off, device-idle-off)
+      #8: +25m49s956ms to 97 (screen-off, power-save-off, device-idle-off)
+      #9: +20m55s686ms to 98 (screen-off, power-save-off, device-idle-off)
+      #10: +55m18s775ms to 98 (power-save-off, device-idle-off)
+        Discharge total time: 2d 5h 5m 54s 100ms  (from 11 steps)
+        Discharge screen off time: 2d 4h 40m 56s 700ms  (from 9 steps)
+    Charge step durations:
+      #0: +1m1s190ms to 100 (screen-on, power-save-off, device-idle-off)
+      #1: +40s791ms to 99 (screen-on, power-save-off, device-idle-off)
+      #2: +1m21s447ms to 98 (screen-on, power-save-off, device-idle-off)
+      #3: +10s175ms to 97 (screen-on, power-save-off, device-idle-off)
+      #4: +5h16m54s503ms to 96 (power-save-off, device-idle-off)
+      #5: +30s686ms to 100 (power-save-off, device-idle-off)
+        Charge total time: 3d 17h 4m 6s 500ms  (from 6 steps)
+        Charge screen on time: 1h 20m 40s 0ms  (from 4 steps)
+    Package changes:
+      Update com.samsung.android.app.sharelive vers=1391005205
+      Update com.samsung.android.app.sharelive vers=1391005205
+      Update com.samsung.android.app.sharelive vers=1391005205
+      Update com.samsung.android.mdx.kit vers=461301000
+      Update com.samsung.android.mdx.kit vers=461301000
+      Update com.samsung.android.mdx.kit vers=461301000
+      Update com.samsung.android.app.notes vers=444623000
+      Update com.samsung.android.app.notes vers=444623000
+      Update com.samsung.android.app.notes vers=444623000
+      Update com.samsung.SMT vers=350200065
+      Update com.samsung.SMT vers=350200065
+      Update com.samsung.SMT vers=350200065
+      Update com.sec.android.app.shealth vers=7014003
+      Update com.sec.android.app.shealth vers=7014003
+      Update com.sec.android.app.shealth vers=7014003
+      Update com.netflix.mediaclient vers=74889
+      Update com.netflix.mediaclient vers=74889
+      Update com.netflix.mediaclient vers=74889
+      Update com.android.vending vers=85441130
+      Update com.android.vending vers=85441130
+      Update com.samsung.android.lool vers=1388201000
+      Update com.samsung.android.lool vers=1388201000
+      Update com.google.android.projection.gearhead vers=181664444
+      Update com.google.android.projection.gearhead vers=181664444
+      Update com.example.listenvision vers=0
+      Update com.example.listenvision vers=1
+      Update com.example.listenvision vers=1
+      Update com.microsoft.appmanager vers=8380604
+      Update com.microsoft.appmanager vers=8380604
+      Update com.google.android.apps.tachyon vers=7820156
+      Update com.google.android.apps.tachyon vers=7820156
+      Update com.linkedin.android vers=218400
+      Update com.linkedin.android vers=218400
+      Update com.google.android.videos vers=439891991
+      Update com.google.android.videos vers=439891991
+      Update com.google.android.googlequicksearchbox vers=301841514
+      Update com.google.android.googlequicksearchbox vers=301841514
+      Update com.google.android.apps.restore vers=1167148
+      Update com.google.android.apps.restore vers=1167148
+      Update com.sec.android.app.sbrowser vers=1310081502
+      Update com.sec.android.app.sbrowser vers=1310081502
+  Daily from 2026-11-08-03-30-25 to 2026-11-25-14-15-34:
+    Discharge step durations:
+      #0: +1h22m45s422ms to 0 (screen-off, power-save-off, device-idle-on)
+      #1: +46m35s290ms to 1 (screen-off, power-save-off, device-idle-on)
+      #2: +1h3m9s559ms to 2 (screen-off, power-save-off)
+      #3: +29m40s507ms to 3 (screen-off, power-save-off, device-idle-off)
+      #4: +41m29s613ms to 4 (power-save-off)
+      #5: +44m0s340ms to 5 (screen-off, power-save-off)
+      #6: +40m19s862ms to 6 (screen-off, power-save-off, device-idle-off)
+      #7: +30m29s458ms to 7 (screen-off, power-save-off)
+      #8: +50m4s203ms to 8 (screen-off, power-save-off, device-idle-on)
+      #9: +52m56s457ms to 9 (screen-off, power-save-off)
+      #10: +49m55s114ms to 10 (screen-off, power-save-off)
+      #11: +52m30s476ms to 11 (screen-off, power-save-off)
+      #12: +44m44s388ms to 12 (screen-off, power-save-off)
+      #13: +53m59s795ms to 13 (screen-off, power-save-off)
+      #14: +59m1s483ms to 14 (power-save-off)
+      #15: +59m43s693ms to 15 (screen-off, power-save-off)
+      #16: +59m20s287ms to 16 (screen-off, power-save-off, device-idle-off)
+      #17: +49m35s107ms to 17 (screen-off, power-save-off, device-idle-off)
+      #18: +40m50s470ms to 18 (screen-off, power-save-off)
+        Discharge total time: 3d 11h 26m 16s 400ms  (from 19 steps)
+        Discharge screen off time: 3d 11h 23m 57s 800ms  (from 17 steps)
+        Discharge screen off device idle time: 4d 3h 40m 30s 500ms  (from 3 steps)
+  Daily from 2026-11-07-03-37-29 to 2026-11-08-03-30-25:
+    Discharge step durations:
+      #0: +41m11s680ms to 20 (screen-off, power-save-off, device-idle-on)
+      #1: +43m14s661ms to 21 (screen-off, power-save-off, device-idle-on)
+      #2: +51m18s689ms to 22 (screen-off, power-save-off, device-idle-on)
+      #3: +49m16s796ms to 23 (screen-off, power-save-off, device-idle-on)
+      #4: +52m50s371ms to 24 (screen-off, power-save-off, device-idle-on)
+      #5: +51m50s605ms to 25 (screen-off, power-save-off, device-idle-on)
+      #6: +49m39s288ms to 26 (screen-off, power-save-off, device-idle-on)
+      #7: +40m55s816ms to 27 (screen-off, power-save-off, device-idle-on)
+      #8: +55m4s940ms to 28 (screen-off, power-save-off, device-idle-on)
+      #9: +44m4s228ms to 29 (screen-off, power-save-off, device-idle-on)
+      #10: +42m15s538ms to 30 (screen-off, power-save-off, device-idle-on)
+      #11: +46m14s495ms to 31 (screen-off, power-save-off, device-idle-on)
+      #12: +46m44s737ms to 32 (screen-off, power-save-off, device-idle-on)
+      #13: +1h3m40s861ms to 33 (screen-off, power-save-off, device-idle-on)
+      #14: +48m25s149ms to 34 (screen-off, power-save-off, device-idle-on)
+      #15: +45m9s809ms to 35 (screen-off, power-save-off, device-idle-on)
+      #16: +41m40s675ms to 36 (screen-off, power-save-off)
+      #17: +43m30s27ms to 37 (screen-off, power-save-off, device-idle-off)
+      #18: +1h41m40s494ms to 38 (screen-off, power-save-off, device-idle-off)
+      #19: +1h12m38s17ms to 39 (screen-off, power-save-off)
+      #20: +1h55m44s956ms to 40 (screen-off, power-save-off, device-idle-off)
+      #21: +2h26m22s229ms to 41 (screen-off, power-save-off, device-idle-off)
+      #22: +1h33m21s5ms to 42 (screen-off, power-save-off)
+        Discharge total time: 4d 4h 30m 4s 600ms  (from 23 steps)
+        Discharge screen off time: 4d 4h 30m 4s 600ms  (from 23 steps)
+        Discharge screen off device idle time: 3d 8h 24m 45s 300ms  (from 16 steps)
+  Daily from 2026-11-06-03-17-51 to 2026-11-07-03-37-29:
+    Discharge step durations:
+      #0: +34m34s259ms to 44 (screen-off, power-save-off)
+      #1: +28m23s845ms to 45 (screen-off, power-save-off, device-idle-off)
+      #2: +7m20s47ms to 46 (screen-off, power-save-off)
+      #3: +53m25s486ms to 47 (screen-off, power-save-off, device-idle-on)
+      #4: +41m24s641ms to 48 (screen-off, power-save-off)
+      #5: +59m55s10ms to 49 (screen-off, power-save-off)
+      #6: +59m19s982ms to 50 (screen-off, power-save-off)
+      #7: +50m58s100ms to 51 (power-save-off)
+      #8: +59m4s505ms to 52 (power-save-off)
+      #9: +53m51s186ms to 53 (screen-off, power-save-off)
+      #10: +57m39s460ms to 54 (screen-off, power-save-off)
+      #11: +51m45s255ms to 55 (screen-off, power-save-off, device-idle-off)
+      #12: +51m14s812ms to 56 (screen-off, power-save-off)
+      #13: +59m55s72ms to 57 (screen-off, power-save-off)
+      #14: +59m49s982ms to 58 (screen-off, power-save-off)
+      #15: +55m0s366ms to 59 (screen-off, power-save-off)
+      #16: +48m24s777ms to 60 (screen-off, power-save-off)
+      #17: +37m5s304ms to 61 (screen-off, power-save-off)
+      #18: +1h8m14s975ms to 62 (screen-off, power-save-off, device-idle-off)
+      #19: +1h4m25s156ms to 63 (screen-off, power-save-off, device-idle-off)
+      #20: +1h23m11s10ms to 64 (screen-off, power-save-off)
+      #21: +1h22m44s570ms to 65 (screen-off, power-save-off)
+      #22: +1h20m11s156ms to 66 (screen-off, power-save-off)
+      #23: +1h12m40s124ms to 67 (screen-off, power-save-off)
+      #24: +1h19m8s500ms to 68 (screen-off, power-save-off)
+        Discharge total time: 3d 21h 19m 10s 300ms  (from 25 steps)
+        Discharge screen off time: 3d 21h 27m 36s 400ms  (from 23 steps)
+        Discharge screen off device idle time: 3d 17h 2m 28s 600ms  (from 1 steps)
+    Package changes:
+      Update com.android.vending vers=85400930
+      Update com.android.vending vers=85400930
+      Update com.linkedin.android vers=217800
+      Update com.linkedin.android vers=217800
+      Update com.google.android.tts vers=210693705
+      Update com.google.android.tts vers=210693705
+      Update com.android.chrome vers=807808104
+      Update com.android.chrome vers=807808104
+      Update com.google.android.googlequicksearchbox vers=301831138
+      Update com.google.android.googlequicksearchbox vers=301831138
+      Update com.netflix.mediaclient vers=74833
+      Update com.netflix.mediaclient vers=74833
+      Update com.netflix.mediaclient vers=74833
+      Update com.facebook.katana vers=476217123
+      Update com.facebook.katana vers=476217123
+  Daily from 2026-11-05-01-45-58 to 2026-11-06-03-17-51:
+    Discharge step durations:
+      #0: +58m55s461ms to 70 (screen-off, power-save-off)
+      #1: +51m0s238ms to 71 (screen-off, power-save-off)
+      #2: +1h5m58s772ms to 72 (screen-off, power-save-off)
+      #3: +1h11m6s156ms to 73 (screen-off, power-save-off)
+      #4: +1h14m50s7ms to 74 (screen-off, power-save-off, device-idle-off)
+      #5: +1h11m55s504ms to 75 (screen-off, power-save-off)
+      #6: +50m48s821ms to 76 (power-save-off)
+      #7: +32m44s515ms to 77 (screen-off, power-save-off, device-idle-off)
+      #8: +31m13s777ms to 78 (screen-off, power-save-off)
+      #9: +32m44s603ms to 79 (screen-off, power-save-off, device-idle-on)
+      #10: +31m13s614ms to 80 (screen-off, power-save-off)
+      #11: +30m13s290ms to 81 (screen-off, power-save-off, device-idle-off)
+      #12: +1h3m7s956ms to 3 (screen-off, power-save-off)
+      #13: +1h0m25s589ms to 4 (power-save-off)
+      #14: +1h9m22s57ms to 5 (screen-off, power-save-off)
+      #15: +1h1m40s62ms to 6 (screen-off, power-save-off)
+      #16: +1h0m11s599ms to 7 (screen-off, power-save-off)
+      #17: +57m5s534ms to 8 (screen-off, power-save-off)
+      #18: +1h3m37s451ms to 9 (screen-off, power-save-off)
+      #19: +55m36s482ms to 10 (screen-off, power-save-off)
+      #20: +54m44s355ms to 11 (screen-off, power-save-off)
+      #21: +54m50s536ms to 12 (screen-off, power-save-off, device-idle-on)
+      #22: +1h1m7s425ms to 13 (screen-off, power-save-off, device-idle-on)
+        Discharge total time: 3d 19h 38m 6s 100ms  (from 23 steps)
+        Discharge screen off time: 3d 19h 32m 0s 900ms  (from 21 steps)
+        Discharge screen off device idle time: 3d 10h 36m 58s 800ms  (from 3 steps)
+    Charge step durations:
+      #0: +1m32s71ms to 83 (power-save-off, device-idle-off)
+      #1: +1m31s979ms to 82 (power-save-off, device-idle-off)
+      #2: +1m32s32ms to 81 (power-save-off, device-idle-off)
+      #3: +1m32s54ms to 80 (power-save-off, device-idle-off)
+      #4: +1m32s29ms to 79 (power-save-off, device-idle-off)
+      #5: +1m32s82ms to 78 (power-save-off, device-idle-off)
+      #6: +1m31s956ms to 77 (power-save-off, device-idle-off)
+      #7: +1m32s67ms to 76 (power-save-off, device-idle-off)
+      #8: +1m32s39ms to 75 (power-save-off, device-idle-off)
+      #9: +1m32s69ms to 74 (power-save-off, device-idle-off)
+      #10: +1m32s77ms to 73 (power-save-off, device-idle-off)
+      #11: +1m32s34ms to 72 (power-save-off, device-idle-off)
+      #12: +1m32s31ms to 71 (power-save-off, device-idle-off)
+      #13: +1m32s117ms to 70 (power-save-off, device-idle-off)
+      #14: +1m21s837ms to 69 (power-save-off, device-idle-off)
+      #15: +1m32s72ms to 68 (power-save-off, device-idle-off)
+      #16: +1m32s42ms to 67 (power-save-off, device-idle-off)
+      #17: +1m32s111ms to 66 (power-save-off, device-idle-off)
+      #18: +1m32s16ms to 65 (power-save-off, device-idle-off)
+      #19: +1m21s818ms to 64 (power-save-off, device-idle-off)
+      #20: +1m32s0ms to 63 (power-save-off, device-idle-off)
+      #21: +1m32s65ms to 62 (power-save-off, device-idle-off)
+      #22: +1m32s1ms to 61 (power-save-off, device-idle-off)
+      #23: +1m21s864ms to 60 (power-save-off, device-idle-off)
+      #24: +1m32s59ms to 59 (power-save-off, device-idle-off)
+      #25: +1m32s36ms to 58 (power-save-off, device-idle-off)
+      #26: +1m32s49ms to 57 (power-save-off, device-idle-off)
+      #27: +2m52s968ms to 56 (power-save-off, device-idle-off)
+      #28: +1m21s688ms to 55 (power-save-off, device-idle-off)
+      #29: +1m32s51ms to 54 (power-save-off, device-idle-off)
+      #30: +1m32s2ms to 53 (power-save-off, device-idle-off)
+      #31: +1m21s860ms to 52 (power-save-off, device-idle-off)
+      #32: +1m32s81ms to 51 (power-save-off, device-idle-off)
+      #33: +1m21s823ms to 50 (power-save-off, device-idle-off)
+      #34: +1m21s844ms to 49 (power-save-off, device-idle-off)
+      #35: +1m31s923ms to 48 (power-save-off, device-idle-off)
+      #36: +1m31s957ms to 47 (power-save-off, device-idle-off)
+      #37: +1m41s964ms to 46 (power-save-off, device-idle-off)
+      #38: +1m32s50ms to 45 (power-save-off, device-idle-off)
+      #39: +1m32s44ms to 44 (power-save-off, device-idle-off)
+      #40: +1m21s839ms to 43 (power-save-off, device-idle-off)
+      #41: +1m31s975ms to 42 (power-save-off, device-idle-off)
+      #42: +1m21s819ms to 41 (power-save-off, device-idle-off)
+      #43: +1m31s980ms to 40 (power-save-off, device-idle-off)
+      #44: +1m21s753ms to 39 (power-save-off, device-idle-off)
+      #45: +1m32s35ms to 38 (power-save-off, device-idle-off)
+      #46: +1m21s824ms to 37 (power-save-off, device-idle-off)
+      #47: +1m32s44ms to 36 (power-save-off, device-idle-off)
+      #48: +1m21s773ms to 35 (power-save-off, device-idle-off)
+      #49: +1m32s74ms to 34 (power-save-off, device-idle-off)
+      #50: +1m21s825ms to 33 (power-save-off, device-idle-off)
+      #51: +1m32s35ms to 32 (power-save-off, device-idle-off)
+      #52: +1m31s958ms to 31 (power-save-off, device-idle-off)
+      #53: +1m31s760ms to 30 (screen-on, power-save-off, device-idle-off)
+      #54: +1m31s774ms to 29 (screen-on, power-save-off, device-idle-off)
+      #55: +3m33s666ms to 28 (power-save-off, device-idle-off)
+      #56: +1m42s92ms to 27 (power-save-off, device-idle-off)
+      #57: +1m21s829ms to 26 (power-save-off, device-idle-off)
+      #58: +1m32s73ms to 25 (power-save-off, device-idle-off)
+      #59: +1m21s838ms to 24 (power-save-off, device-idle-off)
+      #60: +1m32s54ms to 23 (power-save-off, device-idle-off)
+      #61: +1m21s842ms to 22 (power-save-off, device-idle-off)
+      #62: +1m31s927ms to 21 (power-save-off, device-idle-off)
+      #63: +1m21s791ms to 20 (power-save-off, device-idle-off)
+      #64: +1m32s40ms to 19 (power-save-off, device-idle-off)
+      #65: +1m21s802ms to 18 (power-save-off, device-idle-off)
+      #66: +1m21s770ms to 17 (power-save-off, device-idle-off)
+      #67: +1m31s988ms to 16 (power-save-off, device-idle-off)
+      #68: +1m31s935ms to 15 (power-save-off, device-idle-off)
+      #69: +1m32s1ms to 14 (power-save-off, device-idle-off)
+      #70: +1m21s754ms to 13 (power-save-off, device-idle-off)
+      #71: +1m21s793ms to 12 (power-save-off, device-idle-off)
+      #72: +1m32s31ms to 11 (power-save-off, device-idle-off)
+      #73: +1m32s9ms to 10 (power-save-off, device-idle-off)
+      #74: +1m32s40ms to 9 (power-save-off, device-idle-off)
+      #75: +1m32s43ms to 8 (power-save-off, device-idle-off)
+      #76: +1m32s47ms to 7 (power-save-off, device-idle-off)
+      #77: +1m29s332ms to 6 (power-save-off, device-idle-off)
+      #78: +1m31s989ms to 5 (power-save-off, device-idle-off)
+        Charge total time: 2h 33m 28s 800ms  (from 79 steps)
+        Charge screen on time: 2h 32m 56s 700ms  (from 2 steps)
+    Package changes:
+      Update com.microsoft.skydrive vers=2027640302
+      Update com.microsoft.skydrive vers=2027640302
+      Update com.google.android.safetycore vers=30070
+      Update com.google.android.safetycore vers=30070
+      Update com.google.android.gms vers=264330029
+      Update com.google.android.gms vers=264330029
+      Update com.touchtype.swiftkey vers=1236467760
+      Update com.touchtype.swiftkey vers=1236467760
+      Update com.google.android.apps.tachyon vers=7771905
+      Update com.google.android.apps.tachyon vers=7771905
+      Update com.google.android.apps.restore vers=1167143
+      Update com.google.android.apps.restore vers=1167143
+      Update com.linkedin.android vers=217700
+      Update com.linkedin.android vers=217700
+      Update com.google.android.apps.photos vers=52617619
+      Update com.google.android.apps.photos vers=52617619
+      Update com.facebook.katana vers=476015655
+      Update com.facebook.katana vers=476015655
+      Update com.google.android.gm vers=66141086
+      Update com.google.android.gm vers=66141086
+      Update com.sec.android.app.samsungapps vers=461211100
+      Update com.sec.android.app.samsungapps vers=461211100
+      Update com.sec.android.app.samsungapps vers=461211100
+      Update com.samsung.android.ipsgeofence vers=412004100
+      Update com.samsung.android.ipsgeofence vers=412004100
+      Update com.samsung.android.ipsgeofence vers=412004100
+  Daily from 2026-11-04-03-18-58 to 2026-11-05-01-45-58:
+    Discharge step durations:
+      #0: +44m27s190ms to 15 (screen-off, power-save-off, device-idle-on)
+      #1: +28m18s617ms to 16 (screen-off, power-save-off, device-idle-on)
+      #2: +47m3s654ms to 17 (screen-off, power-save-off, device-idle-on)
+      #3: +48m50s146ms to 18 (screen-off, power-save-off, device-idle-on)
+      #4: +56m47s305ms to 19 (screen-off, power-save-off, device-idle-on)
+      #5: +59m38s95ms to 20 (screen-off, power-save-off, device-idle-on)
+      #6: +54m20s557ms to 21 (screen-off, power-save-off, device-idle-on)
+      #7: +56m0s865ms to 22 (screen-off, power-save-off, device-idle-on)
+      #8: +40m18s745ms to 23 (screen-off, power-save-off, device-idle-on)
+      #9: +46m41s217ms to 24 (screen-off, power-save-off)
+      #10: +41m29s511ms to 25 (screen-off, power-save-off, device-idle-off)
+      #11: +40m22s744ms to 26 (screen-off, power-save-off, device-idle-off)
+      #12: +1h28m11s731ms to 27 (screen-off, power-save-off, device-idle-off)
+      #13: +1h30m5s524ms to 28 (screen-off, power-save-off, device-idle-off)
+      #14: +53m3s428ms to 29 (screen-off, power-save-off)
+      #15: +47m13s999ms to 30 (screen-off, power-save-off)
+      #16: +55m17s324ms to 31 (screen-off, power-save-off)
+      #17: +55m34s668ms to 32 (screen-off, power-save-off)
+      #18: +52m15s368ms to 33 (screen-off, power-save-off)
+      #19: +1h10m8s513ms to 34 (screen-off, power-save-off)
+      #20: +1h8m27s297ms to 35 (screen-off, power-save-off)
+      #21: +1h9m2s299ms to 36 (screen-off, power-save-off)
+      #22: +1h4m21s458ms to 37 (screen-off, power-save-off)
+      #23: +1h9m0s549ms to 38 (screen-off, power-save-off, device-idle-on)
+        Discharge total time: 3d 21h 32m 33s 300ms  (from 24 steps)
+        Discharge screen off time: 3d 21h 32m 33s 300ms  (from 24 steps)
+        Discharge screen off device idle time: 3d 12h 7m 37s 200ms  (from 10 steps)
+    Package changes:
+      Update com.netflix.mediaclient vers=74817
+      Update com.netflix.mediaclient vers=74817
+      Update com.netflix.mediaclient vers=74817
+
+Statistics since last charge:
+  System starts: 0, currently on battery: true
+  Estimated battery capacity: 4170 mAh
+  Last learned battery capacity: 4300 mAh
+  Min learned battery capacity: 4300 mAh
+  Max learned battery capacity: 4300 mAh
+  Time on battery: 5m 19s 592ms (99.8%) realtime, 5m 19s 591ms (100.0%) uptime
+  Time on battery screen off: 0ms (0.0%) realtime, 0ms (0.0%) uptime
+  Time on battery screen doze: 0ms (0.0%)
+  Total run time: 5m 20s 82ms realtime, 5m 20s 81ms uptime
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Start clock time: 2026-11-30-09-18-49
+  Screen on: 5m 19s 592ms (100.0%) 0x, Interactive: 5m 19s 592ms (100.0%)
+  Screen brightnesses:
+    dim 5m 19s 592ms (100.0%) -- auto 5m 19s 592ms 
+  Screen refresh rate:
+    NORMAL 5m 19s 592ms 
+  Total full wakelock time: 5m 19s 122ms
+
+  Mobile active info
+     Mobile active time: 0ms 
+     Mobile active 5G time: 0ms 
+
+  CONNECTIVITY POWER SUMMARY START
+  Logging duration for connectivity statistics: 5m 19s 592ms 
+  Cellular Statistics:
+     Cellular kernel active time: 0ms (0.0%)
+     Cellular Sleep time:  4m 46s 807ms (89.7%)
+     Cellular Idle time:   224ms (0.1%)
+     Cellular Rx time:     0ms (0.0%)
+     Cellular Tx time:     
+       less than 0dBm:  0ms (0.0%)
+       0dBm to 8dBm:  0ms (0.0%)
+       8dBm to 15dBm:  0ms (0.0%)
+       15dBm to 20dBm:  0ms (0.0%)
+       above 20dBm:  0ms (0.0%)
+     Cellular Battery drain: 1.16mAh
+     Active Cellular Radio Access Technology Breakdown:
+       (no activity)
+     Cellular data received: 0B
+     Cellular data sent: 0B
+     Cellular packets received: 0
+     Cellular packets sent: 0
+     Cellular Radio Access Technology: (no activity)
+     Cellular Rx signal strength (RSRP):
+       good (-108dBm to -98dBm):  5m 19s 592ms (100.0%) 
+  Wifi Statistics:
+     Wifi kernel active time: 0ms (0.0%)
+     WiFi Scan time:  10s 885ms (3.4%)
+     WiFi Sleep time:  5m 1s 456ms (94.3%)
+     WiFi Idle time:   17s 304ms (5.4%)
+     WiFi Rx time:     803ms (0.3%)
+     WiFi Tx time:     33ms (0.0%)
+     WiFi Battery drain: 0.0446mAh
+     Wifi data received: 0B
+     Wifi data sent: 0B
+     Wifi packets received: 0
+     Wifi packets sent: 0
+     Wifi states:
+       disconn 5m 19s 592ms (100.0%) 
+     Wifi supplicant states:
+       disconn 5m 19s 592ms (100.0%) 
+     Wifi Rx signal strength (RSSI):
+         moderate (-77.5dBm to -66.25dBm): 5m 19s 592ms (100.0%) 
+  GPS Statistics:
+     GPS signal quality (Top 4 Average CN0):
+      poor (less than 20 dBHz): 0ms (0.0%) 
+      good (greater than 20 dBHz): 0ms (0.0%) 
+  CONNECTIVITY POWER SUMMARY END
+
+  Bluetooth total received: 0B, sent: 0B
+  Bluetooth scan time: 5m 19s 592ms 
+     Bluetooth Idle time:   0ms (0.0%)
+     Bluetooth Rx time:     0ms (0.0%)
+     Bluetooth Tx time:     0ms (0.0%)
+
+  Speaker Statistics: (no activity)
+
+  Device battery use since last full charge
+    Amount discharged (lower bound): 0
+    Amount discharged (upper bound): 0
+    Amount discharged while screen on: 0
+    Amount discharged permil while screen on: 2
+    Amount discharged while screen off: 0
+    Amount discharged permil while screen off: 0
+    Amount discharged while screen doze: 0
+
+  Estimated power use (mAh):
+    Capacity: 4300, Rated: 4170, Typical: 4300, Computed drain: 0, actual drain: 0
+    Global
+      screen: 15.0 apps: 15.0 duration: 5m 19s 601ms 
+      camera: 34.5 apps: 34.5 duration: 5m 6s 950ms 
+      audio: 1.46 apps: 1.46 duration: 1m 40s 901ms 
+      system_services: 0.297 apps: 0.297
+      mobile_radio: 0.0888 apps: 0
+      sensors: 0.319 apps: 0.319
+      wifi: 0.0446 apps: 0.0169 duration: 17s 304ms 
+      idle: 3.26 apps: 0 duration: 5m 19s 601ms 
+    UID u0a347: 34.5 ( cpu=0 (13m 3s 806ms) camera=34.5 (5m 6s 950ms) system_services=0.0164 sensors=0.00855 (2m 33s 836ms) ) 
+    UID u0a244: 1.54 ( cpu=0 (11s 577ms) audio=1.46 (1m 40s 901ms) system_services=0.0831 ) 
+    UID u0a108: 0.0566 ( cpu=0 (1s 731ms) system_services=0.0566 ) 
+    UID u0a44: 0.0528 ( cpu=0 (2s 860ms) system_services=0.0528 sensors=0.0000444 (2m 39s 800ms) ) 
+    UID u0a237: 0.0425 ( cpu=0 (1s 562ms) system_services=0.0292 sensors=0.0133 (2m 39s 800ms) ) 
+    UID u0a131: 0.0239 ( cpu=0 (340ms) system_services=0.0239 ) 
+    UID 1010: 0.0169 fg: 0.0169 ( cpu=0 (113ms) wifi=0.0169 (836ms) wifi:fg=0.0169 ) 
+    UID u0a59: 0.00811 ( cpu=0 (332ms) system_services=0.00811 ) 
+    UID u0a265: 0.00602 ( cpu=0 (553ms) system_services=0.00602 ) 
+    UID u0a102: 0.00510 ( cpu=0 (321ms) system_services=0.00510 ) 
+    UID u0a207: 0.00347 ( cpu=0 (106ms) system_services=0.00347 ) 
+    UID u0a58: 0.00232 ( cpu=0 (35ms) system_services=0.00232 ) 
+    UID u0a248: 0.00201 ( cpu=0 (257ms) system_services=0.00201 ) 
+    UID u0a224: 0.00193 ( cpu=0 (129ms) system_services=0.00193 ) 
+    UID u0a69: 0.00185 ( cpu=0 (79ms) system_services=0.00185 ) 
+    UID u0a139: 0.00100 ( cpu=0 (64ms) system_services=0.00100 ) 
+    UID u0a120: 0.000926 ( cpu=0 (22ms) system_services=0.000926 ) 
+    UID u0a153: 0.000926 ( cpu=0 (20ms) system_services=0.000926 ) 
+    UID u0a48: 0.000772 ( cpu=0 (26ms) system_services=0.000772 ) 
+    UID u0a320: 0.000463 ( cpu=0 (144ms) system_services=0.000463 ) 
+    UID u0a67: 0.000232 ( cpu=0 (3ms) system_services=0.000232 ) 
+    UID u0a53: 0.0000772 ( cpu=0 (98ms) system_services=0.0000772 ) 
+    UID u0a80: 0.0000772 ( cpu=0 (1ms) system_services=0.0000772 ) 
+    UID u0a227: 0.0000772 ( cpu=0 (5ms) system_services=0.0000772 ) 
+    UID u0a274: 0.0000772 ( cpu=0 (9ms) system_services=0.0000772 ) 
+
+  All screen wake reasons:
+  1000:android.server.power:PLUGGED:true: 0 times
+  1000:android.server.power:PLUGGED:false: 0 times
+  1000:android.policy:POWER: 6 times
+  1000:android.policy:KEY: 8 times
+  1000:android.server.am:TURN_ON:handleTurnScreenOn::com.google.android.cellbroadcastreceiver: 1 times
+  1000:android.server.am:TURN_ON:handleTurnScreenOn::com.samsung.android.app.notes: 2 times
+
+  CPU freqs: 442000 546000 650000 806000 949000 1053000 1157000 1300000 1456000 1586000 1742000 1846000 1950000 2002000 507000 650000 754000 845000 962000 1066000 1222000 1404000 1508000 1586000 1690000 1794000 1898000 2002000 2106000 2210000 2314000 2400000 2504000 546000 650000 754000 858000 962000 1066000 1170000 1274000 1378000 1482000 1586000 1690000 1794000 1898000 2002000 2106000 2210000 2314000 2418000 2522000 2626000 2730000
+
+  0:
+    Total cpu time: u=1s 130ms s=4m 11s 179ms 
+    Total cpu time per freq: 245 98 84 115 12168 16460 17718 34893 36319 21003 27869 16396 11250 25654 274 199 209 260 476 564 943 1556 993 860 960 1231 1203 840 1071 720 829 670 1117 22 9 20 31 53 73 93 111 75 85 73 87 69 58 80 38 47 47 39 70 76 320
+    Proc kworker/3:0-events:
+      CPU: 0ms usr + 330ms krn ; 0ms fg
+    Proc kworker/4:1H-kblockd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc kworker/3:1H-kblockd:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc kworker/u17:1-acpm_update_log:
+      CPU: 0ms usr + 6s 70ms krn ; 0ms fg
+    Proc kworker/0:0H-kblockd:
+      CPU: 0ms usr + 100ms krn ; 0ms fg
+    Proc storaged:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc irq/460-nfc_clk:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc decon0-vsync:
+      CPU: 0ms usr + 430ms krn ; 0ms fg
+    Proc decon0-fsync:
+      CPU: 0ms usr + 360ms krn ; 0ms fg
+    Proc kworker/u19:1-thermal_check:
+      CPU: 80ms usr + 400ms krn ; 0ms fg
+    Proc migration/7:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc migration/6:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc migration/5:
+      CPU: 0ms usr + 150ms krn ; 0ms fg
+    Proc migration/4:
+      CPU: 0ms usr + 230ms krn ; 0ms fg
+    Proc migration/3:
+      CPU: 0ms usr + 430ms krn ; 0ms fg
+    Proc migration/2:
+      CPU: 0ms usr + 490ms krn ; 0ms fg
+    Proc migration/1:
+      CPU: 0ms usr + 620ms krn ; 0ms fg
+    Proc migration/0:
+      CPU: 0ms usr + 480ms krn ; 0ms fg
+    Proc ksoftirqd/6:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc ksoftirqd/5:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc ksoftirqd/4:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc ksoftirqd/3:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc ksoftirqd/2:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc ksoftirqd/1:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc ksoftirqd/0:
+      CPU: 0ms usr + 50ms krn ; 0ms fg
+    Proc irq/299-100a000:
+      CPU: 0ms usr + 330ms krn ; 0ms fg
+    Proc decon_hiber:
+      CPU: 0ms usr + 400ms krn ; 0ms fg
+    Proc android.hardware.usb@1.3-service.coral:
+      CPU: 20ms usr + 10ms krn ; 0ms fg
+    Proc dhd_rpm_state_t:
+      CPU: 0ms usr + 100ms krn ; 0ms fg
+    Proc kworker/1:1H-events_highpri:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc kworker/4:2-events:
+      CPU: 0ms usr + 150ms krn ; 0ms fg
+    Proc simpleinteracti:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc zygote64:
+      CPU: 0ms usr + 70ms krn ; 0ms fg
+    Proc kthreadd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc kworker/u16:7+max77705-charger:
+      CPU: 0ms usr + 740ms krn ; 0ms fg
+    Proc decon_exit_hibe:
+      CPU: 0ms usr + 340ms krn ; 0ms fg
+    Proc kworker/u17:0-acpm_update_log:
+      CPU: 0ms usr + 5s 840ms krn ; 0ms fg
+    Proc kworker/u16:0-flush-8:0:
+      CPU: 0ms usr + 290ms krn ; 0ms fg
+    Proc kworker/2:1H-events_highpri:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc kworker/u16:13+cp2ap_wakeup_wq:
+      CPU: 0ms usr + 170ms krn ; 0ms fg
+    Proc irq/465-sec_ts:
+      CPU: 0ms usr + 80ms krn ; 0ms fg
+    Proc kworker/u18:1-mali_jd:
+      CPU: 0ms usr + 2s 130ms krn ; 0ms fg
+    Proc rcu_sched:
+      CPU: 0ms usr + 70ms krn ; 0ms fg
+    Proc spi14:
+      CPU: 0ms usr + 340ms krn ; 0ms fg
+    Proc loop6:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc rcu_preempt:
+      CPU: 0ms usr + 1s 510ms krn ; 0ms fg
+    Proc kworker/u19:0-thermal_check:
+      CPU: 320ms usr + 170ms krn ; 0ms fg
+    Proc vold:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc rbin:
+      CPU: 0ms usr + 80ms krn ; 0ms fg
+    Proc netd:
+      CPU: 20ms usr + 30ms krn ; 0ms fg
+    Proc init:
+      CPU: 60ms usr + 40ms krn ; 0ms fg
+    Proc iod:
+      CPU: 20ms usr + 60ms krn ; 0ms fg
+    Proc tz_worker_threa:
+      CPU: 0ms usr + 60ms krn ; 0ms fg
+    Proc watchdogd:
+      CPU: 10ms usr + 30ms krn ; 0ms fg
+    Proc irq/479-als_rea:
+      CPU: 0ms usr + 3s 530ms krn ; 0ms fg
+    Proc kworker/u16:9-ufs_clk_gating_0:
+      CPU: 0ms usr + 810ms krn ; 0ms fg
+    Proc kswapd0:
+      CPU: 0ms usr + 1s 120ms krn ; 0ms fg
+    Proc ueventd:
+      CPU: 930ms usr + 180ms krn ; 0ms fg
+    Proc jbd2/sda2-8:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc kworker/1:2-pm:
+      CPU: 0ms usr + 320ms krn ; 0ms fg
+    Proc iptables-restore:
+      CPU: 10ms usr + 10ms krn ; 0ms fg
+    Proc kworker/5:1-events:
+      CPU: 0ms usr + 130ms krn ; 0ms fg
+    Proc kauditd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc kcompactd0:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc ion_system_heap:
+      CPU: 0ms usr + 130ms krn ; 0ms fg
+    Proc psimon:
+      CPU: 0ms usr + 60ms krn ; 0ms fg
+    Proc kworker/0:1-events_power_efficient:
+      CPU: 0ms usr + 1s 360ms krn ; 0ms fg
+    Proc profiler:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc sec_haptic:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc irq/298-1009000:
+      CPU: 0ms usr + 7s 790ms krn ; 0ms fg
+    Proc kworker/6:1-events:
+      CPU: 0ms usr + 80ms krn ; 0ms fg
+    Proc loop42:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc loop19:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc loop14:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc kzerod:
+      CPU: 0ms usr + 11s 730ms krn ; 0ms fg
+    Proc irq/150-1084000:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc kworker/u18:3-bcm477x_wq:
+      CPU: 0ms usr + 2s 420ms krn ; 0ms fg
+    Proc f2fs_discard-25:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc decon0:
+      CPU: 0ms usr + 4s 240ms krn ; 0ms fg
+    Proc exynos_gmc_thre:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc esgov:6:
+      CPU: 0ms usr + 22s 260ms krn ; 0ms fg
+    Proc esgov:4:
+      CPU: 0ms usr + 18s 550ms krn ; 0ms fg
+    Proc esgov:0:
+      CPU: 0ms usr + 14s 300ms krn ; 0ms fg
+    Proc devfreq_change:
+      CPU: 0ms usr + 1s 400ms krn ; 0ms fg
+    Proc irq/197-186d000:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc kworker/u18:0-bcm477x_wq:
+      CPU: 0ms usr + 2s 140ms krn ; 0ms fg
+    Proc kworker/7:0-mm_percpu_wq:
+      CPU: 0ms usr + 70ms krn ; 0ms fg
+    Proc kworker/7:1H-kblockd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc kworker/2:0-events:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc kworker/5:1H-kblockd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+  1000:
+    User activity: 12 button, 6 touch
+    Wake lock *alarm* realtime
+    Wake lock *telephony-radio* realtime
+    Wake lock VK_WakeLock realtime
+    Wake lock com.android.server.stats.StatsCompanionService$PullingAlarmListener realtime
+    Sensor 1: 2m 33s 290ms blamed realtime, 5m 6s 580ms realtime (1 times), 5m 6s 580ms background (1 times)
+    Sensor 2: 5m 6s 576ms realtime (1 times), 5m 6s 576ms background (1 times)
+    Sensor 10: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 15: 2m 39s 796ms blamed realtime, 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 33: 5s 800ms realtime (31 times), 5s 800ms background (31 times)
+    Sensor 35: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 41: 1s 555ms realtime (3 times), 1s 555ms background (3 times)
+    Sensor 42: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 49: 2m 39s 796ms blamed realtime, 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 51: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 52: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 56: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 16777238: 5m 19s 592ms realtime (0 times), 5m 19s 592ms background (0 times)
+    Sensor 33554433: 5m 6s 569ms realtime (1 times), 5m 6s 569ms background (1 times)
+    Foreground activities: 111ms realtime (0 times)
+    Total cpu time: u=44s 675ms s=31s 370ms 
+    Total cpu time per freq: 130 45 68 300 3594 4676 4646 9456 9434 5735 7476 4510 3448 12294 208 192 142 150 236 246 427 770 459 354 520 616 558 349 484 342 393 342 872 17 8 9 18 21 27 20 101 52 38 27 27 38 26 42 69 35 61 63 26 83 277
+    Proc android.hardware.health@2.1-service-samsung:
+      CPU: 10ms usr + 160ms krn ; 0ms fg
+    Proc android.hardware.memtrack@1.0-service:
+      CPU: 20ms usr + 30ms krn ; 0ms fg
+    Proc android.hardware.neuralnetworks@1.3-service.eden-drv:
+      CPU: 30ms usr + 10ms krn ; 0ms fg
+    Proc android.hardware.gatekeeper@1.0-service:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc servicemanager:
+      CPU: 300ms usr + 160ms krn ; 0ms fg
+    Proc android:drmService:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+    Proc com.sec.android.sdhms:
+      CPU: 420ms usr + 380ms krn ; 0ms fg
+    Proc com.android.settings:
+      CPU: 270ms usr + 170ms krn ; 170ms fg
+    Proc android.hardware.graphics.composer@2.3-service:
+      CPU: 4s 650ms usr + 3s 740ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.sysinput@1.3-service:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc android.system.suspend@1.0-service:
+      CPU: 100ms usr + 110ms krn ; 0ms fg
+    Proc com.samsung.android.forest:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+    Proc com.samsung.sec.android.teegris.tui_service:
+      CPU: 100ms usr + 220ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.thermal@1.0-service:
+      CPU: 30ms usr + 120ms krn ; 0ms fg
+    Proc com.sec.android.app.dexonpc:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.security.proca@2.0-service:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc perfsdkserver:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc perfmond:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc com.sec.android.diagmonagent:
+      CPU: 20ms usr + 10ms krn ; 0ms fg
+    Proc android.hidl.allocator@1.0-service:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc vaultkeeperd:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc mcpsd:
+      CPU: 10ms usr + 80ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.biometrics.fingerprint@3.0-service:
+      CPU: 30ms usr + 40ms krn ; 0ms fg
+    Proc android.hardware.sensors@2.0-service.multihal:
+      CPU: 820ms usr + 2s 510ms krn ; 0ms fg
+    Proc android.hardware.graphics.allocator@2.0-service:
+      CPU: 10ms usr + 60ms krn ; 0ms fg
+    Proc tzdaemon:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc com.sec.imsservice:
+      CPU: 80ms usr + 80ms krn ; 0ms fg
+    Proc surfaceflinger:
+      CPU: 24s 70ms usr + 12s 950ms krn ; 0ms fg
+    Proc vendor.samsung_slsi.hardware.eden_runtime@1.0-service:
+      CPU: 10ms usr + 10ms krn ; 0ms fg
+    Proc system:
+      CPU: 11s 420ms usr + 8s 230ms krn ; 0ms fg
+    Proc smdexe:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc com.sec.sve:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc hwservicemanager:
+      CPU: 50ms usr + 0ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.light-service:
+      CPU: 10ms usr + 220ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.hyper-service:
+      CPU: 20ms usr + 30ms krn ; 0ms fg
+    Proc ewlogd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc android.hardware.power.samsung-service:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc argosd:
+      CPU: 180ms usr + 260ms krn ; 0ms fg
+    Proc vendor.samsung.hardware.vibrator@2.2-service:
+      CPU: 20ms usr + 60ms krn ; 0ms fg
+    Proc com.samsung.android.vtcamerasettings:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+    Proc vndservicemanager:
+      CPU: 10ms usr + 10ms krn ; 0ms fg
+    Apk com.sec.android.diagmonagent:
+      Service com.sec.android.diagmonagent.sa.receiver.CFLogIntentService:
+        Created for: 0ms uptime
+        Starts: 2, launches: 2
+    Apk com.samsung.android.vtcamerasettings:
+      Service com.samsung.android.vtcamerasettings.ObserveCameraStateService:
+        Created for: 30ms uptime
+        Starts: 1, launches: 1
+  1001:
+    Wake lock *telephony-radio* realtime
+    Wake lock *telephony-sem-radio* realtime
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=60ms s=102ms 
+    Total cpu time per freq: 0 0 0 0 3 13 7 15 16 6 19 9 2 37 0 0 0 0 2 1 1 4 0 0 5 0 2 3 1 1 0 3 3 0 0 0 0 0 0 0 1 2 1 0 0 0 2 0 1 0 0 0 0 1 3
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 3 0 0 0 0 2 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.android.phone:
+      CPU: 70ms usr + 80ms krn ; 0ms fg
+    Proc com.sec.phone:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc rild:
+      CPU: 10ms usr + 50ms krn ; 0ms fg
+  1002:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=116ms s=52ms 
+    Total cpu time per freq: 0 0 0 0 10 13 13 10 19 20 17 5 11 22 0 0 2 0 1 1 2 0 1 1 4 2 1 1 1 1 1 1 3 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.android.bluetooth:
+      CPU: 150ms usr + 40ms krn ; 0ms fg
+    Proc android.hardware.bluetooth@1.0-service:
+      CPU: 10ms usr + 40ms krn ; 0ms fg
+  1003:
+    (nothing executed)
+  1010:
+    Wifi Running: 0ms (0.0%)
+    Full Wifi Lock: 0ms (0.0%)
+    Wifi Scan (blamed): 11s 95ms (3.5%) 5x
+    Wifi Scan (actual): 11s 95ms (3.5%) 5x
+    Background Wifi Scan: 0ms (0.0%) 0x
+       WiFi Scan time:  0ms (0.0%)
+       WiFi Sleep time:  5m 18s 792ms (99.7%)
+       WiFi Idle time:   0ms (0.0%)
+       WiFi Rx time:     803ms (0.3%)
+       WiFi Tx time:     33ms (0.0%)
+    Total cpu time: u=69ms s=44ms 
+    Total cpu time per freq: 0 0 0 0 12 5 1 8 7 9 11 11 12 9 4 1 2 1 5 6 1 0 0 0 1 0 1 1 0 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0
+    Proc android.hardware.wifi@1.0-service:
+      CPU: 10ms usr + 20ms krn ; 0ms fg
+    Proc wpa_supplicant:
+      CPU: 0ms usr + 30ms krn ; 0ms fg
+    Proc wificond:
+      CPU: 70ms usr + 20ms krn ; 0ms fg
+  1013:
+    Total cpu time: u=273ms s=145ms 
+    Total cpu time per freq: 0 0 2 0 4 9 14 26 31 21 48 44 40 111 1 1 1 5 1 4 3 7 4 1 4 2 5 4 3 3 1 2 3 0 0 0 0 0 0 2 5 2 1 0 0 1 1 0 0 0 0 0 1 1 1
+    Proc media.metrics:
+      CPU: 240ms usr + 140ms krn ; 0ms fg
+  1017:
+    Total cpu time: u=1ms s=2ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 0
+    Proc keystore2:
+      CPU: 20ms usr + 10ms krn ; 0ms fg
+  1019:
+    (nothing executed)
+  1021:
+    Total cpu time: u=97ms s=319ms 
+    Total cpu time per freq: 0 0 0 1 18 29 30 63 62 37 50 26 21 47 4 1 1 1 2 2 2 4 2 1 2 2 2 2 2 1 2 1 2 0 0 0 1 0 1 0 1 1 0 0 1 0 1 1 0 0 0 0 0 0 0
+    Proc gpsd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc lhd:
+      CPU: 80ms usr + 350ms krn ; 0ms fg
+  1027:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=3ms s=21ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 16 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+    Proc com.android.nfc:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+    Proc nxp.android.hardware.nfc@1.2-service:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+  1036:
+    Total cpu time: u=991ms s=2s 734ms 
+    Total cpu time per freq: 27 6 15 20 106 183 188 395 497 285 489 353 251 1033 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc logd:
+      CPU: 1s 120ms usr + 2s 580ms krn ; 0ms fg
+  1040:
+    Total cpu time: u=0ms s=1ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc media.extractor:
+      CPU: 10ms usr + 20ms krn ; 0ms fg
+  1041:
+    Wake lock AudioMix realtime
+    Total cpu time: u=24s 47ms s=13s 68ms 
+    Total cpu time per freq: 2 2 9 2 1730 2433 2597 5185 5441 3161 4305 2646 1818 4547 388 143 40 47 69 61 93 297 73 71 87 97 117 70 105 66 54 61 101 9 6 2 12 10 14 20 69 17 14 15 15 9 11 8 6 9 10 13 6 16 8
+    Proc android.hardware.audio.service:
+      CPU: 1s 190ms usr + 5s 290ms krn ; 0ms fg
+    Proc abox_log:
+      CPU: 0ms usr + 190ms krn ; 0ms fg
+    Proc audioserver:
+      CPU: 20s 330ms usr + 6s 280ms krn ; 0ms fg
+  1046:
+    Total cpu time: u=0ms s=1ms 
+    Proc media.codec:
+      CPU: 30ms usr + 210ms krn ; 0ms fg
+  1047:
+    Total cpu time: u=1m 49s 773ms s=1m 40s 661ms 
+    Total cpu time per freq: 0 0 1 1 12523 14886 14630 30935 31746 17084 24289 14632 10026 22220 188 253 310 324 664 730 1238 1591 1085 951 1061 1354 1234 753 978 644 722 616 908 26 12 73 89 139 258 219 232 238 236 204 208 131 128 93 87 72 57 122 77 89 39
+    Proc vendor.samsung.hardware.camera.provider@4.0-service_64:
+      CPU: 1m 17s 870ms usr + 1m 12s 370ms krn ; 0ms fg
+    Proc cameraserver:
+      CPU: 17s 60ms usr + 15s 900ms krn ; 0ms fg
+  1053:
+    (nothing executed)
+  1066:
+    Total cpu time: u=551ms s=301ms 
+    Total cpu time per freq: 2 0 1 0 8 21 30 43 67 46 82 65 62 238 10 6 6 4 4 6 8 17 10 4 11 11 12 8 7 5 5 8 14 4 2 1 4 1 0 3 6 2 1 1 1 1 1 1 0 1 1 1 1 3 2
+    Proc statsd:
+      CPU: 560ms usr + 280ms krn ; 0ms fg
+  1068:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=1ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  1069:
+    Total cpu time: u=41ms s=276ms 
+    Total cpu time per freq: 5 0 2 5 4 3 20 13 25 11 34 21 31 142 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc lmkd:
+      CPU: 40ms usr + 280ms krn ; 0ms fg
+  1072:
+    Total cpu time: u=0ms s=0ms 
+    (nothing executed)
+  1073:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  2000:
+    Total cpu time: u=12s 616ms s=16s 673ms 
+    Total cpu time per freq: 29 15 33 47 356 652 743 1745 2205 1455 2591 2006 1399 5276 102 41 27 31 116 104 154 220 158 134 194 219 246 131 290 194 235 403 988 12 0 8 12 5 20 67 48 37 43 50 31 57 83 69 103 283 1255 1666 2300 814 241
+    Proc adbd:
+      CPU: 2s 390ms usr + 9s 40ms krn ; 0ms fg
+    Proc logcat:
+      CPU: 840ms usr + 1s 530ms krn ; 0ms fg
+  5003:
+    (nothing executed)
+  5004:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=14ms s=7ms 
+    Total cpu time per freq: 3 0 0 0 0 0 2 8 1 0 1 0 0 10 0 0 0 0 0 0 0 0 0 0 0 2 4 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.cmh:
+      CPU: 20ms usr + 10ms krn ; 0ms fg
+  5006:
+    Bluetooth Duty Scan (total actual realtime with duty): 3s 196ms  (currently running)
+    Bluetooth Scan (total blamed realtime): 1m 46s 531ms  (0 times) (currently running)
+    Bluetooth Scan (total actual realtime): 5m 19s 592ms  (0 times) (currently running)
+    Bluetooth Scan (background realtime): 5m 19s 592ms  (0 times) (currently running in background)
+    Bluetooth Scan Results: 0 (0 in background)
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.beaconmanager:
+      CPU: 10ms usr + 10ms krn ; 0ms fg
+  5009:
+    Foreground for: 627ms 
+    Cached for: 5m 18s 965ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=103ms s=61ms 
+    Total cpu time per freq: 3 1 0 1 9 12 11 19 27 12 24 16 7 23 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 3 1 0 1 9 12 11 19 27 12 24 16 7 23 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.scpm:
+      CPU: 20ms usr + 30ms krn ; 0ms fg
+    Proc com.samsung.android.scloud:
+      CPU: 80ms usr + 50ms krn ; 0ms fg
+  5010:
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=15ms s=7ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 3 0 1 2 1 16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.rubin.app:
+      CPU: 30ms usr + 10ms krn ; 0ms fg
+  5012:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.sm.devicesecurity:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+  5013:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=8ms s=4ms 
+    Total cpu time per freq: 0 0 0 0 0 0 1 0 0 1 0 1 1 4 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0
+    Proc com.sec.location.nsflp2:
+      CPU: 10ms usr + 10ms krn ; 0ms fg
+  5017:
+    (nothing executed)
+  5022:
+    (nothing executed)
+  5023:
+    (nothing executed)
+  5025:
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=1ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  5026:
+    (nothing executed)
+  5250:
+    (nothing executed)
+  5278:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.authfw:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+  5279:
+    (nothing executed)
+  5555:
+    Total cpu time: u=2ms s=1ms 
+    Total cpu time per freq: 0 0 0 0 0 1 1 2 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc auditd:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+  7502:
+    (nothing executed)
+  9999:
+    Total cpu time: u=0ms s=3ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    (nothing executed)
+  u0a41:
+    (nothing executed)
+  u0a42:
+    (nothing executed)
+  u0a44:
+    User activity: 10 other
+    Wake lock *vibrator* realtime
+    Sensor 49: 2m 39s 796ms blamed realtime, 5m 19s 592ms realtime (0 times)
+    Vibrator: 25s 0ms realtime (5 times)
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1s 606ms s=1s 253ms 
+    Total cpu time per freq: 4 2 1 4 27 43 60 126 170 117 155 150 140 513 42 18 17 9 8 8 12 314 24 19 28 30 28 35 30 33 27 23 179 1 0 0 0 1 1 4 131 12 5 5 20 6 6 3 14 2 3 3 2 21 244
+    Proc com.android.systemui:
+      CPU: 3s 300ms usr + 1s 990ms krn ; 0ms fg
+    Proc com.samsung.android.app.routines:
+      CPU: 20ms usr + 50ms krn ; 0ms fg
+  u0a46:
+    (nothing executed)
+  u0a48:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=12ms s=14ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 1 0 1 0 1 0 9 0 1 0 0 0 0 0 1 0 0 1 1 0 0 1 0 0 1 5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1
+    Proc com.samsung.android.service.aircommand:
+      CPU: 30ms usr + 10ms krn ; 0ms fg
+  u0a51:
+    (nothing executed)
+  u0a52:
+    (nothing executed)
+  u0a53:
+    Background for: 294ms 
+    Cached for: 5m 19s 298ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=49ms s=48ms 
+    Total cpu time per freq: 0 0 0 0 0 4 1 13 23 8 15 13 7 11 0 0 1 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Background: 0 0 0 0 0 2 0 2 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 0 0 0 0 2 1 11 23 7 15 13 7 11 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc android.process.acore:
+      CPU: 40ms usr + 70ms krn ; 0ms fg
+  u0a54:
+    Cached for: 9s 443ms 
+    Total running: 9s 443ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 1 0 21 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a58:
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=19ms s=16ms 
+    Total cpu time per freq: 0 0 1 0 0 0 0 0 1 1 0 0 2 5 0 0 0 0 0 0 0 1 0 0 3 4 1 5 1 0 0 0 3 0 0 0 0 0 0 1 0 4 2 0 0 0 1 0 0 0 1 0 0 1 0
+    Proc com.samsung.android.app.cocktailbarservice:
+      CPU: 40ms usr + 30ms krn ; 0ms fg
+  u0a59:
+    Foreground for: 6s 88ms 
+    Cached for: 5m 11s 117ms 
+    Total running: 5m 17s 205ms 
+    Total cpu time: u=236ms s=95ms 
+    Total cpu time per freq: 1 0 0 0 5 7 5 11 9 6 7 5 4 72 2 1 0 0 8 4 0 2 5 1 0 8 1 1 19 20 9 6 9 0 0 0 0 0 0 0 2 0 1 3 9 0 1 0 0 14 5 7 6 14 42
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 0 0 0 0 0 0 12 2 1 0 0 8 4 0 2 5 1 0 8 1 1 19 10 6 6 8 0 0 0 0 0 0 0 2 0 1 3 9 0 0 0 0 10 5 7 6 13 42
+    Cpu times per freq at state Cached: 1 0 0 0 5 7 5 11 9 6 7 5 4 60 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 3 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 4 0 0 0 1 0
+    Proc com.samsung.android.bixby.agent:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+  u0a60:
+    (nothing executed)
+  u0a62:
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=308ms s=1s 307ms 
+    Total cpu time per freq: 10 4 6 7 38 67 83 182 214 136 219 153 107 314 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Background: 0 0 0 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc android.process.media:
+      CPU: 270ms usr + 1s 180ms krn ; 0ms fg
+  u0a66:
+    (nothing executed)
+  u0a67:
+    Foreground for: 3s 830ms 
+    Cached for: 5m 15s 762ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1ms s=1ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+    Cpu times per freq at state Cached: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a69:
+    Foreground for: 36s 122ms 
+    Cached for: 4m 33s 992ms 
+    Total running: 5m 10s 114ms 
+    Total cpu time: u=37ms s=42ms 
+    Total cpu time per freq: 0 0 0 0 0 1 1 4 3 1 5 6 0 9 0 0 0 0 0 0 0 0 0 0 0 13 8 2 0 8 2 2 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Foreground: 0 0 0 0 0 1 0 2 1 0 1 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 5 0 2 7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 0 0 0 0 0 1 2 2 1 4 5 0 8 0 0 0 0 0 0 0 0 0 0 0 13 0 2 0 3 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.android.externalstorage:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+  u0a70:
+    (nothing executed)
+  u0a71:
+    (nothing executed)
+  u0a72:
+    (nothing executed)
+  u0a75:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.game.gos:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+  u0a76:
+    (nothing executed)
+  u0a77:
+    (nothing executed)
+  u0a78:
+    (nothing executed)
+  u0a79:
+    (nothing executed)
+  u0a80:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.game.gamehome:notification:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+  u0a81:
+    (nothing executed)
+  u0a82:
+    (nothing executed)
+  u0a84:
+    (nothing executed)
+  u0a85:
+    (nothing executed)
+  u0a87:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=1ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a88:
+    (nothing executed)
+  u0a89:
+    (nothing executed)
+  u0a90:
+    (nothing executed)
+  u0a91:
+    (nothing executed)
+  u0a95:
+    (nothing executed)
+  u0a97:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a99:
+    (nothing executed)
+  u0a100:
+    (nothing executed)
+  u0a102:
+    Background for: 5m 17s 322ms 
+    Cached for: 78ms 
+    Total running: 5m 17s 400ms 
+    Total cpu time: u=164ms s=157ms 
+    Total cpu time per freq: 0 0 0 0 0 0 2 1 7 1 1 9 13 272 0 0 0 0 0 0 0 2 1 0 3 8 5 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 3
+    Cpu times per freq at state Background: 0 0 0 0 0 0 2 1 7 1 1 6 11 269 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 0 0 0 0 0 0 0 0 0 0 3 2 2 0 0 0 0 0 0 0 0 0 0 3 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 3
+    Proc com.sec.spp.push:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+    Apk com.sec.spp.push:
+      Service com.sec.spp.push.PushClientService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+  u0a104:
+    Cached for: 4m 57s 387ms 
+    Total running: 4m 57s 387ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 1 1 0 1 23 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a105:
+    (nothing executed)
+  u0a106:
+    (nothing executed)
+  u0a107:
+    Cached for: 4m 57s 378ms 
+    Total running: 4m 57s 378ms 
+    Total cpu time: u=39ms s=24ms 
+    Total cpu time per freq: 1 1 0 1 3 7 3 12 11 6 8 6 2 51 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.osp.app.signin:
+      CPU: 40ms usr + 20ms krn ; 0ms fg
+    Apk com.osp.app.signin:
+      (nothing executed)
+  u0a108:
+    Wake lock *alarm* realtime
+    Wake lock *job*/com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService realtime
+    Job com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService: 1s 755ms realtime (15 times), 1s 755ms background (15 times)
+    Job Completions com.samsung.android.scs/androidx.work.impl.background.systemjob.SystemJobService: canceled(1x) successful_finish(15x)
+    Background for: 2s 46ms 
+    Cached for: 5m 8s 658ms 
+    Total running: 5m 10s 704ms 
+    Total cpu time: u=1s 193ms s=537ms 
+    Total cpu time per freq: 3 1 5 0 18 10 8 16 65 74 164 128 101 1042 0 0 1 0 9 0 0 3 2 5 2 12 4 0 6 6 9 9 12 1 0 0 0 0 0 0 0 0 0 2 3 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Background: 0 0 5 0 17 9 1 11 59 51 131 75 65 846 0 0 1 0 2 0 0 3 2 5 2 0 0 0 6 6 3 9 12 1 0 0 0 0 0 0 0 0 0 2 3 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 3 1 0 0 1 1 7 5 6 23 33 53 36 196 0 0 0 0 7 0 0 0 0 0 0 12 4 0 0 0 6 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.scs:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+    Apk com.samsung.android.scs:
+      Service androidx.work.impl.background.systemjob.SystemJobService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 15
+  u0a109:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=42ms s=21ms 
+    Total cpu time per freq: 2 0 0 0 2 2 4 7 13 5 11 5 3 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.app.contacts:
+      CPU: 40ms usr + 20ms krn ; 0ms fg
+  u0a110:
+    (nothing executed)
+  u0a112:
+    (nothing executed)
+  u0a113:
+    Bluetooth Duty Scan (total actual realtime with duty): 0ms 
+    Bluetooth Scan (total blamed realtime): 1m 46s 531ms  (0 times) (currently running)
+    Bluetooth Scan (total actual realtime): 5m 19s 592ms  (0 times) (currently running)
+    Bluetooth Scan (background realtime): 5m 19s 592ms  (0 times) (currently running in background)
+    Bluetooth Scan Results: 0 (0 in background)
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+  u0a114:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=193ms s=208ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 1 12 12 39 25 13 190 0 0 0 0 0 0 0 0 0 0 0 3 0 9 5 4 42 8 15 0 0 0 0 0 0 0 0 0 0 0 0 1 17 0 10 0 0 0 0 0 1
+    Proc com.samsung.android.smartsuggestions:
+      CPU: 60ms usr + 110ms krn ; 0ms fg
+    Proc com.samsung.android.smartsuggestions:core:
+      CPU: 150ms usr + 140ms krn ; 0ms fg
+  u0a115:
+    (nothing executed)
+  u0a116:
+    (nothing executed)
+  u0a118:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=3ms s=65ms 
+    Total cpu time per freq: 1 1 0 1 4 5 6 9 9 7 9 6 5 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.samsungpass:
+      CPU: 40ms usr + 40ms krn ; 0ms fg
+  u0a120:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=4ms s=17ms 
+    Total cpu time per freq: 0 0 1 0 1 1 1 1 1 3 3 0 3 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.android.settings.intelligence:
+      CPU: 10ms usr + 10ms krn ; 0ms fg
+  u0a121:
+    (nothing executed)
+  u0a128:
+    (nothing executed)
+  u0a129:
+    (nothing executed)
+  u0a131:
+    Foreground for: 325ms 
+    Cached for: 5m 17s 859ms 
+    Total running: 5m 18s 184ms 
+    Total cpu time: u=190ms s=149ms 
+    Total cpu time per freq: 0 0 2 0 6 10 12 15 31 15 36 19 18 116 0 0 0 0 0 0 0 1 0 0 0 0 12 0 9 9 16 1 5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 0 0 1 1 1 7 14 0 0 0 0 0 0 0 1 0 0 0 0 5 0 6 4 11 1 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 0 2 0 6 10 12 15 31 14 36 18 11 102 0 0 0 0 0 0 0 0 0 0 0 0 7 0 3 5 5 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0
+    Proc com.sec.android.app.soundalive:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+  u0a139:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=41ms s=23ms 
+    Total cpu time per freq: 0 0 0 0 1 0 1 0 0 2 2 1 2 7 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 1 0 41 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 1
+    Proc com.sec.android.app.launcher:
+      CPU: 60ms usr + 30ms krn ; 0ms fg
+  u0a141:
+    (nothing executed)
+  u0a144:
+    (nothing executed)
+  u0a145:
+    (nothing executed)
+  u0a151:
+    (nothing executed)
+  u0a153:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=5ms s=15ms 
+    Total cpu time per freq: 0 0 0 0 1 1 0 2 1 2 0 0 2 5 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 1 0 1 0 0 0
+    Proc com.samsung.android.app.spage:
+      CPU: 0ms usr + 20ms krn ; 0ms fg
+  u0a154:
+    (nothing executed)
+  u0a156:
+    (nothing executed)
+  u0a159:
+    (nothing executed)
+  u0a163:
+    (nothing executed)
+  u0a165:
+    (nothing executed)
+  u0a166:
+    (nothing executed)
+  u0a168:
+    (nothing executed)
+  u0a170:
+    (nothing executed)
+  u0a183:
+    (nothing executed)
+  u0a185:
+    (nothing executed)
+  u0a187:
+    (nothing executed)
+  u0a190:
+    (nothing executed)
+  u0a193:
+    (nothing executed)
+  u0a201:
+    (nothing executed)
+  u0a202:
+    (nothing executed)
+  u0a203:
+    (nothing executed)
+  u0a205:
+    (nothing executed)
+  u0a207:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=55ms s=51ms 
+    Total cpu time per freq: 0 1 0 0 0 1 1 0 1 0 1 13 7 84 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 1 0 0 0 1 1 0 1 0 1 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.sec.android.daemonapp:
+      CPU: 60ms usr + 50ms krn ; 0ms fg
+  u0a208:
+    (nothing executed)
+  u0a209:
+    (nothing executed)
+  u0a210:
+    (nothing executed)
+  u0a214:
+    (nothing executed)
+  u0a215:
+    (nothing executed)
+  u0a217:
+    (nothing executed)
+  u0a224:
+    Background for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=82ms s=47ms 
+    Total cpu time per freq: 2 1 0 2 4 5 9 10 15 8 11 4 8 49 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.samsung.android.honeyboard:
+      CPU: 70ms usr + 60ms krn ; 0ms fg
+  u0a225:
+    (nothing executed)
+  u0a226:
+    (nothing executed)
+  u0a227:
+    Background for: 13ms 
+    Cached for: 5m 19s 579ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1ms s=3ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 2 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Cached: 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.android.apps.turbo:aab:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+  u0a228:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=3ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 2 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a229:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1ms s=8ms 
+    Total cpu time per freq: 0 0 0 0 0 1 0 0 1 0 0 1 2 3 0 0 0 0 0 0 0 1 1 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.android.as:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+  u0a230:
+    (nothing executed)
+  u0a231:
+    (nothing executed)
+  u0a232:
+    (nothing executed)
+  u0a233:
+    (nothing executed)
+  u0a234:
+    (nothing executed)
+  u0a235:
+    (nothing executed)
+  u0a237:
+    Bluetooth Duty Scan (total actual realtime with duty): 31s 959ms  (currently running)
+    Bluetooth Scan (total blamed realtime): 1m 46s 531ms  (0 times) (currently running)
+    Bluetooth Scan (total actual realtime): 5m 19s 592ms  (0 times) (currently running)
+    Bluetooth Scan Results: 0 (0 in background)
+    Wake lock IntentOp:com.google.android.gms/.chimera.PersistentIntentOperationService realtime
+    Wake lock IntentOp:.personalsafety.psa.UserPresentIntentOperation realtime
+    Wake lock IntentOp:com.google.android.gms/.chimera.GmsIntentOperationService realtime
+    Wake lock FusedLocation realtime
+    Wake lock *gms_scheduler*:internal realtime
+    Wake lock *alarm* realtime
+    Wake lock IntentOp:.findmydevice.spot.locationreporting.LocationAssigningIntentOperation realtime
+    Wake lock IntentOp:.common.broadcast.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation realtime
+    Wake lock CallbackRunner realtime
+    Wake lock *location* realtime
+    Wake lock IntentOp:.esim.multidevice.MultiDeviceSwitchIntentOperation realtime
+    Wake lock CMWakeLock realtime
+    Sensor 15: 2m 39s 796ms blamed realtime, 5m 19s 592ms realtime (0 times)
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=1s 179ms s=383ms 
+    Total cpu time per freq: 2 3 1 1 16 26 32 93 111 93 124 79 94 261 4 3 3 1 9 4 7 25 17 11 6 16 11 8 16 31 19 29 113 1 0 2 2 2 4 2 5 0 2 2 3 2 2 2 1 1 6 93 30 137 13
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 0 0 0 2 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.process.gapps:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc com.google.android.gms:
+      CPU: 1s 140ms usr + 420ms krn ; 0ms fg
+    Proc com.google.process.gservices:
+      CPU: 10ms usr + 0ms krn ; 0ms fg
+    Apk com.google.android.gms:
+      Service com.google.android.gms.auth.account.authenticator.GoogleAccountAuthenticatorService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 3
+      Service com.google.android.gms.auth.GetToken:
+        Created for: 0ms uptime
+        Starts: 0, launches: 2
+      Service com.google.android.gms.personalsafety.service.PSAService:
+        Created for: 5m 19s 591ms uptime
+        Starts: 1, launches: 0
+      Service com.google.android.gms.chimera.PersistentIntentOperationService:
+        Created for: 21ms uptime
+        Starts: 3, launches: 3
+      Service com.google.android.gms.chimera.GmsIntentOperationService:
+        Created for: 13ms uptime
+        Starts: 2, launches: 2
+      Service com.google.android.gms.semanticlocation.service.SemanticLocationService:
+        Created for: 5m 19s 464ms uptime
+        Starts: 1, launches: 0
+      Service com.google.android.gms.chimera.GmsApiService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 2
+  u0a238:
+    (nothing executed)
+  u0a239:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=103ms s=120ms 
+    Total cpu time per freq: 4 1 0 0 11 16 8 19 25 12 18 16 5 85 0 1 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.android.googlequicksearchbox:interactor:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+    Proc com.google.android.googlequicksearchbox:googleapp:
+      CPU: 60ms usr + 60ms krn ; 0ms fg
+    Proc com.google.android.googlequicksearchbox:search:
+      CPU: 70ms usr + 50ms krn ; 0ms fg
+  u0a241:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+  u0a243:
+    (nothing executed)
+  u0a244:
+    Wake lock AudioMix realtime
+    Audio: 1m 40s 901ms realtime (81 times)
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=8s 964ms s=2s 612ms 
+    Total cpu time per freq: 1 0 3 0 80 168 257 446 587 438 694 541 402 1446 43 12 8 11 19 30 48 108 53 34 66 99 79 70 335 140 196 156 1392 5 2 7 7 1 8 17 37 18 41 22 14 30 32 14 71 111 106 178 151 732 2067
+    Cpu times per freq at state Foreground: 0 0 0 0 0 0 0 0 0 0 3 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.android.tts:
+      CPU: 8s 660ms usr + 2s 490ms krn ; 0ms fg
+    Apk com.google.android.tts:
+      Service com.google.android.libraries.speech.transcription.recognition.grpc.GoogleAsrService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+      Service com.google.android.apps.speech.tts.googletts.service.GoogleTtsService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+  u0a248:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=131ms s=126ms 
+    Total cpu time per freq: 3 1 0 2 9 13 13 24 26 23 33 26 11 74 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.android.chrome:
+      CPU: 140ms usr + 130ms krn ; 0ms fg
+  u0a252:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  u0a253:
+    (nothing executed)
+  u0a255:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+  u0a258:
+    (nothing executed)
+  u0a261:
+    (nothing executed)
+  u0a265:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=330ms s=223ms 
+    Total cpu time per freq: 0 2 1 4 0 6 15 20 27 29 40 33 46 181 5 7 0 6 5 8 6 13 9 0 5 7 9 7 6 10 7 4 8 6 0 0 1 0 4 0 5 3 3 3 0 1 3 2 0 0 1 0 0 1 0
+    Proc com.google.android.providers.media.module:
+      CPU: 280ms usr + 180ms krn ; 0ms fg
+  u0a270:
+    (nothing executed)
+  u0a271:
+    (nothing executed)
+  u0a274:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=9ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 1 0 0 2 4 0 0 0 0 0 0 0 1 0 0 1 0 1 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.android.ext.services:
+      CPU: 0ms usr + 10ms krn ; 0ms fg
+  u0a275:
+    Foreground for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=0ms s=0ms 
+  u0a278:
+    (nothing executed)
+  u0a280:
+    (nothing executed)
+  u0a318:
+    (nothing executed)
+  u0a319:
+    (nothing executed)
+  u0a320:
+    Cached for: 5m 19s 592ms 
+    Total running: 5m 19s 592ms 
+    Total cpu time: u=110ms s=34ms 
+    Total cpu time per freq: 2 0 0 0 1 1 2 1 1 3 1 0 2 132 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Proc com.google.android.apps.photos:
+      CPU: 100ms usr + 40ms krn ; 0ms fg
+  u0a321:
+    (nothing executed)
+  u0a328:
+    Cached for: 12s 751ms 
+    Total running: 12s 751ms 
+    Total cpu time: u=0ms s=0ms 
+    Total cpu time per freq: 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 15 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    Apk com.sec.android.app.shealth:
+      (nothing executed)
+  u0a329:
+    (nothing executed)
+  u0a332:
+    (nothing executed)
+  u0a336:
+    (nothing executed)
+  u0a340:
+    (nothing executed)
+  u0a342:
+    (nothing executed)
+  u0a347:
+    Wake lock *vibrator* realtime
+    Wake lock *launch* realtime
+    Wake lock WindowManager: 5m 19s 122ms full (1 times) (running) realtime
+    TOTAL wake: 5m 19s 122ms full realtime
+    Camera: 5m 6s 941ms realtime (1 times) (running)
+    Sensor 1: 2m 33s 832ms blamed realtime, 5m 7s 122ms realtime (1 times)
+    Vibrator: 3m 45s 0ms realtime (45 times)
+    Foreground activities: 5m 19s 407ms realtime (1 times) (running)
+    Top for: 5m 19s 412ms 
+    Cached for: 71ms 
+    Total running: 5m 19s 483ms 
+    Total cpu time: u=11m 5s 798ms s=1m 58s 7ms 
+    Total cpu time per freq: 0 0 4 2 6169 10242 13094 26807 33020 20833 33749 20389 13068 29179 697 1145 1677 2624 5666 7314 14899 25261 19847 18702 21935 29743 31969 20949 30274 20242 24171 23690 37390 515 630 1823 5055 8963 14078 16808 18675 17751 18735 13387 12901 10346 9794 8142 9578 8559 11083 11744 12470 16508 5616
+    Cpu times per freq at state Top: 0 0 4 2 6170 10251 13097 26837 33023 20854 33788 20409 13113 29217 701 1150 1680 2625 5668 7314 14923 25273 19863 18715 21950 29784 32005 20993 30335 20276 24214 23773 37386 515 630 1831 5055 8967 14078 16808 18677 17776 18779 13390 12941 10369 9800 8186 9599 8581 11087 11782 12603 16511 5603
+    Cpu times per freq at state Cached: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 13
+    Proc com.example.listenvision:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      1 starts
+  u0a40004:
+    (nothing executed)
+  u0a40011:
+    (nothing executed)
+  u0a40018:
+    (nothing executed)
+  u0a40022:
+    (nothing executed)
+  u0a40030:
+    (nothing executed)
+  u0a40038:
+    (nothing executed)
+  u0a40040:
+    (nothing executed)
+  u0a40041:
+    (nothing executed)
+  u0a40042:
+    (nothing executed)
+  u0a40043:
+    (nothing executed)
+  u0a40044:
+    (nothing executed)
+  u0a40045:
+    (nothing executed)
+  u0a40046:
+    (nothing executed)
+  u0a40047:
+    (nothing executed)
+  u0a40048:
+    (nothing executed)
+  u0a40049:
+    (nothing executed)
+  u0a40050:
+    (nothing executed)
+  u0a40051:
+    (nothing executed)
+  u0a40052:
+    (nothing executed)
+  u0a40053:
+    (nothing executed)
+  u0a40054:
+    (nothing executed)
+  u0a40055:
+    (nothing executed)
+  u0a40056:
+    (nothing executed)
+  u0a40057:
+    (nothing executed)
+  u0a40058:
+    (nothing executed)
+  u0a40059:
+    (nothing executed)
+  u0a40060:
+    (nothing executed)
+  u0a40062:
+    (nothing executed)
+  u0a40063:
+    (nothing executed)
+  u0a40064:
+    (nothing executed)
+  u0a40065:
+    (nothing executed)
+  u0a40066:
+    (nothing executed)
+  u0a40067:
+    (nothing executed)
+  u0a40068:
+    (nothing executed)
+  u0a40069:
+    (nothing executed)
+  u0a40070:
+    (nothing executed)
+  u0a40071:
+    (nothing executed)
+  u0a40072:
+    (nothing executed)
+  u0a40074:
+    (nothing executed)
+  u0a40075:
+    (nothing executed)
+  u0a40076:
+    (nothing executed)
+  u0a40077:
+    (nothing executed)
+  u0a40078:
+    (nothing executed)
+  u0a40080:
+    (nothing executed)
+  u0a40081:
+    (nothing executed)
+  u0a40082:
+    (nothing executed)
+  u0a40083:
+    (nothing executed)
+  u0a40084:
+    (nothing executed)
+  u0a40085:
+    (nothing executed)
+  u0a40086:
+    (nothing executed)
+  u0a40087:
+    (nothing executed)
+  u0a40088:
+    (nothing executed)
+  u0a40089:
+    (nothing executed)
+  u0a40090:
+    (nothing executed)
+  u0a40091:
+    (nothing executed)
+  u0a40092:
+    (nothing executed)
+  u0a40093:
+    (nothing executed)
+  u0a40094:
+    (nothing executed)
+  u0a40095:
+    (nothing executed)
+  u0a40096:
+    (nothing executed)
+  u0a40097:
+    (nothing executed)
+  u0a40098:
+    (nothing executed)
+  u0a40100:
+    (nothing executed)
+  u0a40101:
+    (nothing executed)
+  u0a40102:
+    (nothing executed)
+  u0a40103:
+    (nothing executed)
+  u0a40104:
+    (nothing executed)
+  u0a40105:
+    (nothing executed)
+  u0a40106:
+    (nothing executed)
+  u0a40107:
+    (nothing executed)
+  u0a40108:
+    (nothing executed)
+  u0a40109:
+    (nothing executed)
+  u0a40110:
+    (nothing executed)
+  u0a40111:
+    (nothing executed)
+  u0a40112:
+    (nothing executed)
+  u0a40113:
+    (nothing executed)
+  u0a40114:
+    (nothing executed)
+  u0a40115:
+    (nothing executed)
+  u0a40116:
+    (nothing executed)
+  u0a40117:
+    (nothing executed)
+  u0a40118:
+    (nothing executed)
+  u0a40119:
+    (nothing executed)
+  u0a40120:
+    (nothing executed)
+  u0a40121:
+    (nothing executed)
+  u0a40122:
+    (nothing executed)
+  u0a40123:
+    (nothing executed)
+  u0a40124:
+    (nothing executed)
+  u0a40125:
+    (nothing executed)
+  u0a40126:
+    (nothing executed)
+  u0a40127:
+    (nothing executed)
+  u0a40128:
+    (nothing executed)
+  u0a40129:
+    (nothing executed)
+  u0a40130:
+    (nothing executed)
+  u0a40131:
+    (nothing executed)
+  u0a40132:
+    (nothing executed)
+  u0a40133:
+    (nothing executed)
+  u0a40134:
+    (nothing executed)
+  u0a40136:
+    (nothing executed)
+  u0a40137:
+    (nothing executed)
+  u0a40138:
+    (nothing executed)
+  u0a40139:
+    (nothing executed)
+  u0a40140:
+    (nothing executed)
+  u0a40141:
+    (nothing executed)
+  u0a40142:
+    (nothing executed)
+  u0a40143:
+    (nothing executed)
+  u0a40144:
+    (nothing executed)
+  u0a40145:
+    (nothing executed)
+  u0a40146:
+    (nothing executed)
+  u0a40147:
+    (nothing executed)
+  u0a40148:
+    (nothing executed)
+  u0a40149:
+    (nothing executed)
+  u0a40150:
+    (nothing executed)
+  u0a40151:
+    (nothing executed)
+  u0a40152:
+    (nothing executed)
+  u0a40153:
+    (nothing executed)
+  u0a40154:
+    (nothing executed)
+  u0a40155:
+    (nothing executed)
+  u0a40156:
+    (nothing executed)
+  u0a40157:
+    (nothing executed)
+  u0a40158:
+    (nothing executed)
+  u0a40159:
+    (nothing executed)
+  u0a40160:
+    (nothing executed)
+  u0a40161:
+    (nothing executed)
+  u0a40162:
+    (nothing executed)
+  u0a40163:
+    (nothing executed)
+  u0a40164:
+    (nothing executed)
+  u0a40165:
+    (nothing executed)
+  u0a40166:
+    (nothing executed)
+  u0a40167:
+    (nothing executed)
+  u0a40168:
+    (nothing executed)
+  u0a40169:
+    (nothing executed)
+  u0a40170:
+    (nothing executed)
+  u0a40171:
+    (nothing executed)
+  u0a40172:
+    (nothing executed)
+  u0a40173:
+    (nothing executed)
+  u0a40174:
+    (nothing executed)
+  u0a40175:
+    (nothing executed)
+  u0a40176:
+    (nothing executed)
+  u0a40177:
+    (nothing executed)
+  u0a40178:
+    (nothing executed)
+  u0a40179:
+    (nothing executed)
+  u0a40180:
+    (nothing executed)
+  u0a40181:
+    (nothing executed)
+  u0a40182:
+    (nothing executed)
+  u0a40183:
+    (nothing executed)
+  u0a40184:
+    (nothing executed)
+  u0a40185:
+    (nothing executed)
+  u0a40186:
+    (nothing executed)
+  u0a40187:
+    (nothing executed)
+  u0a40188:
+    (nothing executed)
+  u0a40189:
+    (nothing executed)
+  u0a40190:
+    (nothing executed)
+  u0a40191:
+    (nothing executed)
+  u0a40192:
+    (nothing executed)
+  u0a40193:
+    (nothing executed)
+  u0a40194:
+    (nothing executed)
+  u0a40195:
+    (nothing executed)
+  u0a40196:
+    (nothing executed)
+  u0a40197:
+    (nothing executed)
+  u0a40198:
+    (nothing executed)
+  u0a40199:
+    (nothing executed)
+  u0a40200:
+    (nothing executed)
+  u0a40201:
+    (nothing executed)
+  u0a40202:
+    (nothing executed)
+  u0a40203:
+    (nothing executed)
+  u0a40204:
+    (nothing executed)
+  u0a40205:
+    (nothing executed)
+  u0a40206:
+    (nothing executed)
+  u0a40207:
+    (nothing executed)
+  u0a40208:
+    (nothing executed)
+  u0a40209:
+    (nothing executed)
+  u0a40210:
+    (nothing executed)
+  u0a40211:
+    (nothing executed)
+  u0a40213:
+    (nothing executed)
+  u0a40214:
+    (nothing executed)
+  u0a40215:
+    (nothing executed)
+  u0a40216:
+    (nothing executed)
+  u0a40217:
+    (nothing executed)
+  u0a40219:
+    (nothing executed)
+  u0a40220:
+    (nothing executed)
+  u0a40221:
+    (nothing executed)
+  u0a40223:
+    (nothing executed)
+  u0a40224:
+    (nothing executed)
+  u0a40225:
+    (nothing executed)
+  u0a40226:
+    (nothing executed)
+  u0a40227:
+    (nothing executed)
+  u0a40228:
+    (nothing executed)
+  u0a40229:
+    (nothing executed)
+  u0a40230:
+    (nothing executed)
+  u0a40231:
+    (nothing executed)
+  u0a40232:
+    (nothing executed)
+  u0a40233:
+    (nothing executed)
+  u0a40234:
+    (nothing executed)
+  u0a40235:
+    (nothing executed)
+  u0a40237:
+    (nothing executed)
+  u0a40238:
+    (nothing executed)
+  u0a40239:
+    (nothing executed)
+  u0a40241:
+    (nothing executed)
+  u0a40243:
+    (nothing executed)
+  u0a40244:
+    (nothing executed)
+  u0a40245:
+    (nothing executed)
+  u0a40248:
+    (nothing executed)
+  u0a40252:
+    (nothing executed)
+  u0a40253:
+    (nothing executed)
+  u0a40254:
+    (nothing executed)
+  u0a40255:
+    (nothing executed)
+  u0a40256:
+    (nothing executed)
+  u0a40257:
+    (nothing executed)
+  u0a40258:
+    (nothing executed)
+  u0a40259:
+    (nothing executed)
+  u0a40260:
+    (nothing executed)
+  u0a40261:
+    (nothing executed)
+  u0a40262:
+    (nothing executed)
+  u0a40265:
+    (nothing executed)
+  u0a40268:
+    (nothing executed)
+  u0a40269:
+    (nothing executed)
+  u0a40270:
+    (nothing executed)
+  u0a40271:
+    (nothing executed)
+  u0a40274:
+    (nothing executed)
+  u0a40275:
+    (nothing executed)
+  u0a40277:
+    (nothing executed)
+  u0a40278:
+    (nothing executed)
+  u0a40279:
+    (nothing executed)
+  u0a40280:
+    (nothing executed)
+  u0a40317:
+    (nothing executed)
+  u0a40318:
+    (nothing executed)
+  u0a40319:
+    (nothing executed)
+  u0a40320:
+    (nothing executed)
+  u0a40321:
+    (nothing executed)
+  u0a40322:
+    (nothing executed)
+  u0a40323:
+    (nothing executed)
+  u0a40324:
+    (nothing executed)
+  u0a40325:
+    (nothing executed)
+  u0a40326:
+    (nothing executed)
+  u0a40327:
+    (nothing executed)
+  u0a40328:
+    (nothing executed)
+  u0a40329:
+    (nothing executed)
+  u0a40330:
+    (nothing executed)
+  u0a40331:
+    (nothing executed)
+  u0a40332:
+    (nothing executed)
+  u0a40333:
+    (nothing executed)
+  u0a40335:
+    (nothing executed)
+  u0a40336:
+    (nothing executed)
+  u0a40337:
+    (nothing executed)
+  u0a40338:
+    (nothing executed)
+  u0a40342:
+    (nothing executed)
+  u0a40347:
+    (nothing executed)
+
+Per process state tracking available: true
+Total cpu time reads: 20415
+Batching Duration (min): 1121
+All UID cpu time reads since the later of device start or stats reset: 16
+UIDs removed since the later of device start or stats reset: 0
+Currently mapped isolated uids:
+  1037->1000 (ref count = 1)
+  99045->10239 (ref count = 1)
+
+BatteryStats constants:
+    track_cpu_active_cluster_time=true
+    kernel_uid_readers_throttle_time=1000
+    external_stats_collection_rate_limit_ms=600000
+    battery_level_collection_delay_ms=300000
+    procstate_change_collection_delay_ms=60000
+    max_history_files=32
+    max_history_buffer_kb=128
+    battery_charged_delay_ms=900000
+
+On battery measured charge stats (microcoulombs) 
+    Not supported on this device.
+
+Companion Device Baterry Infos: 
+    [ 000000_0, 2, 61, -1, -1, -1, 2 ]
+

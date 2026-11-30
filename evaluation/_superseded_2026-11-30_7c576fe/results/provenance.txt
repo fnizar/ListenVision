@@ -1,0 +1,22 @@
+# Provenance for the CP2 evaluation (written 2026-11-30T12:26:21+08:00)
+HEAD commit: 7c576fe1e3c7696bd6c705e2ad26808a43c18f09 2026-11-26 00:08:43 +0800 Route Home, Settings and Help and persist accessibility preferences
+Report commit 877153c: not found on origin (GitHub API: No commit found) or in any local clone; newest commit on origin used instead.
+Working tree: ?? android/.kotlin/;?? evaluation/;
+
+## Flutter
+Flutter 3.44.9 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 6b182d2c75 (4 months ago) • 2026-08-05 10:04:07 -0700
+Engine • hash b9499e4c25212536ba3a4eec4f5c1905fb3214fe (revision 5a2a6a42cc) (3 months ago) • 2026-07-31 18:31:59.000Z
+Tools • Dart 3.12.2 • DevTools 2.57.0
+
+## assets/models, every file (sha256  bytes  path)
+2b39cc22ac1591ab19a23576171eb62ffa9ad5dbdaa22dcfe4b63a4a98b557eb  40536502  assets/models/listenvision_yoloe_320.tflite
+2c25a546beb09c090bbc00aa80759e7ce927093a6943d821d0b1f0a44b25fa4c  12865854  assets/models/yolo_model.tflite
+8aec5f41435464fdb1bebfc4bddffb8c0ac85fee1040adc7bb51042ced48f72b  78  assets/models/yolov8n_saved_model/fingerprint.pb
+d54c43bd56d787ce769d9beb1cbff4d3d1667c144ef89be82b1b50a66eef1fdb  1592  assets/models/yolov8n_saved_model/metadata.yaml
+9f3210272b746edffd79b55791a41dbd32abe99f1f6b83146dc075de7f316111  13043705  assets/models/yolov8n_saved_model/saved_model.pb
+558dedff601f3185a2d84b50da2f4d453224e7fe93c28f59b39eda91a8b4403d  6737  assets/models/yolov8n_saved_model/variables/variables.data-00000-of-00001
+17b9c42a7558c51fcf279f74d142d196d8b1ab40aa50ae6b42139deb26858bc2  145  assets/models/yolov8n_saved_model/variables/variables.index
+135bbb0a0064e7e1cb27968088012f2f3f7530f18a5069115b413b057483009d  6476242  assets/models/yolov8n_saved_model/yolov8n_float16.tflite
+2c25a546beb09c090bbc00aa80759e7ce927093a6943d821d0b1f0a44b25fa4c  12865854  assets/models/yolov8n_saved_model/yolov8n_float32.tflite
+Note: the YOLOE file 2b39cc22... is the same file found in the earlier unidentified phone APK.

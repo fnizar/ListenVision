@@ -1,0 +1,7 @@
+﻿2026-11-30T09:25:53.6471914+08:00  Phase stall on RFCN80MA1ZX
+2026-11-30T09:26:04.5807139+08:00  Tapped 'Start Guidance' at [68,1119][1013,1299]
+2026-11-30T09:26:17.6989070+08:00  Enabling camera sensor privacy (blocks camera input)
+2026-11-30T09:26:34.6360978+08:00  Disabling camera sensor privacy
+2026-11-30T09:26:50.8866148+08:00  Tapped 'Stop Guidance' at [34,2051][844,2173]
+2026-11-30T09:26:52.9687880+08:00  Stall phase complete
+2026-11-30T09:26:52.9850843+08:00  Output: C:\Users\nuhan\Documents\listenvision-cp2\evaluation\device\runs\20261130-092553-stall

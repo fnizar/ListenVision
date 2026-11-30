@@ -1,0 +1,8 @@
+true_m,estimate_m,upper_bound_flag,true_within_bound,true_band,estimated_band
+0.2500,0.4817,true,true,veryClose,veryClose
+0.3000,0.4817,true,true,veryClose,veryClose
+0.3500,0.4817,true,true,veryClose,veryClose
+0.4000,0.4817,true,true,veryClose,veryClose
+0.4500,0.4817,true,true,veryClose,veryClose
+0.5000,0.5000,false,true,veryClose,veryClose
+0.6000,0.6000,false,true,veryClose,veryClose

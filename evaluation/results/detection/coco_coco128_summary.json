@@ -1,0 +1,161 @@
+{
+ "images": 128,
+ "threshold": 0.6,
+ "table": [
+  {
+   "category": "person",
+   "gt_objects": 254,
+   "tp": 110,
+   "fn": 144,
+   "fp": 4,
+   "precision": 0.9649122807017544,
+   "recall": 0.4330708661417323,
+   "f1": 0.5978260869565217,
+   "ap50": 0.7035530578756188,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 0,
+   "fp_mislocalised": 1,
+   "fp_background": 3
+  },
+  {
+   "category": "vehicle",
+   "gt_objects": 70,
+   "tp": 16,
+   "fn": 54,
+   "fp": 1,
+   "precision": 0.9411764705882353,
+   "recall": 0.22857142857142856,
+   "f1": 0.36781609195402293,
+   "ap50": 0.36200166781503185,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 0,
+   "fp_mislocalised": 0,
+   "fp_background": 1
+  },
+  {
+   "category": "bicycle",
+   "gt_objects": 6,
+   "tp": 1,
+   "fn": 5,
+   "fp": 1,
+   "precision": 0.5,
+   "recall": 0.16666666666666666,
+   "f1": 0.25,
+   "ap50": 0.2777777777777778,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 1,
+   "fp_mislocalised": 0,
+   "fp_background": 0
+  },
+  {
+   "category": "chair",
+   "gt_objects": 35,
+   "tp": 3,
+   "fn": 32,
+   "fp": 1,
+   "precision": 0.75,
+   "recall": 0.08571428571428572,
+   "f1": 0.15384615384615383,
+   "ap50": 0.34698717948717944,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 0,
+   "fp_mislocalised": 0,
+   "fp_background": 1
+  },
+  {
+   "category": "table",
+   "gt_objects": 13,
+   "tp": 3,
+   "fn": 10,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.23076923076923078,
+   "f1": 0.375,
+   "ap50": 0.474760533584063,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 0,
+   "fp_mislocalised": 0,
+   "fp_background": 0
+  }
+ ],
+ "size": {
+  "person": {
+   "small(<1% of image)": [
+    126,
+    20
+   ],
+   "medium(1-10%)": [
+    79,
+    49
+   ],
+   "large(>10%)": [
+    49,
+    41
+   ]
+  },
+  "vehicle": {
+   "small(<1% of image)": [
+    49,
+    4
+   ],
+   "medium(1-10%)": [
+    12,
+    5
+   ],
+   "large(>10%)": [
+    9,
+    7
+   ]
+  },
+  "bicycle": {
+   "small(<1% of image)": [
+    5,
+    0
+   ],
+   "medium(1-10%)": [
+    0,
+    0
+   ],
+   "large(>10%)": [
+    1,
+    1
+   ]
+  },
+  "chair": {
+   "small(<1% of image)": [
+    18,
+    1
+   ],
+   "medium(1-10%)": [
+    12,
+    1
+   ],
+   "large(>10%)": [
+    5,
+    1
+   ]
+  },
+  "table": {
+   "small(<1% of image)": [
+    2,
+    0
+   ],
+   "medium(1-10%)": [
+    2,
+    0
+   ],
+   "large(>10%)": [
+    9,
+    3
+   ]
+  }
+ },
+ "wrong_class": [
+  [
+   "bicycle",
+   "motorcycle",
+   1
+  ]
+ ],
+ "untested_category_detections": {}
+}

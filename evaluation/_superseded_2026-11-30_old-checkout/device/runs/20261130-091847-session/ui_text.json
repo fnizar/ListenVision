@@ -1,0 +1,46 @@
+{
+  "ui_home.xml": [
+    "ListenVision",
+    "Spoken obstacle warnings from your rear camera.",
+    "System state: Ready. Camera off.",
+    "Start Guidance",
+    "Activate voice commands",
+    "Settings",
+    "Help and commands"
+  ],
+  "ui_live_000.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_006.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_012.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "Selected obstacle\nPerson left\nEstimated proximity: far\nAbout 3.8 m",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_018.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ],
+  "ui_live_024.xml": [
+    "Guidance active\nRear camera live",
+    "Live rear camera preview",
+    "No current obstacle warning.",
+    "Stop Guidance",
+    "Activate voice commands"
+  ]
+}

@@ -1,0 +1,10 @@
+Stall phase 2026-11-30 09:25:53-09:26:53 (+08:00), physical-device measurement. Result: INCONCLUSIVE.
+Facts (source file in brackets):
+- Camera privacy enabled 09:26:17.80, disabled 09:26:34.73 (~17 s). CameraService: "Access ... restricted ... isCameraPrivacyEnabled true"; Camera3-Device setCameraMute enabled=true/false [logcat_full.txt]
+- Samsung implements privacy as camera MUTE (frames continue, black), not a frame stop [logcat_full.txt: setCameraMute, supported = true]
+- Preview was already black BEFORE the block: mean preview luma 0.2/255 in before_block.png and all blocked/after shots, vs 75-96 in the session run [screenshot_preview_mean_luma.txt]
+- CameraService at guidance start (09:26:04.67) logged isCameraPrivacyEnabled = false, so the black preview before the block was not caused by the toggle (lens covered or dark scene)
+- UI text in ui_before_block, ui_blocked, ui_after_restore: "Low light / Rear camera live. Detection may be unreliable." No "Guidance interrupted" or "Guidance resumed" text [ui_*.xml]
+- TTS synthesis requests (com.google.android.tts) at 09:26:04.651, 06.465, 36.758, 51.086; none between 17.80 and 34.73 [tts_synthesis_times.txt]. Text of each utterance is not logged.
+- STREAM_MUSIC speaker volume = 0 before/during/after [audio_*.txt]: any speech was inaudible.
+Interpretation (not proven): the stall alert (5 s watchdog) did not fire because muted frames keep arriving; the low-light banner was already active from the dark scene.

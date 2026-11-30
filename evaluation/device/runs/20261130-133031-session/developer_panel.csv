@@ -1,0 +1,12 @@
+ui_dump,fps,inference_ms,total_latency_ms,dropped_pct,detector,executor
+ui_home.xml,,,,,,
+ui_live_000.xml,,,,,,
+ui_live_002.xml,,,,,,
+ui_live_004.xml,,,,,,
+ui_live_006.xml,,,,,,
+ui_live_008.xml,,,,,,
+ui_live_010.xml,,,,,,
+ui_live_012.xml,,,,,,
+ui_live_014.xml,,,,,,
+ui_live_016.xml,,,,,,
+ui_live_018.xml,,,,,,

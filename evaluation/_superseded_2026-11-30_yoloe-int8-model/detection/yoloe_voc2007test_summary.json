@@ -1,0 +1,327 @@
+{
+ "images": 4952,
+ "threshold": 0.3,
+ "table": [
+  {
+   "category": "person",
+   "gt_objects": 4528,
+   "tp": 3716,
+   "fn": 812,
+   "fp": 819,
+   "precision": 0.8194046306504962,
+   "recall": 0.8206713780918727,
+   "f1": 0.8200375151715767,
+   "ap50": 0.848304886516035,
+   "fp_duplicate": 6,
+   "fp_wrong_class": 52,
+   "fp_mislocalised": 327,
+   "fp_background": 434
+  },
+  {
+   "category": "vehicle",
+   "gt_objects": 1739,
+   "tp": 1302,
+   "fn": 437,
+   "fp": 284,
+   "precision": 0.8209331651954602,
+   "recall": 0.7487061529614721,
+   "f1": 0.783157894736842,
+   "ap50": 0.8127551444940242,
+   "fp_duplicate": 28,
+   "fp_wrong_class": 46,
+   "fp_mislocalised": 51,
+   "fp_background": 159
+  },
+  {
+   "category": "bicycle",
+   "gt_objects": 337,
+   "tp": 258,
+   "fn": 79,
+   "fp": 62,
+   "precision": 0.80625,
+   "recall": 0.7655786350148368,
+   "f1": 0.7853881278538813,
+   "ap50": 0.8054110184760823,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 18,
+   "fp_mislocalised": 23,
+   "fp_background": 21
+  },
+  {
+   "category": "chair",
+   "gt_objects": 756,
+   "tp": 483,
+   "fn": 273,
+   "fp": 264,
+   "precision": 0.6465863453815262,
+   "recall": 0.6388888888888888,
+   "f1": 0.6427145708582834,
+   "ap50": 0.6294329732549353,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 48,
+   "fp_mislocalised": 42,
+   "fp_background": 174
+  },
+  {
+   "category": "table",
+   "gt_objects": 206,
+   "tp": 118,
+   "fn": 88,
+   "fp": 212,
+   "precision": 0.3575757575757576,
+   "recall": 0.5728155339805825,
+   "f1": 0.44029850746268656,
+   "ap50": 0.3413090094040352,
+   "fp_duplicate": 0,
+   "fp_wrong_class": 5,
+   "fp_mislocalised": 5,
+   "fp_background": 202
+  }
+ ],
+ "size": {
+  "person": {
+   "small(<1% of image)": [
+    536,
+    236
+   ],
+   "medium(1-10%)": [
+    1830,
+    1452
+   ],
+   "large(>10%)": [
+    2162,
+    2028
+   ]
+  },
+  "vehicle": {
+   "small(<1% of image)": [
+    178,
+    64
+   ],
+   "medium(1-10%)": [
+    658,
+    415
+   ],
+   "large(>10%)": [
+    903,
+    823
+   ]
+  },
+  "bicycle": {
+   "small(<1% of image)": [
+    2,
+    1
+   ],
+   "medium(1-10%)": [
+    126,
+    81
+   ],
+   "large(>10%)": [
+    209,
+    176
+   ]
+  },
+  "chair": {
+   "small(<1% of image)": [
+    16,
+    4
+   ],
+   "medium(1-10%)": [
+    484,
+    299
+   ],
+   "large(>10%)": [
+    256,
+    180
+   ]
+  },
+  "table": {
+   "small(<1% of image)": [
+    1,
+    0
+   ],
+   "medium(1-10%)": [
+    33,
+    6
+   ],
+   "large(>10%)": [
+    172,
+    112
+   ]
+  }
+ },
+ "wrong_class": [
+  [
+   "chair",
+   "sofa",
+   30
+  ],
+  [
+   "vehicle",
+   "bicycle",
+   20
+  ],
+  [
+   "person",
+   "bird",
+   17
+  ],
+  [
+   "vehicle",
+   "train",
+   14
+  ],
+  [
+   "bicycle",
+   "motorbike",
+   14
+  ],
+  [
+   "chair",
+   "person",
+   10
+  ],
+  [
+   "person",
+   "motorbike",
+   9
+  ],
+  [
+   "vehicle",
+   "person",
+   7
+  ],
+  [
+   "person",
+   "dog",
+   7
+  ],
+  [
+   "person",
+   "horse",
+   6
+  ],
+  [
+   "chair",
+   "dog",
+   5
+  ],
+  [
+   "table",
+   "chair",
+   3
+  ],
+  [
+   "person",
+   "sheep",
+   2
+  ],
+  [
+   "bicycle",
+   "horse",
+   2
+  ],
+  [
+   "person",
+   "cat",
+   2
+  ],
+  [
+   "person",
+   "sofa",
+   2
+  ],
+  [
+   "bicycle",
+   "person",
+   2
+  ],
+  [
+   "person",
+   "pottedplant",
+   2
+  ],
+  [
+   "person",
+   "bicycle",
+   1
+  ],
+  [
+   "vehicle",
+   "horse",
+   1
+  ],
+  [
+   "vehicle",
+   "cat",
+   1
+  ],
+  [
+   "table",
+   "sofa",
+   1
+  ],
+  [
+   "person",
+   "aeroplane",
+   1
+  ],
+  [
+   "person",
+   "chair",
+   1
+  ],
+  [
+   "person",
+   "bottle",
+   1
+  ],
+  [
+   "chair",
+   "tvmonitor",
+   1
+  ],
+  [
+   "person",
+   "boat",
+   1
+  ],
+  [
+   "vehicle",
+   "bird",
+   1
+  ],
+  [
+   "table",
+   "person",
+   1
+  ],
+  [
+   "vehicle",
+   "boat",
+   1
+  ],
+  [
+   "chair",
+   "cat",
+   1
+  ],
+  [
+   "vehicle",
+   "aeroplane",
+   1
+  ],
+  [
+   "chair",
+   "diningtable",
+   1
+  ]
+ ],
+ "untested_category_detections": {
+  "trash bin": 90,
+  "door": 22,
+  "pole": 1,
+  "wall": 5,
+  "stairs": 6
+ }
+}
