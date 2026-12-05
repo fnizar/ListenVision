@@ -34,3 +34,11 @@ c0976c4f1d49870e8ec2446d31d48bd4eae9bbffe2862d3ee8846283db352168 *listenvision-y
 Both: versionCode 2001, arm64-v8a, signer CN=ListenVision Test (cert SHA-256 881c29e7...), same signer as the reviewed APKs (apk_verification.txt).
 Model files inside both APKs: yoloe 2b39cc22..., coco 2c25a546... (apk_model_hashes.txt), identical to assets/models and to the reviewed APKs.
 universal_apk_not_used/: a first build without --split-per-abi (versionCode 1, could not update the installed app) and stale_split_output.apk = 94f7cadc..., an older build left in the copied build folder (built 2026-11-26 15:33). 94f7cadc... is the APK that was installed on the phone during the superseded runs of 30 Nov morning.
+
+## Commit IDs (history edited 2026-12-05)
+On 2026-12-05 the commit messages of two commits and one comment line in .gitignore of one earlier commit were
+edited. Every other file in every commit is unchanged, so all commits after that point received new IDs with
+identical file contents. Results in this folder were recorded under the original IDs.
+877153c68169c2202ea03d5763c4c8704057ab9f -> 0830e915be5f8f532f8fa71d4dd348de4affd5ef  (code used for every result here)
+8c98cd0034180c321a640d1156416a471f1b645d -> a9532b73040043e9a336ed61165563b0a728e211  (parent; reviewed APKs)
+Folder names such as builds/877153c keep the original ID.

@@ -32,7 +32,7 @@ def table(name, header, body, note):
     lines += ['| ' + ' | '.join(str(c) for c in r) + ' |' for r in body]
     open(f'{TAB}/{name}', 'w', encoding='utf-8').write('\n'.join(lines) + '\n'); print('wrote', name)
 
-# Physical-device runs used in the report (commit 877153c builds; see results/provenance.txt)
+# Physical-device runs used in the report (commit 0830e91, recorded as 877153c; see results/provenance.txt)
 SESSION_YOLOE = f'{RUNS}/20261130-133849-session'   # Developer mode on, USB
 SESSION_COCO = f'{RUNS}/20261130-142027-session'             # Developer mode on, USB
 SESSION_YOLOE_PANEL_OFF = f'{RUNS}/20261130-133031-session'

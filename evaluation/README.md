@@ -1,9 +1,9 @@
 # ListenVision CP2 evaluation: status page
 
 Status on 30 Nov 2026 (+08:00). Every number below comes from a saved raw file in this folder.
-Code: commit `877153c68169c2202ea03d5763c4c8704057ab9f` (26 Nov 2026 15:15, "Refine large-text diagnostics and
-voice status"), working folder `Documents/listenvision-final`, no modified tracked files. This commit and its
-parent `8c98cd0` exist only in this local repository (they are not on GitHub). Full provenance: `results/provenance.txt`.
+Code: commit `0830e915be5f8f532f8fa71d4dd348de4affd5ef` (26 Nov 2026 15:15, "Refine large-text diagnostics and voice status"),
+recorded during the runs under its original ID `877153c` (see "Commit IDs" in `results/provenance.txt`).
+The code is byte-identical under both IDs. Full provenance: `results/provenance.txt`.
 
 ## Evidence types
 
@@ -21,7 +21,7 @@ Simulated and offline results are never phone measurements.
 
 | Item | SHA256 |
 |---|---|
-| Commit | `877153c68169c2202ea03d5763c4c8704057ab9f` |
+| Commit | `0830e915be5f8f532f8fa71d4dd348de4affd5ef` (recorded as `877153c`) |
 | YOLOE APK (`--dart-define=DETECTOR=yoloe`) | `c0976c4f1d49870e8ec2446d31d48bd4eae9bbffe2862d3ee8846283db352168` |
 | COCO APK (no define) | `3777cd3a25d5fe382e8120e38c639881cfd4009bbf8e3a8b2fd7d10325f76841` |
 | YOLOE model `listenvision_yoloe_320.tflite` (40,536,502 B) | `2b39cc22ac1591ab19a23576171eb62ffa9ad5dbdaa22dcfe4b63a4a98b557eb` |
