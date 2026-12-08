@@ -132,9 +132,37 @@ class ReversingCameraPainter extends CustomPainter {
       (3.0, '3 m', ListenVisionColors.nearby),
       (5.0, '5 m', ListenVisionColors.far),
     ];
+    // Floor view: shade the strip of ground between each pair of guide
+    // distances (very close / nearby / far), and run the walking-path edges
+    // only along that strip. Drawn this way the guides read as zones lying on
+    // the floor, like a reversing-camera overlay, instead of a vertical ruler
+    // that looks as if it were measuring the height of whatever is in frame.
+    final nearRow = groundRow(1.5);
+    final midRow = groundRow(3.0);
+    final farRow = groundRow(5.0);
+    var floorTop = imageRect.top;
+    if (nearRow != null && midRow != null && farRow != null) {
+      void zone(double nearer, double farther, Color color) {
+        final top = farther.clamp(0.0, 1.0).toDouble();
+        final bottom = nearer.clamp(0.0, 1.0).toDouble();
+        if (bottom <= top) return;
+        canvas.drawRect(
+          Rect.fromPoints(
+            project(corridorStart, top),
+            project(corridorEnd, bottom),
+          ),
+          Paint()..color = color.withValues(alpha: 0.16),
+        );
+      }
+
+      zone(1.0, nearRow, ListenVisionColors.veryClose);
+      zone(nearRow, midRow, ListenVisionColors.nearby);
+      zone(midRow, farRow, ListenVisionColors.far);
+      floorTop = project(0, farRow.clamp(0.0, 1.0).toDouble()).dy;
+    }
     for (final boundary in [corridorStart, corridorEnd]) {
       final x = project(boundary, 0).dx;
-      for (var y = imageRect.top; y < imageRect.bottom; y += 12) {
+      for (var y = floorTop; y < imageRect.bottom; y += 12) {
         _line(
           canvas,
           Offset(x, y),
