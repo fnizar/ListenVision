@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/product_ui.dart';
 import 'home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -34,11 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
           children: [
 
-            const Icon(
-              Icons.visibility,
-              size: 100,
-              color: Colors.blue,
-            ),
+            const ListenVisionMark(size: 120),
 
             const SizedBox(height: 20),
 

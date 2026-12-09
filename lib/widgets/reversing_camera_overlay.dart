@@ -204,6 +204,17 @@ class ReversingCameraPainter extends CustomPainter {
     );
     final name = observation?.category ?? detection.className;
     _label(canvas, name, rect.topLeft, selected: isSelected);
+    final distance = observation?.distanceMeters;
+    if (showGuides && isSelected && distance != null) {
+      // Distance is read at the bottom edge of the box, where the object
+      // meets the floor.
+      final bound = (observation?.distanceIsUpperBound ?? false) ? '≤' : '≈';
+      _label(
+        canvas,
+        '$bound ${distance.toStringAsFixed(1)} m ahead',
+        rect.bottomLeft.translate(4, -4),
+      );
+    }
   }
 
   void _label(

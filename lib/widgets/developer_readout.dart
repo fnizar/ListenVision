@@ -5,6 +5,7 @@ import '../models/obstacle_observation.dart';
 import '../services/guidance_diagnostics.dart';
 import '../theme/listenvision_theme.dart';
 import 'obstacle_text.dart';
+import 'product_ui.dart';
 
 String _ms(int? us) =>
     us == null ? 'Unavailable' : '${(us / 1000).toStringAsFixed(0)} ms';
@@ -52,7 +53,7 @@ class DeveloperReadout extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _SectionTitle('Developer diagnostics'),
+          const _BrandHeader(),
           const SizedBox(height: Space.xs),
           _MetricRow(
             ('Processed FPS', fps?.toStringAsFixed(1) ?? 'Unavailable'),
@@ -394,6 +395,40 @@ class _DiagnosticGroup extends StatelessWidget {
               ],
             ),
           ),
+      ],
+    ),
+  );
+}
+
+class _BrandHeader extends StatelessWidget {
+  const _BrandHeader();
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    label: 'ListenVision developer diagnostics',
+    excludeSemantics: true,
+    child: Row(
+      spacing: Space.sm,
+      children: [
+        const ListenVisionMark(size: 36),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'ListenVision',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text(
+                'Developer view',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: ListenVisionColors.secondaryText,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     ),
   );

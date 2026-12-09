@@ -184,35 +184,56 @@ class _SoundWavePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.width / 48;
+    // Person walking with a cane, with sound arcs. Drawn on a 150-unit grid.
     canvas.save();
-    canvas.scale(scale);
-    final eye = Path()
-      ..moveTo(3, 24)
-      ..quadraticBezierTo(24, 2, 45, 24)
-      ..quadraticBezierTo(24, 46, 3, 24)
-      ..close();
-    canvas.drawPath(
-      eye,
-      Paint()
-        ..color = ListenVisionColors.outline
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..strokeJoin = StrokeJoin.round,
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.scale(size.width / 150 * .92);
+    canvas.translate(-70, -72);
+    final white = Paint()
+      ..color = ListenVisionColors.text
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 9
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawCircle(
+      const Offset(60, 36),
+      10,
+      Paint()..color = ListenVisionColors.text,
     );
-    final wave = Path()
-      ..moveTo(9, 25)
-      ..lineTo(12, 25)
-      ..cubicTo(16, 25, 17, 13, 21, 13)
-      ..cubicTo(26, 13, 27, 35, 32, 35)
-      ..cubicTo(36, 35, 36, 23, 40, 23)
-      ..lineTo(39, 23);
     canvas.drawPath(
-      wave,
+      Path()
+        ..moveTo(60, 50)
+        ..lineTo(68, 84)
+        ..lineTo(56, 118)
+        ..moveTo(68, 84)
+        ..lineTo(84, 116)
+        ..moveTo(63, 58)
+        ..lineTo(88, 72),
+      white,
+    );
+    final amber = Paint()
+      ..color = ListenVisionColors.amber
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      const Offset(88, 72),
+      const Offset(112, 122),
+      amber..strokeWidth = 6,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(78, 28)
+        ..arcToPoint(const Offset(78, 46), radius: const Radius.circular(16)),
+      amber..strokeWidth = 5,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(88, 20)
+        ..arcToPoint(const Offset(88, 54), radius: const Radius.circular(28)),
       Paint()
-        ..color = ListenVisionColors.amber
+        ..color = ListenVisionColors.amber.withValues(alpha: .6)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
+        ..strokeWidth = 5
         ..strokeCap = StrokeCap.round,
     );
     canvas.restore();

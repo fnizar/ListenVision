@@ -215,6 +215,7 @@ class _LiveGuidanceScreenState extends State<LiveGuidanceScreen> {
                   ),
                 ),
                 const SizedBox(height: Space.sm),
+                _spokenBanner(_visibleHealth),
               ],
               if (widget.voiceStatus case final message?) ...[
                 Semantics(
@@ -264,6 +265,63 @@ class _LiveGuidanceScreenState extends State<LiveGuidanceScreen> {
       ),
     );
   }
+
+  Widget _spokenBanner(LiveCameraHealth health) => ListenableBuilder(
+    listenable: widget.controller.diagnostics,
+    builder: (_, _) {
+      final obstacle = health.hasCurrentView
+          ? widget.controller.decision?.observation
+          : null;
+      final category = obstacle?.category ?? obstacle?.detection.className;
+      if (obstacle == null || category == null || category.isEmpty) {
+        return const SizedBox.shrink();
+      }
+      final name = category[0].toUpperCase() + category.substring(1);
+      final distance = obstacle.distanceMeters;
+      final text = distance == null
+          ? '$name ${obstacleDirection(obstacle)}'
+          : '$name ${obstacleDirection(obstacle)}, '
+                '${distance.toStringAsFixed(1)} m';
+      return ExcludeSemantics(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: Space.sm),
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: ListenVisionColors.amber,
+              borderRadius: ListenVisionTheme.radius,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.lg,
+                vertical: Space.sm,
+              ),
+              child: Row(
+                spacing: Space.md,
+                children: [
+                  const Icon(
+                    Icons.volume_up_rounded,
+                    color: ListenVisionColors.background,
+                  ),
+                  Expanded(
+                    child: Text(
+                      text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: ListenVisionColors.background,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 
   Widget _bounded(double height, Widget child) => ConstrainedBox(
     constraints: BoxConstraints(maxHeight: height),
