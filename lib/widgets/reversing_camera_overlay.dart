@@ -127,66 +127,23 @@ class ReversingCameraPainter extends CustomPainter {
 
   List<(String, Offset, bool)> _guides(Canvas canvas) {
     final labels = <(String, Offset, bool)>[];
-    const guides = [
-      (1.5, '1.5 m', ListenVisionColors.veryClose),
-      (3.0, '3 m', ListenVisionColors.nearby),
-      (5.0, '5 m', ListenVisionColors.far),
-    ];
-    // Floor view: shade the strip of ground between each pair of guide
-    // distances (very close / nearby / far), and run the walking-path edges
-    // only along that strip. Drawn this way the guides read as zones lying on
-    // the floor, like a reversing-camera overlay, instead of a vertical ruler
-    // that looks as if it were measuring the height of whatever is in frame.
-    final nearRow = groundRow(1.5);
-    final midRow = groundRow(3.0);
-    final farRow = groundRow(5.0);
-    var floorTop = imageRect.top;
-    if (nearRow != null && midRow != null && farRow != null) {
-      void zone(double nearer, double farther, Color color) {
-        final top = farther.clamp(0.0, 1.0).toDouble();
-        final bottom = nearer.clamp(0.0, 1.0).toDouble();
-        if (bottom <= top) return;
-        canvas.drawRect(
-          Rect.fromPoints(
-            project(corridorStart, top),
-            project(corridorEnd, bottom),
-          ),
-          Paint()..color = color.withValues(alpha: 0.16),
-        );
-      }
-
-      zone(1.0, nearRow, ListenVisionColors.veryClose);
-      zone(nearRow, midRow, ListenVisionColors.nearby);
-      zone(midRow, farRow, ListenVisionColors.far);
-      floorTop = project(0, farRow.clamp(0.0, 1.0).toDouble()).dy;
+    // Developer view shows one guide only: the 1.5 m "very close" line, where
+    // the warning fires. The floor strip in front of it is lightly shaded so
+    // it reads as ground, and the line is the distance reference for the
+    // bottom edge of each box (the point where an object meets the floor).
+    final row = groundRow(1.5);
+    if (row == null || row < 0 || row >= 1) return labels;
+    final left = project(corridorStart, row);
+    final right = project(corridorEnd, row);
+    canvas.drawRect(
+      Rect.fromPoints(left, project(corridorEnd, 1.0)),
+      Paint()..color = ListenVisionColors.veryClose.withValues(alpha: 0.14),
+    );
+    _line(canvas, left, right, ListenVisionColors.veryClose, 4);
+    for (final end in [left, right]) {
+      _line(canvas, end, end.translate(0, 8), ListenVisionColors.veryClose, 4);
     }
-    for (final boundary in [corridorStart, corridorEnd]) {
-      final x = project(boundary, 0).dx;
-      for (var y = floorTop; y < imageRect.bottom; y += 12) {
-        _line(
-          canvas,
-          Offset(x, y),
-          Offset(x, math.min(y + 6, imageRect.bottom)),
-          ListenVisionColors.text,
-          1.5,
-        );
-      }
-    }
-    for (final (distance, label, color) in guides) {
-      final row = groundRow(distance);
-      if (row == null || row < 0 || row >= 1) continue;
-      final left = project(corridorStart, row);
-      final right = project(corridorEnd, row);
-      _line(canvas, left, right, color, 2.5);
-      for (final end in [left, right]) {
-        _line(canvas, end, end.translate(0, 6), color, 2.5);
-      }
-      if (distance == 3.0) {
-        labels.add((label, left.translate(-6, 1), true));
-      } else {
-        labels.add((label, right.translate(6, 1), false));
-      }
-    }
+    labels.add(('1.5 m', right.translate(6, 1), false));
     return labels;
   }
 
