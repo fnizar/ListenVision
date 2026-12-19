@@ -1,27 +1,25 @@
 <div align="center">
 
-<img src="docs/images/logo.png" width="112" alt="ListenVision logo">
-
 # ListenVision
 
 **One prioritised spoken warning from a phone camera.**<br>
-On-device obstacle detection for blind and low-vision walkers. No internet, no cloud, no extra hardware.
+On-device obstacle detection for blind and low-vision users. No additional hardware or cloud inference required.
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![TensorFlow Lite](https://img.shields.io/badge/TensorFlow%20Lite-on--device-FF6F00?logo=tensorflow&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-158%20passing-2ea44f)
-![Offline](https://img.shields.io/badge/works-offline-0e1320)
+![CP2 tests](https://img.shields.io/badge/CP2%20baseline-158%20tests-2ea44f)
+![Detection](https://img.shields.io/badge/detection-offline-0e1320)
 
 <br>
 
-<img src="docs/images/screen-home.png" width="240" alt="Home screen with Start Guidance and voice command buttons">
+<img src="docs/images/spark-home.webp" width="220" alt="Redesigned home screen with Start Guidance">
 &nbsp;&nbsp;
-<img src="docs/images/screen-guidance.png" width="240" alt="Live guidance detecting chairs and a table; selected obstacle: chair right, very close, about 0.9 m">
+<img src="docs/images/spark-user-chair.webp" width="220" alt="User Mode selecting a chair with a yellow outline and warning">
 &nbsp;&nbsp;
-<img src="docs/images/screen-developer.png" width="240" alt="Developer mode showing FPS, inference time, latency and distance guide lines">
+<img src="docs/images/spark-user-door.webp" width="220" alt="User Mode selecting a door with a very-close warning">
 
-<sub>Real screenshots from a Samsung Galaxy Note20: home, live guidance, developer mode.</sub>
+<sub>Real phone screenshots of the redesigned SPARK demo build: Home, chair detection and door detection.</sub>
 
 </div>
 
@@ -30,6 +28,19 @@ On-device obstacle detection for blind and low-vision walkers. No internet, no c
 > [!IMPORTANT]
 > ListenVision **supplements** a white cane, guide dog or other mobility aid. It never replaces one.
 > The camera can miss obstacles, so silence never means the way is clear.
+
+## Final demo interface
+
+> [!NOTE]
+> These December 2026 phone captures show the redesigned demo APK. The updated application source has not yet been pushed to this repository. The `main` branch still contains the earlier CP2 implementation; screenshots below document the newer build, not a reproducible build of the currently published source.
+
+| User Mode | Speech and voice settings | Accessibility and diagnostics |
+| :---: | :---: | :---: |
+| <img src="docs/images/spark-user-table.webp" width="220" alt="User Mode selecting a table"> | <img src="docs/images/spark-settings.webp" width="220" alt="Voice selection, speech preview and speech-rate controls"> | <img src="docs/images/spark-accessibility.webp" width="220" alt="Haptics, larger text and Developer Mode settings"> |
+
+- **User Mode:** a high-contrast navy and yellow interface, live camera, the selected obstacle outlined in yellow, a concise warning banner and prominent Stop Guidance control.
+- **Developer Mode:** proximity-coloured detections, dashed off-corridor boxes, estimated floor bands at 1.5 m and 3 m, detection count and processing time, plus a View details panel with diagnostics. The developer-mode photo for the redesigned build is pending; the [earlier CP2 diagnostics screenshot](docs/images/screen-developer.png) is historical evidence.
+- **Settings and Help:** speech rate, Android voice selection, spoken guidance, optional haptic warnings, larger text, developer diagnostics and mobility-aid guidance.
 
 ## Why ListenVision
 
@@ -41,7 +52,7 @@ such as *"Chair ahead, very close"*.
 - 📏 **Knows roughly how far.** Each warning carries a distance band: very close (≤ 1.5 m), nearby (≤ 3 m) or far.
 - 🚶 **Watches your path.** Objects outside the walking corridor stay quiet.
 - 🗂️ **Ten obstacle types:** stairs, vehicles, doors, people, poles, bicycles, walls, chairs, tables and bins.
-- 📴 **Fully on-device.** Detection runs on the phone with TensorFlow Lite (NNAPI requested), so it works offline.
+- 📴 **On-device obstacle detection.** TensorFlow Lite runs on the phone (NNAPI requested); core detection and guidance do not require internet. Android voice-command recognition may fall back to a network-dependent service.
 - 🎙️ **Hands-free.** Say *Start guidance*, *Stop guidance*, *Open settings* or *Repeat*.
 - ♿ **Accessible by design.** It works with TalkBack, has a larger-text option, a spoken tutorial and optional haptic alerts.
 - 🛡️ **Says when it can't see.** Low-light and camera-stalled alerts tell you when the camera can't be trusted.
@@ -75,12 +86,12 @@ flowchart LR
 5. **Speak.** The same warning repeats at most every 3 s. A different warning waits 2 s unless it is more urgent.
    An obstacle that is moving away doesn't trigger a new warning.
 
-Two detectors ship in the app: **YOLOE-11s** (open vocabulary, all ten categories, the default) and
-**YOLOv8n** (COCO classes, a baseline). You choose one at build time.
+Two detectors ship in the app: **YOLOE-11s** (open vocabulary, all ten categories, selected for the demo using `--dart-define=DETECTOR=yoloe`) and
+**YOLOv8n** (COCO classes, the compile-time default when the flag is omitted). You choose one at build time.
 
-## Results
+## CP2 evaluation results
 
-Measured on a Samsung Galaxy Note20 5G (Exynos 990, Android 13) with the release build. Each result says
+The following are the original CP2 evaluation results, not new benchmarks from the redesigned interface. Measured on a Samsung Galaxy Note20 5G (Exynos 990, Android 13) with the release build. Each result says
 how it was obtained. The full evidence, raw logs and reproduction steps are in [`evaluation/`](evaluation/README.md).
 
 | What | Result | Evidence |
@@ -95,6 +106,8 @@ how it was obtained. The full evidence, raw logs and reproduction steps are in [
 > [!NOTE]
 > Detection runs at about 3 FPS, and the phone reaches a severe thermal state within about 4 minutes of
 > continuous use. Both are open issues on the roadmap below.
+
+The later demo redesign was reported to pass **167/167 automated tests** and **6/6 CP2 evaluation tests** in the local checkout. The source must be committed and pushed before those results can be reproduced from GitHub. The new screenshots demonstrate visible detection and warning states; they are not proof of measured distance, audible playback, performance or usability.
 
 ## Getting started
 
@@ -129,7 +142,7 @@ flutter test evaluation/dart/cp2_evaluation_test.dart   # distance and priority 
 4. Listen for warnings such as *"Person ahead, nearby"*. Say or tap **Stop Guidance** when you're done.
 
 **Settings** covers speech rate, voice, haptic warnings, larger text and voice commands.
-**Developer mode** shows live FPS, latency, boxes and 1.5 m, 3 m and 5 m guide lines. It resets when the app restarts.
+**Developer mode** is enabled through Settings → Show camera diagnostics and resets when the app restarts. The original CP2 diagnostics and the redesigned demo interface are distinguished above.
 The [app guide](docs/app-guide.md) covers every setting, voice command and guidance rule in detail.
 
 ## Project structure
