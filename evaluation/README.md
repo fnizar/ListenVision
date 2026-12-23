@@ -64,7 +64,7 @@ on USB power. The battery run started below 35 °C on all three sensors (`pre_ba
 
 ## Folder layout
 - `dart/`: simulated distance and priority evaluation; `priority_scenarios.json` (expected answers written before any run).
-- `detection/`: offline detection scripts.
+- `detection/`: offline detection scripts. The PASCAL VOC 2007 test images are not included (Flickr terms); where to download them and how to rerun the evaluation are in `detection/DATASET.md`.
 - `device/`: `run_device_eval.ps1` (phases info, session, stall, battery), `parse_session.py`, `battery_summary.py`; raw runs in `device/runs/<date-time>-<phase>/`.
 - `builds/877153c/`: the two APKs used on the phone, build logs, signer and model checks; `universal_apk_not_used/` holds builds that were not installed.
 - `results/`: `provenance.txt`, `automated/`, `simulated/`, `detection/`, `figures/` (F1–F10), `tables/` (T1–T9), `make_figures.py`.
